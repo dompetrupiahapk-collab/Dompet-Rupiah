@@ -1,0 +1,1667 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Nasabah - Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --primary: #b10808;
+    --primary-dark: #900606;
+    --bg: #f5f6fa;
+    --text: #202124;
+    --muted: #858585;
+    --border: #eeeeee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.header {
+    background: linear-gradient(120deg, #a50000, #cf2020);
+    color: white;
+    padding: 18px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 15px rgba(100,0,0,.13);
+}
+
+.header-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.back-btn {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.12);
+    color: white;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.header-title h2 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.header-title p {
+    font-size: 11px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 18px 40px;
+}
+
+
+
+.toolbar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f7f7f7;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 0 13px;
+    height: 43px;
+    flex: 1;
+    max-width: 430px;
+    color: #999;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #333;
+}
+
+.refresh-btn {
+    height: 42px;
+    padding: 0 15px;
+    border: 1px solid #eee;
+    background: white;
+    color: #444;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.refresh-btn:hover {
+    background: #f7f7f7;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 2px 13px;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.section-heading span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.customer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.customer-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 17px;
+    transition: .2s;
+}
+
+.customer-card:hover {
+    border-color: #e6baba;
+    box-shadow: 0 5px 18px rgba(0,0,0,.035);
+}
+
+.customer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff0f0;
+    color: var(--primary);
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.customer-name {
+    font-size: 13px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.customer-id {
+    color: #999;
+    font-size: 10px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #e9f8ef;
+    color: #168348;
+}
+
+.status.inactive {
+    background: #fff0f0;
+    color: #c32b2b;
+}
+
+.customer-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 15px 0;
+    margin-top: 13px;
+    border-top: 1px solid #f2f2f2;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.detail-item span {
+    font-size: 10px;
+    color: #999;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.detail-item strong {
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.customer-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.action-btn {
+    border: 1px solid #eee;
+    background: white;
+    border-radius: 9px;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.action-btn:hover {
+    background: #f7f7f7;
+}
+
+.action-edit {
+    color: #1769c2;
+    border-color: #dceaff;
+    background: #f4f8ff;
+}
+
+.action-copy {
+    color: #555;
+}
+
+.action-delete {
+    color: #c52222;
+    border-color: #ffe0e0;
+    background: #fff7f7;
+}
+
+.empty-state {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 32px;
+    margin-bottom: 13px;
+    color: #ccc;
+}
+
+.empty-state h3 {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: 11px;
+}
+
+.loading {
+    text-align: center;
+    padding: 45px 15px;
+    color: #999;
+    font-size: 12px;
+}
+
+.loading i {
+    margin-right: 7px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    border-radius: 17px;
+    padding: 23px;
+    animation: modalIn .2s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #c52222;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.modal-box h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.modal-box p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #777;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.modal-actions button {
+    flex: 1;
+    height: 42px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cancel-btn {
+    background: #f1f1f1;
+    color: #555;
+}
+
+.confirm-delete-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.confirm-delete-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #222;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 11px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+    max-width: calc(100% - 30px);
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+@media(max-width: 600px) {
+    .header {
+        padding: 15px;
+    }
+
+    .container {
+        margin-top: 17px;
+        padding: 0 12px 30px;
+    }
+
+  
+
+    .toolbar {
+        padding: 11px;
+    }
+
+    .search-box {
+        height: 40px;
+    }
+
+    .refresh-btn {
+        height: 40px;
+        padding: 0 11px;
+    }
+
+    .customer-card {
+        padding: 14px;
+    }
+
+    .customer-details {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 14px;
+    }
+
+    .customer-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .customer-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+    .action-btn {
+        padding: 0 5px;
+        font-size: 9px;
+    }
+}
+
+
+
+
+/* =====================================
+   POPUP VIEW DATA FULL SCREEN
+===================================== */
+
+.view-data-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #f5f6fa;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.view-data-overlay.show {
+    display: flex;
+}
+
+.view-data-header {
+    flex-shrink: 0;
+    background: linear-gradient(120deg, #a50000, #cf2020);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 3px 14px rgba(100,0,0,.15);
+}
+
+.view-data-header-info {
+    min-width: 0;
+}
+
+.view-data-header-info h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.view-data-header-info p {
+    font-size: 11px;
+    opacity: .85;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.view-data-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.13);
+    color: white;
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.view-data-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    overscroll-behavior: contain;
+}
+
+.view-data-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding-bottom: 35px;
+}
+
+.view-data-profile {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.view-data-avatar {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #fff0f0;
+    color: #b10808;
+    font-size: 23px;
+}
+
+.view-data-profile h3 {
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.view-data-profile p {
+    color: #999;
+    font-size: 11px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.view-data-section {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 13px;
+}
+
+.view-data-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #333;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #f1f1f1;
+    margin-bottom: 15px;
+}
+
+.view-data-section-title i {
+    color: #b10808;
+}
+
+.view-data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.view-data-field {
+    min-width: 0;
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.view-data-field.full {
+    grid-column: 1 / -1;
+}
+
+.view-data-field span {
+    display: block;
+    font-size: 10px;
+    color: #999;
+    margin-bottom: 7px;
+}
+
+.view-data-field strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #333;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.view-data-image {
+    display: block;
+    max-width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    background: #fafafa;
+    margin-top: 8px;
+}
+
+.view-data-bank {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.view-data-bank:last-child {
+    margin-bottom: 0;
+}
+
+.view-data-bank-logo {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    object-fit: contain;
+    padding: 5px;
+    border: 1px solid #eee;
+    background: white;
+}
+
+.view-data-bank-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.view-data-bank-info h4 {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.view-data-bank-info p {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.view-data-raw {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.view-data-empty {
+    color: #aaa;
+    font-size: 11px;
+    padding: 10px 0;
+}
+
+.view-data-copy {
+    border: 1px solid #eee;
+    background: white;
+    color: #555;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.view-data-copy:hover {
+    background: #f7f7f7;
+}
+
+@media(max-width:600px) {
+    .view-data-header {
+        padding: 13px 15px;
+    }
+
+    .view-data-body {
+        padding: 12px;
+    }
+
+    .view-data-section {
+        padding: 14px;
+    }
+
+    .view-data-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .view-data-profile {
+        padding: 15px;
+    }
+
+    .view-data-profile h3 {
+        font-size: 14px;
+    }
+
+    .view-data-field.full {
+        grid-column: auto;
+    }
+}
+
+
+.action-view {
+    color: #168348;
+    border-color: #d8f0e1;
+    background: #f2fff6;
+}
+</style>
+</head>
+
+<body style="visibility:hidden">
+
+<header class="header">
+    <div class="header-inner">
+        <button class="back-btn" onclick="location.href='dashboard.html'">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="header-title">
+            <h2>Data Nasabah</h2>
+            <p>Manajemen seluruh data nasabah</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+  
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="search"
+                id="searchNasabah"
+                placeholder="Cari nama atau nomor HP..."
+            >
+        </div>
+
+        <button class="refresh-btn" id="refreshData">
+            <i class="fa-solid fa-rotate"></i>
+            <span> Refresh</span>
+        </button>
+    </div>
+
+    <div class="section-heading">
+        <h3>Daftar Nasabah</h3>
+        <span id="jumlahDitampilkan">Memuat data...</span>
+    </div>
+
+    <div class="customer-list" id="customerList">
+        <div class="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Memuat data nasabah...
+        </div>
+    </div>
+
+</main>
+
+<!-- MODAL HAPUS -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+
+        <h3>Hapus Data Nasabah?</h3>
+
+        <p id="deleteDescription">
+            Data yang dihapus akan dihilangkan dari Firebase secara permanen.
+        </p>
+
+        <div class="modal-actions">
+            <button class="cancel-btn" id="cancelDelete">
+                Batal
+            </button>
+
+            <button class="confirm-delete-btn" id="confirmDelete">
+                Ya, Hapus
+            </button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- =====================================
+     POPUP VIEW DATA NASABAH
+===================================== -->
+
+<div class="view-data-overlay" id="viewDataModal">
+
+    <div class="view-data-header">
+        <div class="view-data-header-info">
+            <h2>Detail Data Nasabah</h2>
+            <p id="viewDataSubtitle">Informasi lengkap nasabah</p>
+        </div>
+
+        <button class="view-data-close" id="closeViewData">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="view-data-body">
+        <div class="view-data-container" id="viewDataContent"></div>
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    onValue,
+    remove
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* =====================================
+   CEK SESSION ADMIN
+===================================== */
+
+let adminSession = null;
+
+try {
+    adminSession = JSON.parse(
+        localStorage.getItem("adminLogin") || "null"
+    );
+} catch (error) {
+    adminSession = null;
+}
+
+if (
+    !adminSession ||
+    !adminSession.uid ||
+    !["admin", "admin2", "admin3"].includes(adminSession.uid)
+) {
+    localStorage.removeItem("adminLogin");
+    window.location.replace("login_admin.html");
+    throw new Error("Akses ditolak. Admin belum login.");
+}
+
+document.body.style.visibility = "visible";
+
+/* =====================================
+   FIREBASE CONFIG
+===================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+    authDomain: "dompetrupiah-70db1.firebaseapp.com",
+    databaseURL: "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "dompetrupiah-70db1",
+    storageBucket: "dompetrupiah-70db1.firebasestorage.app",
+    messagingSenderId: "667126023290",
+    appId: "1:667126023290:web:5fb190329945f9068327c3",
+    measurementId: "G-XE48BHBTHJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+/* =====================================
+   ELEMENT
+===================================== */
+
+const customerList = document.getElementById("customerList");
+const searchInput = document.getElementById("searchNasabah");
+const deleteModal = document.getElementById("deleteModal");
+const deleteDescription = document.getElementById("deleteDescription");
+const confirmDeleteButton = document.getElementById("confirmDelete");
+
+let semuaNasabah = [];
+let nasabahYangAkanDihapus = null;
+
+/* =====================================
+   FORMAT RUPIAH
+===================================== */
+
+function formatRupiah(value) {
+    return "Rp" + Number(value || 0).toLocaleString("id-ID");
+}
+
+/* =====================================
+   TOAST
+===================================== */
+
+let toastTimer;
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2600);
+}
+
+/* =====================================
+   ESCAPE HTML
+===================================== */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+/* =====================================
+   RENDER DATA NASABAH
+===================================== */
+
+function renderNasabah() {
+    const keyword = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    const hasil = semuaNasabah.filter(item => {
+        const nama = String(item.data.nama || "").toLowerCase();
+        const nomor = String(item.data.nomorHp || "").toLowerCase();
+        const id = String(item.id || "").toLowerCase();
+
+        return (
+            nama.includes(keyword) ||
+            nomor.includes(keyword) ||
+            id.includes(keyword)
+        );
+    });
+
+    document.getElementById("jumlahDitampilkan").textContent =
+        hasil.length + " dari " + semuaNasabah.length + " nasabah";
+
+    if (!hasil.length) {
+        customerList.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Data Tidak Ditemukan</h3>
+                <p>Belum ada data yang cocok dengan pencarian.</p>
+            </div>
+        `;
+        return;
+    }
+
+    customerList.innerHTML = "";
+
+    hasil.forEach(item => {
+        const data = item.data;
+
+        const nama = escapeHTML(data.nama || "Tanpa Nama");
+        const nomorHp = escapeHTML(data.nomorHp || "-");
+        const status = String(data.status || "Tidak diketahui");
+        const statusClass = status.toLowerCase() === "aktif"
+            ? ""
+            : "inactive";
+
+        const pinjaman = formatRupiah(data.pinjaman);
+        const tagihan = formatRupiah(data.tagihan);
+        const jatuhTempo = escapeHTML(data.tglJatuhTempo || "-");
+        const id = escapeHTML(item.id);
+
+        const card = document.createElement("div");
+        card.className = "customer-card";
+
+        card.innerHTML = `
+            <div class="customer-top">
+                <div class="customer-info">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <div class="customer-name">${nama}</div>
+                        <div class="customer-id">ID: ${id}</div>
+                    </div>
+                </div>
+
+                <span class="status ${statusClass}">
+                    ${escapeHTML(status)}
+                </span>
+            </div>
+
+            <div class="customer-details">
+                <div class="detail-item">
+                    <span>Nomor HP</span>
+                    <strong>${nomorHp}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Jumlah Pinjaman</span>
+                    <strong>${pinjaman}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Total Tagihan</span>
+                    <strong>${tagihan}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Jatuh Tempo</span>
+                    <strong>${jatuhTempo}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Produk</span>
+                    <strong>${escapeHTML(data.produkAplikasi || "-")}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Dibuat Pada</span>
+                    <strong>${escapeHTML(formatTanggalView(data.dibuatPada))}</strong>
+                </div>
+            </div>
+
+          
+<div class="customer-actions">
+
+    <button class="action-btn action-view" data-action="view">
+        <i class="fa-solid fa-eye"></i>
+        View Data
+    </button>
+
+    <button class="action-btn action-edit" data-action="edit">
+        <i class="fa-solid fa-pen-to-square"></i>
+        Edit Data
+    </button>
+
+    <button class="action-btn action-copy" data-action="copy">
+        <i class="fa-regular fa-copy"></i>
+        Copy
+    </button>
+
+    <button class="action-btn action-delete" data-action="delete">
+        <i class="fa-solid fa-trash"></i>
+        Hapus
+    </button>
+
+</div>
+
+        `;
+
+        card.querySelector('[data-action="edit"]').addEventListener("click", () => {
+            window.location.href =
+                "edit-alldata.html?id=" + encodeURIComponent(item.id);
+        });
+
+        card.querySelector('[data-action="copy"]').addEventListener("click", () => {
+            copyDataNasabah(item);
+        });
+
+        card.querySelector('[data-action="delete"]').addEventListener("click", () => {
+            bukaKonfirmasiHapus(item);
+        });
+
+        card.querySelector('[data-action="view"]').addEventListener("click", () => {
+    bukaViewData(item);
+});
+
+
+
+        customerList.appendChild(card);
+    });
+}
+
+/* =====================================
+   COPY SEMUA DATA NASABAH
+===================================== */
+
+async function copyDataNasabah(item) {
+    const dataLengkap = {
+        id: item.id,
+        ...item.data
+    };
+
+    const teks = JSON.stringify(dataLengkap, null, 2);
+
+    try {
+        await navigator.clipboard.writeText(teks);
+        showToast("Seluruh data nasabah berhasil disalin.");
+    } catch (error) {
+        const textarea = document.createElement("textarea");
+
+        textarea.value = teks;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        try {
+            document.execCommand("copy");
+            showToast("Seluruh data nasabah berhasil disalin.");
+        } catch (copyError) {
+            showToast("Gagal menyalin data.");
+        }
+
+        textarea.remove();
+    }
+}
+
+
+
+
+/* =====================================
+   VIEW DATA LENGKAP NASABAH
+===================================== */
+
+const viewDataModal = document.getElementById("viewDataModal");
+const viewDataContent = document.getElementById("viewDataContent");
+const viewDataSubtitle = document.getElementById("viewDataSubtitle");
+
+function formatLabelView(key) {
+    return String(key)
+        .replace(/([A-Z])/g, " $1")
+        .replace(/[_-]/g, " ")
+        .replace(/\b\w/g, huruf => huruf.toUpperCase());
+}
+
+function isImageUrlView(value) {
+    return typeof value === "string" &&
+        /^https?:\/\/.+/i.test(value) &&
+        /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(value);
+}
+
+function renderFieldView(label, value, full = false) {
+    if (value === null || value === undefined || value === "") {
+        value = "-";
+    }
+
+    if (typeof value === "object") {
+        value = JSON.stringify(value, null, 2);
+    }
+
+    const safeLabel = escapeHTML(label);
+    const safeValue = escapeHTML(value);
+
+    if (isImageUrlView(value)) {
+        return `
+            <div class="view-data-field ${full ? "full" : ""}">
+                <span>${safeLabel}</span>
+                <strong>
+                    <a href="${safeValue}" target="_blank" rel="noopener">
+                        Lihat gambar
+                    </a>
+                </strong>
+                <img
+                    class="view-data-image"
+                    src="${safeValue}"
+                    alt="${safeLabel}"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                >
+            </div>
+        `;
+    }
+
+    return `
+        <div class="view-data-field ${full ? "full" : ""}">
+            <span>${safeLabel}</span>
+            <strong>${safeValue}</strong>
+        </div>
+    `;
+}
+
+function renderObjectFieldsView(data, excludedKeys = []) {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return `<div class="view-data-empty">Tidak ada informasi.</div>`;
+    }
+
+    return Object.entries(data)
+        .filter(([key]) => !excludedKeys.includes(key))
+        .map(([key, value]) => {
+            if (value && typeof value === "object") {
+                return `
+                    <div class="view-data-field full">
+                        <span>${escapeHTML(formatLabelView(key))}</span>
+                        <pre class="view-data-raw">${escapeHTML(JSON.stringify(value, null, 2))}</pre>
+                    </div>
+                `;
+            }
+
+            return renderFieldView(
+                formatLabelView(key),
+                value,
+                isImageUrlView(value)
+            );
+        })
+        .join("");
+}
+
+function renderKontakView(data) {
+    if (!data || typeof data !== "object") {
+        return `<div class="view-data-empty">Belum ada kontak darurat.</div>`;
+    }
+
+    return Object.entries(data).map(([key, kontak]) => {
+        const isiKontak = kontak && typeof kontak === "object"
+            ? kontak
+            : { informasi: kontak };
+
+        return `
+            <div class="view-data-field full" style="margin-bottom:10px">
+                <span>${escapeHTML(formatLabelView(key))}</span>
+                <div class="view-data-grid" style="margin-top:10px">
+                    ${renderObjectFieldsView(isiKontak)}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderPembayaranView(data) {
+    if (!data || typeof data !== "object") {
+        return `<div class="view-data-empty">Belum ada metode pembayaran.</div>`;
+    }
+
+    return Object.entries(data).map(([key, bank]) => {
+        const isiBank = bank && typeof bank === "object"
+            ? bank
+            : { informasi: bank };
+
+        const logo = isiBank.logo || "";
+        const namaBank = isiBank.namaBank || formatLabelView(key);
+        const gambarQRIS = isiBank.gambarQRIS || "";
+
+        const logoHTML = isImageUrlView(logo)
+            ? `<img class="view-data-bank-logo" src="${escapeHTML(logo)}" alt="Logo ${escapeHTML(namaBank)}" onerror="this.style.display='none'">`
+            : `<div class="view-data-bank-logo" style="display:grid;place-items:center;color:#aaa"><i class="fa-solid fa-building-columns"></i></div>`;
+
+        const fieldBank = Object.entries(isiBank)
+            .filter(([field]) => field !== "logo" && field !== "gambarQRIS")
+            .map(([field, value]) => renderFieldView(formatLabelView(field), value))
+            .join("");
+
+        const qrisImage = isImageUrlView(gambarQRIS)
+            ? `
+                <div class="view-data-field full">
+                    <span>Gambar QRIS</span>
+                    <img
+                        class="view-data-image"
+                        src="${escapeHTML(gambarQRIS)}"
+                        alt="QRIS"
+                        onerror="this.style.display='none'"
+                    >
+                    <a href="${escapeHTML(gambarQRIS)}" target="_blank" rel="noopener">
+                        Buka gambar QRIS
+                    </a>
+                </div>
+            `
+            : "";
+
+        return `
+            <div class="view-data-bank">
+                ${logoHTML}
+
+                <div class="view-data-bank-info">
+                    <h4>${escapeHTML(namaBank)}</h4>
+
+                    <div class="view-data-grid">
+                        ${fieldBank}
+                        ${qrisImage}
+                    </div>
+
+                    ${isImageUrlView(logo) ? `
+                        <p style="margin-top:8px">
+                            Logo:
+                            <a href="${escapeHTML(logo)}" target="_blank" rel="noopener">
+                                Lihat logo
+                            </a>
+                        </p>
+                    ` : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function bukaViewData(item) {
+    const data = item.data || {};
+
+    viewDataSubtitle.textContent =
+        (data.nama || "Tanpa Nama") + " • ID: " + item.id;
+
+    const informasiUtama = {
+        nama: data.nama,
+        nomorHp: data.nomorHp,
+        status: data.status,
+        pinjaman: data.pinjaman,
+        tagihan: data.tagihan,
+        tglJatuhTempo: data.tglJatuhTempo,
+        produkAplikasi: data.produkAplikasi,
+        dibuatPada: formatTanggalView(data.dibuatPada)
+    };
+
+    const informasiLain = Object.fromEntries(
+        Object.entries(data).filter(([key]) => ![
+            "nama",
+            "nomorHp",
+            "status",
+            "pinjaman",
+            "tagihan",
+            "tglJatuhTempo",
+            "produkAplikasi",
+            "dibuatPada",
+            "fotoKtp",
+            "informasiKontakDarurat",
+            "metodePembayaran"
+        ].includes(key))
+    );
+
+    const fotoKtpHTML = isImageUrlView(data.fotoKtp)
+        ? `
+            <div class="view-data-section">
+                <div class="view-data-section-title">
+                    <i class="fa-solid fa-id-card"></i>
+                    Foto KTP Nasabah
+                </div>
+
+                <img
+                    class="view-data-image"
+                    src="${escapeHTML(data.fotoKtp)}"
+                    alt="Foto KTP"
+                    onerror="this.style.display='none'"
+                >
+
+                <a href="${escapeHTML(data.fotoKtp)}" target="_blank" rel="noopener">
+                    Buka foto KTP
+                </a>
+            </div>
+        `
+        : `
+            <div class="view-data-section">
+                <div class="view-data-section-title">
+                    <i class="fa-solid fa-id-card"></i>
+                    Foto KTP Nasabah
+                </div>
+                <div class="view-data-empty">Foto KTP belum tersedia.</div>
+                ${renderFieldView("Foto KTP", data.fotoKtp || "-")}
+            </div>
+        `;
+
+   viewDataContent.innerHTML = `
+    <div class="view-data-profile">
+        <div class="view-data-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div style="min-width:0;flex:1">
+            <h3>${escapeHTML(data.nama || "Tanpa Nama")}</h3>
+            <p>ID Nasabah: ${escapeHTML(item.id)}</p>
+        </div>
+
+        <button class="view-data-copy" id="copyViewData">
+            <i class="fa-regular fa-copy"></i>
+            Salin Semua
+        </button>
+    </div>
+
+    <div class="view-data-section">
+        <div class="view-data-section-title">
+            <i class="fa-solid fa-user"></i>
+            Informasi Utama
+        </div>
+
+        <div class="view-data-grid">
+            ${renderObjectFieldsView(informasiUtama)}
+        </div>
+    </div>
+
+    ${fotoKtpHTML}
+
+    <div class="view-data-section">
+        <div class="view-data-section-title">
+            <i class="fa-solid fa-users"></i>
+            Informasi Kontak Darurat
+        </div>
+
+        ${renderKontakView(data.informasiKontakDarurat)}
+    </div>
+
+    <div class="view-data-section">
+        <div class="view-data-section-title">
+            <i class="fa-solid fa-building-columns"></i>
+            Metode Pembayaran
+        </div>
+
+        ${renderPembayaranView(data.metodePembayaran)}
+    </div>
+
+   
+
+   
+`;
+
+viewDataModal.classList.add("show");
+document.body.style.overflow = "hidden";
+
+document.getElementById("copyViewData").addEventListener("click", () => {
+    copyDataNasabah(item);
+});
+}
+
+function tutupViewData() {
+    viewDataModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("closeViewData").addEventListener("click", tutupViewData);
+
+viewDataModal.addEventListener("click", event => {
+    if (event.target === viewDataModal) {
+        tutupViewData();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && viewDataModal.classList.contains("show")) {
+        tutupViewData();
+    }
+});
+
+
+/* =====================================
+   KONFIRMASI HAPUS
+===================================== */
+
+function bukaKonfirmasiHapus(item) {
+    nasabahYangAkanDihapus = item;
+
+    deleteDescription.textContent =
+        `Data nasabah "${item.data.nama || item.id}" akan dihapus permanen dari Firebase. Tindakan ini tidak dapat dibatalkan.`;
+
+    deleteModal.classList.add("show");
+}
+
+function tutupKonfirmasiHapus() {
+    deleteModal.classList.remove("show");
+    nasabahYangAkanDihapus = null;
+}
+
+document.getElementById("cancelDelete").addEventListener("click", () => {
+    tutupKonfirmasiHapus();
+});
+
+deleteModal.addEventListener("click", event => {
+    if (event.target === deleteModal) {
+        tutupKonfirmasiHapus();
+    }
+});
+
+/* =====================================
+   HAPUS LANGSUNG DARI FIREBASE
+===================================== */
+
+confirmDeleteButton.addEventListener("click", async () => {
+    if (!nasabahYangAkanDihapus) return;
+
+    const item = nasabahYangAkanDihapus;
+
+    confirmDeleteButton.disabled = true;
+    confirmDeleteButton.textContent = "Menghapus...";
+
+    try {
+        await remove(
+            ref(database, "Datanasabah/" + item.id)
+        );
+
+        tutupKonfirmasiHapus();
+        showToast("Data nasabah berhasil dihapus dari Firebase.");
+
+    } catch (error) {
+        console.error("Gagal menghapus nasabah:", error);
+
+        showToast("Gagal menghapus data. Periksa akses Firebase.");
+
+    } finally {
+        confirmDeleteButton.disabled = false;
+        confirmDeleteButton.textContent = "Ya, Hapus";
+    }
+});
+
+
+/* =====================================
+   AMBIL DATA REALTIME FIREBASE
+===================================== */
+
+function loadDataNasabah() {
+    customerList.innerHTML = `
+        <div class="loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Memuat data nasabah...
+        </div>
+    `;
+
+    onValue(
+        ref(database, "Datanasabah"),
+        snapshot => {
+            semuaNasabah = [];
+
+            if (snapshot.exists()) {
+                snapshot.forEach(child => {
+                    semuaNasabah.push({
+                        id: child.key,
+                        data: child.val() || {}
+                    });
+                });
+            }
+
+            // Data terbaru berdasarkan nama key ID
+            semuaNasabah.reverse();
+
+  renderNasabah();
+        },
+        error => {
+            console.error("Firebase error:", error);
+
+            customerList.innerHTML = `
+                <div class="empty-state">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Gagal Memuat Data</h3>
+                    <p>${escapeHTML(error.message || "Periksa koneksi dan Firebase Rules.")}</p>
+                </div>
+            `;
+
+            document.getElementById("jumlahDitampilkan").textContent =
+                "Gagal memuat";
+        }
+    );
+}
+
+/* =====================================
+   SEARCH DAN REFRESH
+===================================== */
+
+searchInput.addEventListener("input", renderNasabah);
+
+document.getElementById("refreshData").addEventListener("click", () => {
+    // Listener Firebase sudah realtime.
+    // Tombol ini memperbarui tampilan berdasarkan data terakhir.
+renderNasabah();
+showToast("Daftar nasabah diperbarui.");
+});
+
+
+
+
+/* =====================================
+   FORMAT TANGGAL INDONESIA WIB
+===================================== */
+
+function formatTanggalView(value) {
+    if (!value) return "-";
+
+    const tanggal = new Date(value);
+
+    if (isNaN(tanggal.getTime())) {
+        return String(value);
+    }
+
+    return tanggal.toLocaleString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    }) + " WIB";
+}
+
+
+
+
+/* =====================================
+   MULAI
+===================================== */
+
+loadDataNasabah();
+
+</script>
+
+</body>
+</html>

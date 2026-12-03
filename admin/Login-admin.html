@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b10808">
+<title>Login Admin - Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #b10808;
+    --red-dark: #850606;
+    --text: #202433;
+    --muted: #858b9a;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: #f5f6fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.bg-decoration {
+    position: fixed;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b10808, #ed5555);
+    opacity: .07;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.bg-decoration.one {
+    top: -250px;
+    right: -150px;
+}
+
+.bg-decoration.two {
+    bottom: -300px;
+    left: -180px;
+    width: 600px;
+    height: 600px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(30, 35, 55, .10);
+    position: relative;
+    z-index: 1;
+}
+
+.login-banner {
+    background: linear-gradient(145deg, #b10808, #850606);
+    color: white;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-circle {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 350px;
+    height: 350px;
+    right: -130px;
+    top: -100px;
+}
+
+.circle-two {
+    width: 450px;
+    height: 450px;
+    right: -180px;
+    top: -150px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.brand h2 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.brand span {
+    display: block;
+    font-size: 10px;
+    opacity: .75;
+    margin-top: 4px;
+    letter-spacing: 1.5px;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+}
+
+.banner-content .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.13);
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+.banner-content h1 {
+    font-size: clamp(27px, 3vw, 39px);
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.banner-content p {
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 350px;
+}
+
+.banner-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,.9);
+}
+
+.feature i {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.14);
+}
+
+.banner-footer {
+    font-size: 10px;
+    color: rgba(255,255,255,.6);
+    position: relative;
+    z-index: 2;
+    margin-top: 35px;
+}
+
+.login-panel {
+    padding: 55px clamp(25px, 5vw, 65px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-heading .small-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 13px;
+    display: block;
+}
+
+.login-heading h2 {
+    font-size: 29px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #353b4b;
+    margin-bottom: 10px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 52px;
+    border: 1px solid #e6e8ee;
+    border-radius: 12px;
+    outline: none;
+    padding: 0 45px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: #fafbfc;
+    transition: .2s;
+}
+
+.input-wrap input:focus {
+    border-color: var(--red);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(177,8,8,.07);
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0a5b1;
+    font-size: 14px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #999eaa;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.login-button {
+    width: 100%;
+    height: 53px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #bd1010, #930707);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(177,8,8,.19);
+    transition: .2s;
+    margin-top: 8px;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 25px rgba(177,8,8,.25);
+}
+
+.login-button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-button i {
+    margin-right: 8px;
+}
+
+.security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    background: #fff8f8;
+    border: 1px solid #f8e4e4;
+    border-radius: 11px;
+    margin-top: 24px;
+}
+
+.security-note i {
+    color: var(--red);
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+.security-note p {
+    color: #777d8a;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.login-footer {
+    text-align: center;
+    color: #a0a5b1;
+    font-size: 10px;
+    margin-top: 35px;
+}
+
+.toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 10000;
+    max-width: calc(100% - 40px);
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.13);
+    font-size: 12px;
+    font-weight: 600;
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast i {
+    font-size: 17px;
+}
+
+.toast.error i {
+    color: #e04444;
+}
+
+.toast.success i {
+    color: #16a36a;
+}
+
+@media(max-width: 760px) {
+    body {
+        padding: 16px;
+        align-items: center;
+    }
+
+    .login-wrapper {
+        max-width: 470px;
+        min-height: auto;
+        display: block;
+        border-radius: 21px;
+    }
+
+    .login-banner {
+        display: none;
+    }
+
+    .login-panel {
+        padding: 35px 25px 27px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 38px;
+    }
+
+    .mobile-brand-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+        background: #fff0f0;
+        color: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+    }
+
+    .mobile-brand h3 {
+        font-size: 15px;
+        color: var(--text);
+        font-weight: 800;
+    }
+
+    .mobile-brand span {
+        display: block;
+        font-size: 9px;
+        color: #969baa;
+        margin-top: 3px;
+        letter-spacing: 1px;
+    }
+
+    .login-heading {
+        margin-bottom: 28px;
+    }
+
+    .login-heading h2 {
+        font-size: 26px;
+    }
+
+    .login-footer {
+        margin-top: 28px;
+    }
+}
+
+@media(max-width: 360px) {
+    .login-panel {
+        padding: 28px 19px 23px;
+    }
+
+    .login-heading h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-decoration one"></div>
+<div class="bg-decoration two"></div>
+
+<div class="toast" id="toast">
+    <i id="toastIcon" class="fa-solid fa-circle-exclamation"></i>
+    <span id="toastMessage"></span>
+</div>
+
+<div class="login-wrapper">
+
+    <section class="login-banner">
+        <div class="banner-circle circle-one"></div>
+        <div class="banner-circle circle-two"></div>
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <h2>DOMPET RUPIAH</h2>
+                <span>ADMIN MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="banner-content">
+            <div class="tag">
+                <i class="fa-solid fa-shield-halved"></i>
+                ADMINISTRATOR ACCESS
+            </div>
+
+            <h1>Selamat Datang<br>di Panel Admin</h1>
+
+            <p>
+                Kelola dan pantau aktivitas platform Dompet Rupiah
+                melalui satu dashboard yang terintegrasi.
+            </p>
+
+            <div class="banner-features">
+                <div class="feature">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard pengelolaan terpusat
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-database"></i>
+                    Data terintegrasi dengan databaseindonesia
+                </div>
+                <div class="feature">
+                    <i class="fa-solid fa-user-shield"></i>
+                    Akses khusus administrator
+                </div>
+            </div>
+        </div>
+
+        <div class="banner-footer">
+            © <span id="bannerYear"></span> Dompet Rupiah. All rights reserved.
+        </div>
+    </section>
+
+    <section class="login-panel">
+
+        <div class="mobile-brand">
+            <div class="mobile-brand-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+                <h3>DOMPET RUPIAH</h3>
+                <span>ADMIN MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="login-heading">
+            <span class="small-label">ADMINISTRATOR LOGIN</span>
+            <h2>Masuk Admin</h2>
+            <p>Masukkan email dan password akun administrator Anda untuk melanjutkan.</p>
+        </div>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label for="adminEmail">Alamat Email</label>
+                <div class="input-wrap">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Masukkan email admin"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="toggle-password" id="togglePassword" aria-label="Tampilkan password">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                MASUK KE DASHBOARD
+            </button>
+
+        </form>
+
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>
+                Halaman ini khusus administrator. Jangan bagikan
+                informasi login kepada pihak lain.
+            </p>
+        </div>
+
+        <div class="login-footer">
+            © <span id="footerYear"></span> Dompet Rupiah · Administrator Panel
+        </div>
+
+    </section>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+    authDomain: "dompetrupiah-70db1.firebaseapp.com",
+    databaseURL: "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "dompetrupiah-70db1",
+    storageBucket: "dompetrupiah-70db1.firebasestorage.app",
+    messagingSenderId: "667126023290",
+    appId: "1:667126023290:web:5fb190329945f9068327c3",
+    measurementId: "G-XE48BHBTHJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+// UBAH JIKA NAMA FILE DASHBOARD BERBEDA
+const DASHBOARD_URL = "dashboard.html";
+
+const form = document.getElementById("adminLoginForm");
+const emailInput = document.getElementById("adminEmail");
+const passwordInput = document.getElementById("adminPassword");
+const loginButton = document.getElementById("loginButton");
+
+document.getElementById("footerYear").textContent = new Date().getFullYear();
+document.getElementById("bannerYear").textContent = new Date().getFullYear();
+
+let toastTimer;
+
+function showToast(message, type = "error") {
+    const toast = document.getElementById("toast");
+    const icon = document.getElementById("toastIcon");
+
+    document.getElementById("toastMessage").textContent = message;
+
+    toast.className = "toast " + type;
+
+    icon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3500);
+}
+
+// Tampilkan / sembunyikan password
+document.getElementById("togglePassword").addEventListener("click", function() {
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+
+    this.innerHTML = isPassword
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+});
+
+// Periksa sesi admin sebelumnya
+try {
+    const savedSession = JSON.parse(localStorage.getItem("adminLogin") || "null");
+
+    if (savedSession && savedSession.uid) {
+        window.location.replace(DASHBOARD_URL);
+    }
+} catch (error) {
+    localStorage.removeItem("adminLogin");
+}
+
+// Proses login
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = emailInput.value.trim().toLowerCase();
+    const password = passwordInput.value;
+
+    if (!email || !password) {
+        showToast("Email dan password wajib diisi.");
+        return;
+    }
+
+    loginButton.disabled = true;
+    loginButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> MEMERIKSA AKUN...';
+
+    try {
+        const snapshot = await get(ref(database, "admin"));
+
+        if (!snapshot.exists()) {
+            throw new Error("Data administrator tidak ditemukan.");
+        }
+
+        const admins = snapshot.val();
+
+        // Periksa ketiga akun admin
+        const adminKeys = ["admin", "admin2", "admin3"];
+
+        let foundAdmin = null;
+        let foundKey = null;
+
+        for (const key of adminKeys) {
+            const account = admins[key];
+
+            if (!account || typeof account !== "object") continue;
+
+            const savedEmail = String(account.email || "").trim().toLowerCase();
+            const savedPassword = String(account.password || "");
+
+            if (savedEmail === email && savedPassword === password) {
+                foundAdmin = account;
+                foundKey = key;
+                break;
+            }
+        }
+
+        if (!foundAdmin) {
+            showToast("Email atau password yang Anda masukkan salah.");
+            return;
+        }
+
+        // Admin utama tidak membutuhkan field status.
+        // Admin kedua dan ketiga wajib berstatus Aktif.
+        if (foundKey !== "admin") {
+            const status = String(foundAdmin.status || "").trim().toLowerCase();
+
+            if (status !== "aktif") {
+                showToast("Akun administrator Anda tidak aktif.");
+                return;
+            }
+        }
+
+        // Simpan sesi login
+        const session = {
+            uid: foundKey,
+            nama: foundAdmin.nama || "ADMINISTRATOR",
+            email: foundAdmin.email || email,
+            Profil: foundAdmin.Profil || "",
+            loginAt: Date.now()
+        };
+
+        localStorage.setItem("adminLogin", JSON.stringify(session));
+
+        showToast("Login berhasil. Mengalihkan ke dashboard...", "success");
+
+        loginButton.innerHTML = '<i class="fa-solid fa-check"></i> LOGIN BERHASIL';
+
+        setTimeout(() => {
+            window.location.replace(DASHBOARD_URL);
+        }, 900);
+
+    } catch (error) {
+        console.error("Admin login error:", error);
+
+        if (error.code === "PERMISSION_DENIED") {
+            showToast("Akses database ditolak. Periksa Firebase Rules.");
+        } else {
+            showToast(error.message || "Terjadi kesalahan saat login.");
+        }
+
+    } finally {
+        // Jangan aktifkan ulang tombol ketika login sukses dan sedang redirect
+        if (!localStorage.getItem("adminLogin")) {
+            loginButton.disabled = false;
+            loginButton.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> MASUK KE DASHBOARD';
+        }
+    }
+});
+</script>
+
+</body>
+</html>

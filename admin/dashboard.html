@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b10808">
+<title>Dashboard Admin - Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #b10808;
+    --primary-dark: #850606;
+    --bg: #f5f6fa;
+    --text: #252a38;
+    --muted: #858b9a;
+    --sidebar-width: 265px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+.dashboard-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 27px;
+    box-shadow: 0 2px 15px rgba(0,0,0,.045);
+    z-index: 1000;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.hamburger {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: #fff1f1;
+    color: var(--primary);
+    border-radius: 11px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.hamburger:hover {
+    background: #ffe2e2;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #bd1010, #850606);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+}
+
+.header-brand h2 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.header-brand span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 3px;
+    letter-spacing: .8px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.admin-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.admin-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-header-name {
+    text-align: right;
+}
+
+.admin-header-name strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-header-name span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    width: var(--sidebar-width);
+    background: #fff;
+    border-right: 1px solid #eeeef2;
+    z-index: 900;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s ease;
+}
+
+.sidebar-label {
+    font-size: 9px;
+    font-weight: 800;
+    color: #a1a5b0;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-link {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 13px;
+    border-radius: 11px;
+    color: #626979;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.menu-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.menu-link:hover {
+    background: #fff3f3;
+    color: var(--primary);
+}
+
+.menu-link.active {
+    color: #fff;
+    background: linear-gradient(135deg, #bd1010, #930707);
+    box-shadow: 0 5px 13px rgba(177,8,8,.17);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #f0f0f3;
+    padding-top: 17px;
+}
+
+.sidebar-admin {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px 15px;
+}
+
+.sidebar-admin .admin-avatar {
+    flex-shrink: 0;
+}
+
+.sidebar-admin-info {
+    min-width: 0;
+}
+
+.sidebar-admin-info strong {
+    display: block;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-admin-info span {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.logout-button {
+    width: 100%;
+    min-height: 43px;
+    border: none;
+    background: #fff2f2;
+    color: var(--primary);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: .2s;
+}
+
+.logout-button:hover {
+    background: #ffe3e3;
+}
+
+/* CONTENT */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 95px 28px 30px;
+    min-height: 100vh;
+    transition: margin-left .3s ease;
+}
+
+/* SIDEBAR COLLAPSED */
+body.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 0;
+}
+
+/* OVERLAY MOBILE */
+.sidebar-overlay {
+    position: fixed;
+    inset: 70px 0 0;
+    background: rgba(20,20,30,.35);
+    z-index: 850;
+    display: none;
+}
+
+body.sidebar-mobile-open .sidebar-overlay {
+    display: block;
+}
+
+/* RESPONSIVE */
+@media(max-width: 760px) {
+    .dashboard-header {
+        padding: 0 15px;
+        height: 64px;
+    }
+
+    .sidebar {
+        top: 64px;
+        width: 275px;
+        transform: translateX(-100%);
+    }
+
+    body.sidebar-mobile-open .sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar-overlay {
+        inset: 64px 0 0;
+    }
+
+    body.sidebar-mobile-open .sidebar-overlay {
+        display: block;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 84px 15px 25px;
+    }
+
+    body.sidebar-collapsed .main-content {
+        margin-left: 0;
+    }
+
+    .header-brand h2 {
+        font-size: 12px;
+    }
+
+    .header-brand span {
+        font-size: 8px;
+    }
+
+    .header-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .hamburger {
+        width: 37px;
+        height: 37px;
+    }
+
+    .admin-header-name strong {
+        font-size: 10px;
+        max-width: 105px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-header-name span {
+        font-size: 8px;
+    }
+}
+
+@media(min-width: 761px) {
+    body.sidebar-collapsed .sidebar-overlay {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body style="visibility:hidden">
+
+<!-- HEADER -->
+<header class="dashboard-header">
+
+    <div class="header-left">
+        <button class="hamburger" id="hamburgerButton" type="button" aria-label="Buka menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="header-brand">
+
+ 
+        </div>
+    </div>
+
+    <div class="header-right">
+        <div class="admin-header-name">
+            <strong id="headerAdminName">Administrator</strong>
+            <span>Administrator</span>
+        </div>
+
+        <div class="admin-avatar" id="headerAdminAvatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+
+</header>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="adminSidebar">
+
+    <div class="sidebar-label">MENU UTAMA</div>
+
+    <nav class="sidebar-menu">
+
+        <a href="Tambah-data.html" class="menu-link">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Tambah Data</span>
+        </a>
+
+        <a href="Data-nasabah.html" class="menu-link">
+            <i class="fa-solid fa-users"></i>
+            <span>Data Nasabah</span>
+        </a>
+
+        <a href="Atur-iklan.html" class="menu-link">
+            <i class="fa-solid fa-rectangle-ad"></i>
+            <span>Atur Iklan</span>
+        </a>
+
+        <a href="Setting-contact.html" class="menu-link">
+            <i class="fa-solid fa-headset"></i>
+            <span>Setting Contact</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-admin">
+            <div class="admin-avatar" id="sidebarAdminAvatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="sidebar-admin-info">
+                <strong id="sidebarAdminName">Administrator</strong>
+                <span id="sidebarAdminEmail">admin@email.com</span>
+            </div>
+        </div>
+
+        <button type="button" class="logout-button" id="logoutButton">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Keluar dari Dashboard
+        </button>
+
+    </div>
+
+</aside>
+
+<!-- CONTENT KOSONG -->
+<main class="main-content" id="mainContent">
+    <!-- Konten dashboard akan ditambahkan nanti -->
+</main>
+
+<script>
+(function() {
+
+    // CEK LOGIN SEBELUM MENAMPILKAN HALAMAN
+    let adminSession = null;
+
+    try {
+        adminSession = JSON.parse(localStorage.getItem("adminLogin") || "null");
+    } catch (error) {
+        adminSession = null;
+    }
+
+    // Jika tidak login, langsung arahkan ke halaman login
+    if (
+        !adminSession ||
+        !adminSession.uid ||
+        !["admin", "admin2", "admin3"].includes(adminSession.uid)
+    ) {
+        localStorage.removeItem("adminLogin");
+        window.location.replace("login_admin.html");
+        return;
+    }
+
+    // Login terdeteksi: baru tampilkan halaman
+    document.body.style.visibility = "visible";
+
+    const adminName = adminSession.nama || "Administrator";
+    const adminEmail = adminSession.email || "";
+    const adminPhoto = adminSession.Profil || "";
+
+    document.getElementById("headerAdminName").textContent = adminName;
+    document.getElementById("sidebarAdminName").textContent = adminName;
+    document.getElementById("sidebarAdminEmail").textContent = adminEmail;
+
+    // Foto profil admin
+    function setAdminAvatar(elementId) {
+        const element = document.getElementById(elementId);
+
+        if (adminPhoto) {
+            const img = document.createElement("img");
+            img.src = adminPhoto;
+            img.alt = "Foto Admin";
+
+            img.onerror = function() {
+                element.innerHTML = '<i class="fa-solid fa-user"></i>';
+            };
+
+            element.innerHTML = "";
+            element.appendChild(img);
+        }
+    }
+
+    setAdminAvatar("headerAdminAvatar");
+    setAdminAvatar("sidebarAdminAvatar");
+
+    // HAMBURGER
+    const hamburger = document.getElementById("hamburgerButton");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    hamburger.addEventListener("click", function() {
+        if (window.innerWidth <= 760) {
+            document.body.classList.toggle("sidebar-mobile-open");
+        } else {
+            document.body.classList.toggle("sidebar-collapsed");
+        }
+    });
+
+    overlay.addEventListener("click", function() {
+        document.body.classList.remove("sidebar-mobile-open");
+    });
+
+    // Tutup sidebar setelah memilih menu di HP
+    document.querySelectorAll(".sidebar-menu .menu-link").forEach(link => {
+        link.addEventListener("click", function() {
+            if (window.innerWidth <= 760) {
+                document.body.classList.remove("sidebar-mobile-open");
+            }
+        });
+    });
+
+    // LOGOUT
+    document.getElementById("logoutButton").addEventListener("click", function() {
+        const confirmed = confirm("Apakah Anda yakin ingin keluar dari dashboard?");
+
+        if (!confirmed) return;
+
+        localStorage.removeItem("adminLogin");
+        window.location.replace("login_admin.html");
+    });
+
+})();
+</script>
+
+</body>
+</html>

@@ -527,7 +527,7 @@ button {
 
 .qris-hint {
   margin-top: 10px;
-  color: #8b95a6;
+  color: #ffffff;
   text-align: center;
   font-size: 10px;
   line-height: 1.6;
@@ -1114,7 +1114,7 @@ if (
   localStorage.getItem("isLogin") !== "true" ||
   !userData?.id
 ) {
-  window.location.replace("login.html");
+  window.location.replace("index.html");
 }
 
 // ==========================================
@@ -1580,7 +1580,7 @@ getElement("logoutButton").addEventListener("click", function() {
   localStorage.removeItem("isLogin");
   localStorage.removeItem("userData");
 
-  window.location.replace("login.html");
+  window.location.replace("index.html");
 });
 
 // ==========================================

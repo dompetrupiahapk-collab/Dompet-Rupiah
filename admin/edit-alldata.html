@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Data Nasabah - Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+>
+
+<style>
+
+:root {
+    --primary: #b10808;
+    --primary-dark: #900606;
+    --bg: #f5f6fa;
+    --text: #242424;
+    --muted: #888;
+    --border: #eaeaea;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    background: linear-gradient(120deg, #a50000, #cf2020);
+    color: white;
+    padding: 17px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 15px rgba(100,0,0,.13);
+}
+
+.header-inner {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.back-btn {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.12);
+    color: white;
+    border-radius: 11px;
+    cursor: pointer;
+}
+
+.header-title h2 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.header-title p {
+    font-size: 10px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
+
+.container {
+    max-width: 900px;
+    margin: 23px auto;
+    padding: 0 16px 45px;
+}
+
+/* =====================================
+   INFO
+===================================== */
+
+.info-banner {
+    background: #fff;
+    border: 1px solid #f0dada;
+    border-left: 4px solid var(--primary);
+    padding: 14px;
+    border-radius: 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.info-banner i {
+    color: var(--primary);
+    margin-top: 2px;
+}
+
+.info-banner p {
+    color: #666;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.info-banner strong {
+    color: #333;
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+.section-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    background: #fff0f0;
+    flex-shrink: 0;
+}
+
+.section-heading h3 {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #999;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* =====================================
+   GRID
+===================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #e6e6e6;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.field textarea {
+    height: 75px;
+    padding: 12px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(177,8,8,.06);
+}
+
+.field small {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.required {
+    color: var(--primary);
+}
+
+.readonly-field {
+    background: #f5f5f5 !important;
+    color: #888 !important;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   CLOUDINARY IMAGE UPLOAD
+===================================== */
+
+.image-upload-box {
+    margin-top: 9px;
+    border: 1px dashed #d8d8d8;
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 11px;
+}
+
+.image-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.image-upload-input {
+    display: none;
+}
+
+.image-upload-btn {
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid #f0caca;
+    border-radius: 8px;
+    background: #fff5f5;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: .2s;
+}
+
+.image-upload-btn:hover {
+    background: #ffeaea;
+}
+
+.image-upload-btn:active {
+    transform: scale(.98);
+}
+
+.image-upload-status {
+    margin-top: 8px;
+    font-size: 9px;
+    color: #999;
+    line-height: 1.5;
+}
+
+.image-upload-status.success {
+    color: #16853a;
+}
+
+.image-upload-status.error {
+    color: #c52222;
+}
+
+.image-upload-progress {
+    width: 100%;
+    height: 4px;
+    background: #eeeeee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+    display: none;
+}
+
+.image-upload-progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--primary);
+    transition: width .2s ease;
+}
+
+.image-upload-preview {
+    display: none;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: white;
+    padding: 4px;
+    margin-top: 9px;
+}
+
+/* =====================================
+   CONTACT
+===================================== */
+
+.contact-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.contact-title {
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 13px;
+    color: var(--primary);
+}
+
+/* =====================================
+   BANK
+===================================== */
+
+.bank-box {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 13px;
+}
+
+.bank-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.bank-heading img {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 1px solid #eee;
+    padding: 5px;
+    background: white;
+}
+
+.bank-heading strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.bank-heading span {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.remove-bank {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 9px;
+    color: #c52222;
+    background: #fff0f0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.add-bank-btn {
+    width: 100%;
+    height: 43px;
+    border: 1px dashed var(--primary);
+    border-radius: 9px;
+    color: var(--primary);
+    background: #fff8f8;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 3px 0 16px;
+}
+
+.add-bank-btn:hover {
+    background: #ffeded;
+}
+
+/* =====================================
+   QRIS
+===================================== */
+
+.qris-box {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.qris-preview {
+    max-width: 160px;
+    max-height: 160px;
+    object-fit: contain;
+    display: none;
+    margin-top: 12px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    padding: 5px;
+}
+
+/* =====================================
+   CREATED INFO
+===================================== */
+
+.created-info {
+    background: #f7f7f7;
+    border: 1px solid #eee;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+.created-info span {
+    font-size: 10px;
+    color: #888;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.created-info strong {
+    font-size: 12px;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   SAVE
+===================================== */
+
+.save-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-btn,
+.cancel-btn {
+    height: 47px;
+    border: none;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.save-btn {
+    flex: 1;
+    background: var(--primary);
+    color: white;
+}
+
+.save-btn:hover {
+    background: var(--primary-dark);
+}
+
+.save-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.cancel-btn {
+    padding: 0 20px;
+    color: #555;
+    background: #eaeaea;
+}
+
+/* =====================================
+   LOADING / ERROR
+===================================== */
+
+.loading-state,
+.error-state {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.loading-state i,
+.error-state i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.error-state i {
+    color: var(--primary);
+}
+
+/* =====================================
+   TOAST
+===================================== */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: #222;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 11px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+    max-width: calc(100% - 30px);
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:600px) {
+
+    .header {
+        padding: 14px;
+    }
+
+    .container {
+        margin-top: 15px;
+        padding: 0 11px 35px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .save-area {
+        position: sticky;
+        bottom: 10px;
+        background: rgba(245,246,250,.95);
+        padding: 8px 0;
+        z-index: 10;
+    }
+
+    .cancel-btn {
+        padding: 0 15px;
+    }
+
+    .image-upload-row {
+        display: block;
+    }
+
+    .image-upload-btn {
+        width: 100%;
+    }
+}
+
+</style>
+</head>
+
+<body style="visibility:hidden">
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <button class="back-btn" id="backButton">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="header-title">
+            <h2>Edit Data Nasabah</h2>
+            <p>Perbarui informasi lengkap nasabah</p>
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div id="loadingState" class="loading-state">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Memuat data nasabah...
+    </div>
+
+    <div id="errorState" class="error-state" style="display:none">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        <strong>Data tidak dapat dimuat</strong>
+
+        <p id="errorMessage"></p>
+
+    </div>
+
+    <form id="editForm" style="display:none">
+
+        <div class="info-banner">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+                Kamu dapat mengubah seluruh informasi nasabah.
+                <strong>Waktu dibuat tidak dapat diedit</strong>
+                dan akan tetap menggunakan data awal.
+            </p>
+
+        </div>
+
+        <!-- =====================================
+             IDENTITAS
+        ====================================== -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h3>Informasi Nasabah</h3>
+                    <p>Identitas dan informasi utama nasabah</p>
+                </div>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="field full">
+
+                    <label>
+                        Nama Lengkap
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nama"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Nomor HP
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nomorHp"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Status Nasabah
+                        <span class="required">*</span>
+                    </label>
+
+                    <select id="status" required>
+
+                        <option value="Aktif">Aktif</option>
+                        <option value="Tidak Aktif">Tidak Aktif</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Lunas">Lunas</option>
+                        <option value="Ditolak">Ditolak</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label>Produk Aplikasi</label>
+
+                    <input
+                        type="text"
+                        id="produkAplikasi"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Jumlah Pinjaman (Rp)
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="pinjaman"
+                        min="0"
+                        step="1"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Total Tagihan (Rp)
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        id="tagihan"
+                        min="0"
+                        step="1"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label>
+                        Tanggal Jatuh Tempo
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="tglJatuhTempo"
+                        required
+                    >
+
+                </div>
+
+                <!-- FOTO KTP -->
+
+                <div class="field full">
+
+                    <label>Foto KTP</label>
+
+                    <input
+                        type="url"
+                        id="fotoKtp"
+                        placeholder="URL foto KTP"
+                    >
+
+                    <div id="fotoKtpUpload"></div>
+
+                    <small>
+                        Masukkan URL secara manual atau upload gambar melalui Cloudinary.
+                    </small>
+
+                </div>
+
+                <div class="field full">
+
+                    <div class="created-info">
+
+                        <span>
+                            <i class="fa-solid fa-lock"></i>
+                            Waktu Dibuat (Tidak Bisa Diedit)
+                        </span>
+
+                        <strong id="dibuatPada">-</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             KONTAK DARURAT
+        ====================================== -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-address-book"></i>
+                </div>
+
+                <div>
+
+                    <h3>Informasi Kontak Darurat</h3>
+
+                    <p>
+                        Perbarui seluruh kontak kerabat nasabah
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="contactContainer"></div>
+
+        </section>
+
+        <!-- =====================================
+             PEMBAYARAN
+        ====================================== -->
+
+        <section class="card">
+
+            <div class="section-heading">
+
+                <div class="section-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <div>
+
+                    <h3>Metode Pembayaran</h3>
+
+                    <p>
+                        Kelola semua bank, rekening VA, dan QRIS
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="bankContainer"></div>
+
+            <button
+                type="button"
+                class="add-bank-btn"
+                id="addBankButton"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                TAMBAHKAN BANK
+
+            </button>
+
+            <div class="qris-box">
+
+                <div class="bank-heading">
+
+                    <img
+                        src="https://i.ibb.co.com/5WMs0V47/quick-response-code-indonesia-standard-qris-logo-png-seeklogo-391791.png"
+                        alt="QRIS"
+                    >
+
+                    <div>
+
+                        <strong>Metode QRIS</strong>
+
+                        <span>
+                            Informasi pembayaran QRIS
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="grid">
+
+                    <!-- LOGO QRIS -->
+
+                    <div class="field full">
+
+                        <label>Logo QRIS (URL)</label>
+
+                        <input
+                            type="url"
+                            id="qrisLogo"
+                            placeholder="https://contoh.com/logo-qris.png"
+                        >
+
+                        <div id="qrisLogoUpload"></div>
+
+                    </div>
+
+                    <!-- GAMBAR QRIS -->
+
+                    <div class="field full">
+
+                        <label>Gambar QRIS (URL)</label>
+
+                        <input
+                            type="url"
+                            id="qrisGambar"
+                            placeholder="https://contoh.com/gambar-qris.png"
+                        >
+
+                        <div id="qrisGambarUpload"></div>
+
+                        <img
+                            id="qrisPreview"
+                            class="qris-preview"
+                            alt="Preview QRIS"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             BUTTON
+        ====================================== -->
+
+        <div class="save-area">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                id="cancelButton"
+            >
+                Batal
+            </button>
+
+            <button
+                type="submit"
+                class="save-btn"
+                id="saveButton"
+            >
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                SIMPAN PERUBAHAN
+
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+
+<script type="module">
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* =====================================
+   CEK SESSION ADMIN
+===================================== */
+
+let adminSession = null;
+
+try {
+
+    adminSession = JSON.parse(
+        localStorage.getItem("adminLogin") || "null"
+    );
+
+} catch (error) {
+
+    adminSession = null;
+
+}
+
+if (
+    !adminSession ||
+    !adminSession.uid ||
+    !["admin", "admin2", "admin3"].includes(adminSession.uid)
+) {
+
+    localStorage.removeItem("adminLogin");
+
+    window.location.replace("login_admin.html");
+
+    throw new Error("Akses ditolak. Admin belum login.");
+
+}
+
+document.body.style.visibility = "visible";
+
+
+/* =====================================
+   CLOUDINARY CONFIGURATION
+===================================== */
+
+const CLOUDINARY_CLOUD_NAME = "hzm0pjuh";
+
+const CLOUDINARY_UPLOAD_PRESET = "dompetrupiah";
+
+const CLOUDINARY_FOLDER = "dompetrupiah";
+
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+
+
+/* =====================================
+   CLOUDINARY UPLOAD
+===================================== */
+
+async function uploadToCloudinary(
+    file,
+    statusElement,
+    progressElement
+) {
+
+    if (!file) {
+        throw new Error("Silakan pilih gambar terlebih dahulu.");
+    }
+
+    if (!file.type.startsWith("image/")) {
+        throw new Error("File harus berupa gambar.");
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        throw new Error(
+            "Ukuran gambar maksimal 8 MB: " + file.name
+        );
+    }
+
+    if (!CLOUDINARY_CLOUD_NAME) {
+        throw new Error(
+            "Cloud Name Cloudinary belum diisi."
+        );
+    }
+
+    const updateStatus = (
+        message,
+        className = "image-upload-status"
+    ) => {
+
+        if (statusElement) {
+
+            statusElement.textContent = message;
+
+            statusElement.className = className;
+
+        }
+
+    };
+
+    const updateProgress = (percent) => {
+
+        if (progressElement) {
+
+            progressElement.style.width =
+                percent + "%";
+
+            if (progressElement.parentElement) {
+
+                progressElement.parentElement.style.display =
+                    "block";
+
+            }
+
+        }
+
+    };
+
+    updateStatus("Sedang mengunggah gambar...");
+
+    updateProgress(0);
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+
+    formData.append(
+        "upload_preset",
+        CLOUDINARY_UPLOAD_PRESET
+    );
+
+    formData.append(
+        "folder",
+        CLOUDINARY_FOLDER
+    );
+
+    try {
+
+        const result = await new Promise(
+            (resolve, reject) => {
+
+                const xhr = new XMLHttpRequest();
+
+                xhr.open(
+                    "POST",
+                    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`
+                );
+
+                xhr.upload.addEventListener(
+                    "progress",
+                    (event) => {
+
+                        if (event.lengthComputable) {
+
+                            const percent =
+                                Math.round(
+                                    (event.loaded /
+                                        event.total) *
+                                    100
+                                );
+
+                            updateProgress(percent);
+
+                            updateStatus(
+                                "Mengunggah gambar... " +
+                                percent +
+                                "%"
+                            );
+
+                        }
+
+                    }
+                );
+
+                xhr.onload = () => {
+
+                    let data = {};
+
+                    try {
+
+                        data = JSON.parse(
+                            xhr.responseText
+                        );
+
+                    } catch (error) {
+
+                        reject(
+                            new Error(
+                                "Respons Cloudinary tidak valid."
+                            )
+                        );
+
+                        return;
+
+                    }
+
+                    if (
+                        xhr.status >= 200 &&
+                        xhr.status < 300 &&
+                        data.secure_url
+                    ) {
+
+                        resolve(data);
+
+                    } else {
+
+                        reject(
+                            new Error(
+                                data.error?.message ||
+                                "Upload Cloudinary gagal."
+                            )
+                        );
+
+                    }
+
+                };
+
+                xhr.onerror = () => {
+
+                    reject(
+                        new Error(
+                            "Koneksi ke Cloudinary gagal."
+                        )
+                    );
+
+                };
+
+                xhr.onabort = () => {
+
+                    reject(
+                        new Error(
+                            "Upload gambar dibatalkan."
+                        )
+                    );
+
+                };
+
+                xhr.send(formData);
+
+            }
+        );
+
+        updateProgress(100);
+
+        updateStatus(
+            "Upload berhasil.",
+            "image-upload-status success"
+        );
+
+        return result.secure_url;
+
+    } catch (error) {
+
+        updateStatus(
+            error.message,
+            "image-upload-status error"
+        );
+
+        throw error;
+
+    }
+
+}
+
+
+/* =====================================
+   IMAGE UPLOAD FIELD
+===================================== */
+
+function buatImageUploadField({
+    container,
+    input,
+    label = "Upload Gambar",
+    preview = true
+}) {
+
+    const box = document.createElement("div");
+
+    box.className = "image-upload-box";
+
+    const row = document.createElement("div");
+
+    row.className = "image-upload-row";
+
+    const fileInput =
+        document.createElement("input");
+
+    fileInput.type = "file";
+
+    fileInput.accept = "image/*";
+
+    fileInput.className =
+        "image-upload-input";
+
+    const uploadButton =
+        document.createElement("label");
+
+    uploadButton.className =
+        "image-upload-btn";
+
+    uploadButton.innerHTML = `
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+        ${label}
+    `;
+
+    uploadButton.appendChild(fileInput);
+
+    row.appendChild(uploadButton);
+
+    const status =
+        document.createElement("div");
+
+    status.className =
+        "image-upload-status";
+
+    status.textContent =
+        "Pilih gambar untuk mengunggah ke Cloudinary.";
+
+    const progress =
+        document.createElement("div");
+
+    progress.className =
+        "image-upload-progress";
+
+    const progressBar =
+        document.createElement("div");
+
+    progressBar.className =
+        "image-upload-progress-bar";
+
+    progress.appendChild(progressBar);
+
+    let previewImage = null;
+
+    if (preview) {
+
+        previewImage =
+            document.createElement("img");
+
+        previewImage.className =
+            "image-upload-preview";
+
+        previewImage.alt =
+            "Preview gambar";
+
+        if (input.value.trim()) {
+
+            previewImage.src =
+                input.value.trim();
+
+            previewImage.style.display =
+                "block";
+
+        }
+
+        box.appendChild(previewImage);
+
+    }
+
+    box.append(
+        row,
+        status,
+        progress
+    );
+
+    fileInput.addEventListener(
+        "change",
+        async () => {
+
+            const file =
+                fileInput.files?.[0];
+
+            if (!file) return;
+
+            uploadButton.style.pointerEvents =
+                "none";
+
+            uploadButton.style.opacity =
+                ".6";
+
+            status.className =
+                "image-upload-status";
+
+            status.textContent =
+                "Menyiapkan upload...";
+
+            progress.style.display =
+                "block";
+
+            progressBar.style.width =
+                "0%";
+
+            try {
+
+                const secureUrl =
+                    await uploadToCloudinary(
+                        file,
+                        status,
+                        progressBar
+                    );
+
+                input.value =
+                    secureUrl;
+
+                input.dispatchEvent(
+                    new Event(
+                        "input",
+                        {
+                            bubbles: true
+                        }
+                    )
+                );
+
+                if (previewImage) {
+
+                    previewImage.src =
+                        secureUrl;
+
+                    previewImage.style.display =
+                        "block";
+
+                }
+
+                status.className =
+                    "image-upload-status success";
+
+                status.textContent =
+                    "Gambar berhasil diupload ke Cloudinary.";
+
+                showToast(
+                    "Gambar berhasil diupload."
+                );
+
+            } catch (error) {
+
+                status.className =
+                    "image-upload-status error";
+
+                status.textContent =
+                    error.message ||
+                    "Upload gambar gagal.";
+
+            } finally {
+
+                uploadButton.style.pointerEvents =
+                    "";
+
+                uploadButton.style.opacity =
+                    "";
+
+                fileInput.value = "";
+
+            }
+
+        }
+    );
+
+    container.appendChild(box);
+
+    return box;
+
+}
+
+
+/* =====================================
+   FIREBASE
+===================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+
+    authDomain:
+        "dompetrupiah-70db1.firebaseapp.com",
+
+    databaseURL:
+        "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+        "dompetrupiah-70db1",
+
+    storageBucket:
+        "dompetrupiah-70db1.firebasestorage.app",
+
+    messagingSenderId:
+        "667126023290",
+
+    appId:
+        "1:667126023290:web:5fb190329945f9068327c3",
+
+    measurementId:
+        "G-XE48BHBTHJ"
+
+};
+
+const app =
+    initializeApp(firebaseConfig);
+
+const database =
+    getDatabase(app);
+
+
+/* =====================================
+   ID NASABAH DARI URL
+===================================== */
+
+const params =
+    new URLSearchParams(
+        window.location.search
+    );
+
+const nasabahId =
+    params.get("id");
+
+const nasabahRef =
+    nasabahId
+        ? ref(
+            database,
+            "Datanasabah/" +
+            nasabahId
+        )
+        : null;
+
+
+let dataAsli = null;
+
+let qrisDataAsli = {};
+
+let bankCounter = 0;
+
+
+const contactContainer =
+    document.getElementById(
+        "contactContainer"
+    );
+
+const bankContainer =
+    document.getElementById(
+        "bankContainer"
+    );
+
+const editForm =
+    document.getElementById(
+        "editForm"
+    );
+
+const saveButton =
+    document.getElementById(
+        "saveButton"
+    );
+
+
+/* =====================================
+   TOAST
+===================================== */
+
+let toastTimer;
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+    toast.textContent =
+        message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        }, 2800);
+
+}
+
+
+/* =====================================
+   ERROR / LOADING
+===================================== */
+
+function showError(message) {
+
+    document.getElementById(
+        "loadingState"
+    ).style.display = "none";
+
+    editForm.style.display =
+        "none";
+
+    document.getElementById(
+        "errorState"
+    ).style.display = "block";
+
+    document.getElementById(
+        "errorMessage"
+    ).textContent =
+        message;
+
+}
+
+
+/* =====================================
+   FORMAT TANGGAL INPUT
+===================================== */
+
+function formatDateInput(value) {
+
+    if (!value) return "";
+
+    const text =
+        String(value);
+
+    if (
+        /^\d{4}-\d{2}-\d{2}$/.test(
+            text
+        )
+    ) {
+
+        return text;
+
+    }
+
+    const date =
+        new Date(text);
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return "";
+
+    }
+
+    const year =
+        date.getFullYear();
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0");
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+/* =====================================
+   FORMAT WAKTU DIBUAT
+===================================== */
+
+function formatDibuatPada(value) {
+
+    if (!value)
+        return "Tidak tersedia";
+
+    const date =
+        new Date(value);
+
+    if (
+        Number.isNaN(
+            date.getTime()
+        )
+    ) {
+
+        return String(value);
+
+    }
+
+    return date.toLocaleString(
+        "id-ID",
+        {
+            dateStyle: "long",
+            timeStyle: "short"
+        }
+    );
+
+}
+
+
+/* =====================================
+   VALIDASI URL
+===================================== */
+
+function validasiURL(
+    value,
+    label,
+    wajib = false
+) {
+
+    const text =
+        String(value || "").trim();
+
+    if (!text) {
+
+        if (wajib) {
+
+            throw new Error(
+                label +
+                " wajib diisi."
+            );
+
+        }
+
+        return "";
+
+    }
+
+    let url;
+
+    try {
+
+        url =
+            new URL(text);
+
+    } catch {
+
+        throw new Error(
+            label +
+            " bukan URL yang valid."
+        );
+
+    }
+
+    if (
+        !["http:", "https:"]
+            .includes(url.protocol)
+    ) {
+
+        throw new Error(
+            label +
+            " harus menggunakan HTTP atau HTTPS."
+        );
+
+    }
+
+    return url.href;
+
+}
+
+
+/* =====================================
+   BUAT FORM KONTAK DARURAT
+===================================== */
+
+function buatFormKontak(
+    nomor,
+    data = {}
+) {
+
+    const box =
+        document.createElement("div");
+
+    box.className =
+        "contact-card";
+
+    const title =
+        document.createElement("div");
+
+    title.className =
+        "contact-title";
+
+    title.textContent =
+        "KONTAK DARURAT " +
+        nomor;
+
+    const grid =
+        document.createElement("div");
+
+    grid.className =
+        "grid";
+
+    const fields = [
+
+        {
+            key: "namaKerabat",
+            label: "Nama Kerabat",
+            placeholder:
+                "Masukkan nama kerabat"
+        },
+
+        {
+            key: "hubunganKerabat",
+            label: "Hubungan",
+            placeholder:
+                "Contoh: Orang Tua"
+        },
+
+        {
+            key: "nomorPonselKerabat",
+            label: "Nomor Ponsel",
+            placeholder:
+                "Masukkan nomor ponsel"
+        }
+
+    ];
+
+    fields.forEach(field => {
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.className =
+            "field";
+
+        const label =
+            document.createElement(
+                "label"
+            );
+
+        label.textContent =
+            field.label;
+
+        const input =
+            document.createElement(
+                "input"
+            );
+
+        input.type =
+            "text";
+
+        input.dataset.contactKey =
+            field.key;
+
+        input.dataset.contactNumber =
+            nomor;
+
+        input.placeholder =
+            field.placeholder;
+
+        input.value =
+            data[field.key] ?? "";
+
+        wrapper.append(
+            label,
+            input
+        );
+
+        grid.appendChild(
+            wrapper
+        );
+
+    });
+
+    box.append(
+        title,
+        grid
+    );
+
+    contactContainer.appendChild(
+        box
+    );
+
+}
+
+
+/* =====================================
+   BUAT FORM BANK DINAMIS
+===================================== */
+
+function buatFormBank(
+    key = "",
+    data = {}
+) {
+
+    bankCounter++;
+
+    const box =
+        document.createElement("div");
+
+    box.className =
+        "bank-box";
+
+    box.dataset.bankKey =
+        key || "";
+
+    box._originalData =
+        data || {};
+
+    const heading =
+        document.createElement("div");
+
+    heading.className =
+        "bank-heading";
+
+    const preview =
+        document.createElement("img");
+
+    preview.alt =
+        "Logo bank";
+
+    const headingText =
+        document.createElement("div");
+
+    const headingName =
+        document.createElement(
+            "strong"
+        );
+
+    headingName.textContent =
+        data.namaBank ||
+        key ||
+        "Bank Baru";
+
+    const headingDescription =
+        document.createElement(
+            "span"
+        );
+
+    headingDescription.textContent =
+        "Informasi rekening virtual account";
+
+    headingText.append(
+        headingName,
+        headingDescription
+    );
+
+    const removeButton =
+        document.createElement(
+            "button"
+        );
+
+    removeButton.type =
+        "button";
+
+    removeButton.className =
+        "remove-bank";
+
+    removeButton.innerHTML =
+        '<i class="fa-solid fa-trash"></i>';
+
+    removeButton.title =
+        "Hapus bank";
+
+    heading.append(
+        preview,
+        headingText,
+        removeButton
+    );
+
+    const grid =
+        document.createElement(
+            "div"
+        );
+
+    grid.className =
+        "grid";
+
+
+    function buatField(
+        labelText,
+        className,
+        value,
+        placeholder,
+        type = "text"
+    ) {
+
+        const wrapper =
+            document.createElement(
+                "div"
+            );
+
+        wrapper.className =
+            "field " +
+            (className || "");
+
+        const label =
+            document.createElement(
+                "label"
+            );
+
+        label.textContent =
+            labelText;
+
+        const input =
+            document.createElement(
+                "input"
+            );
+
+        input.type =
+            type;
+
+        input.value =
+            value ?? "";
+
+        input.placeholder =
+            placeholder;
+
+        input.dataset.bankField =
+            type === "url"
+                ? "logo"
+                : labelText
+                    .toLowerCase()
+                    .includes("nomor")
+                        ? "nomorVA"
+                        : "namaBank";
+
+        wrapper.append(
+            label,
+            input
+        );
+
+        return {
+            wrapper,
+            input
+        };
+
+    }
+
+
+    const namaField =
+        buatField(
+            "Nama Bank",
+            "",
+            data.namaBank ||
+            key,
+            "Contoh: BCA"
+        );
+
+
+    const vaField =
+        buatField(
+            "Nomor VA",
+            "",
+            data.nomorVA ||
+            "",
+            "Masukkan nomor VA"
+        );
+
+    vaField.input.dataset.bankField =
+        "nomorVA";
+
+    vaField.input.inputMode =
+        "numeric";
+
+
+    const logoField =
+        buatField(
+            "Logo Bank (URL)",
+            "full",
+            data.logo ||
+            "",
+            "https://contoh.com/logo-bank.png",
+            "url"
+        );
+
+    logoField.input.dataset.bankField =
+        "logo";
+
+
+    grid.append(
+        namaField.wrapper,
+        vaField.wrapper,
+        logoField.wrapper
+    );
+
+
+    function updatePreview() {
+
+        const url =
+            logoField.input.value.trim();
+
+        if (url) {
+
+            preview.src =
+                url;
+
+            preview.style.visibility =
+                "visible";
+
+        } else {
+
+            preview.removeAttribute(
+                "src"
+            );
+
+            preview.style.visibility =
+                "hidden";
+
+        }
+
+    }
+
+
+    function updateHeading() {
+
+        headingName.textContent =
+            namaField.input.value.trim() ||
+            "Bank Baru";
+
+    }
+
+
+    namaField.input.addEventListener(
+        "input",
+        updateHeading
+    );
+
+    logoField.input.addEventListener(
+        "input",
+        updatePreview
+    );
+
+
+    removeButton.addEventListener(
+        "click",
+        () => {
+
+            box.remove();
+
+            showToast(
+                "Form bank dihapus."
+            );
+
+        }
+    );
+
+
+    box.append(
+        heading,
+        grid
+    );
+
+    bankContainer.appendChild(
+        box
+    );
+
+
+    /* =====================================
+       UPLOAD LOGO BANK
+    ===================================== */
+
+    buatImageUploadField({
+        container:
+            logoField.wrapper,
+
+        input:
+            logoField.input,
+
+        label:
+            "Upload Logo Bank"
+    });
+
+
+    updatePreview();
+
+    return box;
+
+}
+
+
+/* =====================================
+   LOAD DATA NASABAH
+===================================== */
+
+async function loadDataNasabah() {
+
+    if (!nasabahId) {
+
+        showError(
+            "ID nasabah tidak ditemukan pada URL."
+        );
+
+        return;
+
+    }
+
+    try {
+
+        const snapshot =
+            await get(
+                nasabahRef
+            );
+
+        if (!snapshot.exists()) {
+
+            showError(
+                "Data nasabah tidak ditemukan di Firebase."
+            );
+
+            return;
+
+        }
+
+        dataAsli =
+            snapshot.val() ||
+            {};
+
+
+        /* IDENTITAS */
+
+        document.getElementById(
+            "nama"
+        ).value =
+            dataAsli.nama ??
+            "";
+
+        document.getElementById(
+            "nomorHp"
+        ).value =
+            dataAsli.nomorHp ??
+            "";
+
+        document.getElementById(
+            "status"
+        ).value =
+            dataAsli.status ||
+            "Aktif";
+
+        document.getElementById(
+            "produkAplikasi"
+        ).value =
+            dataAsli.produkAplikasi ??
+            "";
+
+        document.getElementById(
+            "pinjaman"
+        ).value =
+            dataAsli.pinjaman ??
+            0;
+
+        document.getElementById(
+            "tagihan"
+        ).value =
+            dataAsli.tagihan ??
+            0;
+
+        document.getElementById(
+            "tglJatuhTempo"
+        ).value =
+            formatDateInput(
+                dataAsli.tglJatuhTempo
+            );
+
+        document.getElementById(
+            "fotoKtp"
+        ).value =
+            dataAsli.fotoKtp ??
+            "";
+
+        document.getElementById(
+            "dibuatPada"
+        ).textContent =
+            formatDibuatPada(
+                dataAsli.dibuatPada
+            );
+
+
+        /* KONTAK DARURAT */
+
+        contactContainer.innerHTML =
+            "";
+
+        const kontak =
+            dataAsli
+                .informasiKontakDarurat ||
+            {};
+
+        buatFormKontak(
+            1,
+            kontak.kontak1 ||
+            {}
+        );
+
+        buatFormKontak(
+            2,
+            kontak.kontak2 ||
+            {}
+        );
+
+        buatFormKontak(
+            3,
+            kontak.kontak3 ||
+            {}
+        );
+
+
+        /* METODE PEMBAYARAN */
+
+        bankContainer.innerHTML =
+            "";
+
+        const metode =
+            dataAsli.metodePembayaran ||
+            {};
+
+        qrisDataAsli =
+            metode.QRIS ||
+            {};
+
+
+        Object.entries(
+            metode
+        ).forEach(
+            ([key, item]) => {
+
+                if (
+                    key.toUpperCase() ===
+                    "QRIS"
+                ) return;
+
+                buatFormBank(
+                    key,
+                    item || {}
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "qrisLogo"
+        ).value =
+            qrisDataAsli.logo ||
+            "";
+
+        document.getElementById(
+            "qrisGambar"
+        ).value =
+            qrisDataAsli.gambarQRIS ||
+            "";
+
+
+        updateQrisPreview();
+
+
+        document.getElementById(
+            "loadingState"
+        ).style.display =
+            "none";
+
+        editForm.style.display =
+            "block";
+
+
+        /* =====================================
+           UPLOAD FOTO KTP
+        ===================================== */
+
+        const fotoKtpUpload =
+            document.getElementById(
+                "fotoKtpUpload"
+            );
+
+        buatImageUploadField({
+
+            container:
+                fotoKtpUpload,
+
+            input:
+                document.getElementById(
+                    "fotoKtp"
+                ),
+
+            label:
+                "Upload Foto KTP"
+
+        });
+
+
+        /* =====================================
+           UPLOAD QRIS
+        ===================================== */
+
+        buatImageUploadField({
+
+            container:
+                document.getElementById(
+                    "qrisLogoUpload"
+                ),
+
+            input:
+                document.getElementById(
+                    "qrisLogo"
+                ),
+
+            label:
+                "Upload Logo QRIS"
+
+        });
+
+
+        buatImageUploadField({
+
+            container:
+                document.getElementById(
+                    "qrisGambarUpload"
+                ),
+
+            input:
+                document.getElementById(
+                    "qrisGambar"
+                ),
+
+            label:
+                "Upload Gambar QRIS"
+
+        });
+
+
+    } catch (error) {
+
+        console.error(
+            "Gagal mengambil data:",
+            error
+        );
+
+        showError(
+            error.message ||
+            "Gagal mengambil data dari Firebase."
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   PREVIEW QRIS
+===================================== */
+
+function updateQrisPreview() {
+
+    const url =
+        document.getElementById(
+            "qrisGambar"
+        ).value.trim();
+
+    const preview =
+        document.getElementById(
+            "qrisPreview"
+        );
+
+    if (!url) {
+
+        preview.style.display =
+            "none";
+
+        preview.removeAttribute(
+            "src"
+        );
+
+        return;
+
+    }
+
+    preview.src =
+        url;
+
+    preview.style.display =
+        "block";
+
+    preview.onerror =
+        () => {
+
+            preview.style.display =
+                "none";
+
+        };
+
+}
+
+
+/* =====================================
+   PREVIEW QRIS SAAT URL MANUAL DIUBAH
+===================================== */
+
+document.getElementById(
+    "qrisGambar"
+).addEventListener(
+    "input",
+    updateQrisPreview
+);
+
+
+/* =====================================
+   TAMBAHKAN BANK
+===================================== */
+
+document.getElementById(
+    "addBankButton"
+).addEventListener(
+    "click",
+    () => {
+
+        const box =
+            buatFormBank();
+
+        box.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        box.querySelector(
+            '[data-bank-field="namaBank"]'
+        ).focus();
+
+        showToast(
+            "Form bank baru ditambahkan."
+        );
+
+    }
+);
+
+
+/* =====================================
+   KUMPULKAN KONTAK
+===================================== */
+
+function kumpulkanKontak() {
+
+    const hasil = {
+
+        kontak1: {},
+
+        kontak2: {},
+
+        kontak3: {}
+
+    };
+
+
+    contactContainer
+        .querySelectorAll(
+            "[data-contact-key]"
+        )
+        .forEach(
+            input => {
+
+                const nomor =
+                    input.dataset.contactNumber;
+
+                const key =
+                    input.dataset.contactKey;
+
+                hasil[
+                    "kontak" +
+                    nomor
+                ][key] =
+                    input.value.trim();
+
+            }
+        );
+
+    return hasil;
+
+}
+
+
+/* =====================================
+   KUMPULKAN METODE PEMBAYARAN
+===================================== */
+
+function kumpulkanMetodePembayaran() {
+
+    const hasil = {};
+
+    const keyTerpakai =
+        new Set();
+
+    const bankForms =
+        bankContainer.querySelectorAll(
+            ".bank-box"
+        );
+
+
+    bankForms.forEach(
+        box => {
+
+            const namaBank =
+                box.querySelector(
+                    '[data-bank-field="namaBank"]'
+                ).value.trim();
+
+            const nomorVA =
+                box.querySelector(
+                    '[data-bank-field="nomorVA"]'
+                ).value.trim();
+
+            const logo =
+                box.querySelector(
+                    '[data-bank-field="logo"]'
+                ).value.trim();
+
+
+            if (!namaBank) {
+
+                throw new Error(
+                    "Nama bank wajib diisi."
+                );
+
+            }
+
+
+            if (!nomorVA) {
+
+                throw new Error(
+                    "Nomor VA " +
+                    namaBank +
+                    " wajib diisi."
+                );
+
+            }
+
+
+            if (!/^\d+$/.test(nomorVA)) {
+
+                throw new Error(
+                    "Nomor VA " +
+                    namaBank +
+                    " hanya boleh berisi angka."
+                );
+
+            }
+
+
+            const logoValid =
+                validasiURL(
+                    logo,
+                    "Logo " +
+                    namaBank,
+                    true
+                );
+
+
+            const key =
+                namaBank
+                    .toUpperCase()
+                    .replace(
+                        /[.#$/\[\]]/g,
+                        ""
+                    )
+                    .replace(
+                        /\s+/g,
+                        "_"
+                    )
+                    .replace(
+                        /[^A-Z0-9_-]/g,
+                        ""
+                    );
+
+
+            if (
+                !key ||
+                key === "QRIS"
+            ) {
+
+                throw new Error(
+                    "Nama bank tersebut tidak dapat digunakan."
+                );
+
+            }
+
+
+            if (
+                keyTerpakai.has(key)
+            ) {
+
+                throw new Error(
+                    "Nama bank " +
+                    namaBank +
+                    " duplikat."
+                );
+
+            }
+
+
+            keyTerpakai.add(key);
+
+
+            hasil[key] = {
+
+                ...(box._originalData || {}),
+
+                namaBank,
+
+                nomorVA,
+
+                logo:
+                    logoValid
+
+            };
+
+        }
+    );
+
+
+    const qrisLogo =
+        validasiURL(
+            document.getElementById(
+                "qrisLogo"
+            ).value,
+            "Logo QRIS"
+        );
+
+
+    const qrisGambar =
+        validasiURL(
+            document.getElementById(
+                "qrisGambar"
+            ).value,
+            "Gambar QRIS"
+        );
+
+
+    if (
+        Object.keys(
+            qrisDataAsli
+        ).length ||
+        qrisLogo ||
+        qrisGambar
+    ) {
+
+        hasil.QRIS = {
+
+            ...qrisDataAsli,
+
+            namaBank:
+                "QRIS",
+
+            logo:
+                qrisLogo,
+
+            gambarQRIS:
+                qrisGambar
+
+        };
+
+    }
+
+
+    return hasil;
+
+}
+
+
+/* =====================================
+   SIMPAN PERUBAHAN
+===================================== */
+
+editForm.addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        if (
+            !dataAsli ||
+            !nasabahRef
+        ) return;
+
+
+        const nama =
+            document.getElementById(
+                "nama"
+            ).value.trim();
+
+        const nomorHp =
+            document.getElementById(
+                "nomorHp"
+            ).value.trim();
+
+
+        const pinjaman =
+            Number(
+                document.getElementById(
+                    "pinjaman"
+                ).value
+            );
+
+        const tagihan =
+            Number(
+                document.getElementById(
+                    "tagihan"
+                ).value
+            );
+
+
+        const jatuhTempo =
+            document.getElementById(
+                "tglJatuhTempo"
+            ).value;
+
+
+        if (!nama) {
+
+            showToast(
+                "Nama nasabah wajib diisi."
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !nomorHp ||
+            !/^\d+$/.test(nomorHp)
+        ) {
+
+            showToast(
+                "Nomor HP hanya boleh berisi angka."
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isSafeInteger(
+                pinjaman
+            ) ||
+            pinjaman < 0
+        ) {
+
+            showToast(
+                "Jumlah pinjaman tidak valid."
+            );
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isSafeInteger(
+                tagihan
+            ) ||
+            tagihan < 0
+        ) {
+
+            showToast(
+                "Jumlah tagihan tidak valid."
+            );
+
+            return;
+
+        }
+
+
+        if (!jatuhTempo) {
+
+            showToast(
+                "Tanggal jatuh tempo wajib diisi."
+            );
+
+            return;
+
+        }
+
+
+        let fotoKtp;
+
+        let metodePembayaran;
+
+
+        try {
+
+            fotoKtp =
+                validasiURL(
+                    document.getElementById(
+                        "fotoKtp"
+                    ).value,
+                    "Foto KTP"
+                );
+
+
+            metodePembayaran =
+                kumpulkanMetodePembayaran();
+
+
+        } catch (error) {
+
+            showToast(
+                error.message
+            );
+
+            return;
+
+        }
+
+
+        const nomorHpTersimpan =
+            typeof dataAsli.nomorHp === "number"
+                ? Number(nomorHp)
+                : nomorHp;
+
+
+        if (
+            typeof dataAsli.nomorHp === "number" &&
+            !Number.isSafeInteger(
+                nomorHpTersimpan
+            )
+        ) {
+
+            showToast(
+                "Nomor HP terlalu panjang untuk disimpan sebagai angka."
+            );
+
+            return;
+
+        }
+
+
+        const updates = {
+
+            nama,
+
+            nomorHp:
+                nomorHpTersimpan,
+
+            status:
+                document.getElementById(
+                    "status"
+                ).value,
+
+            produkAplikasi:
+                document.getElementById(
+                    "produkAplikasi"
+                ).value.trim(),
+
+            pinjaman,
+
+            tagihan,
+
+            tglJatuhTempo:
+                jatuhTempo,
+
+            fotoKtp,
+
+            informasiKontakDarurat:
+                kumpulkanKontak(),
+
+            metodePembayaran
+
+        };
+
+
+        saveButton.disabled =
+            true;
+
+        saveButton.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN...';
+
+
+        try {
+
+            /*
+             * Update hanya field yang boleh diedit.
+             * dibuatPada sengaja tidak dimasukkan.
+             */
+
+            await update(
+                nasabahRef,
+                updates
+            );
+
+
+            showToast(
+                "Data nasabah berhasil diperbarui."
+            );
+
+
+            setTimeout(
+                () => {
+
+                    window.location.href =
+                        "Data-nasabah.html";
+
+                },
+                1100
+            );
+
+
+        } catch (error) {
+
+            console.error(
+                "Gagal menyimpan perubahan:",
+                error
+            );
+
+            showToast(
+                "Gagal menyimpan. Periksa Firebase Rules."
+            );
+
+
+        } finally {
+
+            saveButton.disabled =
+                false;
+
+            saveButton.innerHTML =
+                '<i class="fa-solid fa-floppy-disk"></i> SIMPAN PERUBAHAN';
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   TOMBOL KEMBALI
+===================================== */
+
+function kembaliKeDaftar() {
+
+    window.location.href =
+        "Data-nasabah.html";
+
+}
+
+document.getElementById(
+    "backButton"
+).addEventListener(
+    "click",
+    kembaliKeDaftar
+);
+
+document.getElementById(
+    "cancelButton"
+).addEventListener(
+    "click",
+    kembaliKeDaftar
+);
+
+
+/* =====================================
+   MULAI
+===================================== */
+
+loadDataNasabah();
+
+</script>
+
+</body>
+</html>
