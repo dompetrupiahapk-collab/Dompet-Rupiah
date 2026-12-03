@@ -1,0 +1,2234 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#b10808">
+  <meta name="description" content="Halaman akun nasabah DOMPETRUPIAH. Kelola informasi akun dan lihat ringkasan pinjaman Anda.">
+  <title>Saya - DOMPETRUPIAH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+<style>
+  :root {
+    --primary: #374fd8;
+    --primary-dark: #2538b8;
+    --primary-light: #edf0ff;
+    --background: #f5f6fa;
+    --text: #242424;
+    --muted: #858585;
+    --border: #eeeeee;
+    --white: #ffffff;
+    --shadow: 0 5px 20px rgba(40,60,160,.055);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 90px;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 17px;
+    box-shadow: 0 2px 12px rgba(40,60,160,.055);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: .1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 210px;
+  }
+
+  .menu-button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 11px;
+    background: #eef1ff;
+    color: var(--primary);
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-button:active {
+    transform: scale(.95);
+  }
+
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+  }
+
+  .menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .side-menu {
+    position: fixed;
+    z-index: 201;
+    top: 0;
+    right: -310px;
+    width: min(290px, 82%);
+    height: 100%;
+    background: #fff;
+    padding: 22px 17px;
+    transition: right .28s ease;
+    box-shadow: -5px 0 25px rgba(0,0,0,.12);
+  }
+
+  .side-menu.show {
+    right: 0;
+  }
+
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 17px;
+  }
+
+  .menu-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .close-menu {
+    border: 0;
+    background: #eef1ff;
+    color: var(--primary);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+
+  .menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 12px;
+    border: 0;
+    background: transparent;
+    color: #333;
+    border-radius: 11px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .menu-item i {
+    width: 20px;
+    text-align: center;
+    color: var(--primary);
+    font-size: 17px;
+  }
+
+  .menu-item:active {
+    background: var(--primary-light);
+  }
+
+  .menu-item.logout {
+    color: #d40000;
+    margin-top: 15px;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    padding-top: 20px;
+  }
+
+  .menu-item.logout i {
+    color: #d40000;
+  }
+
+  .page-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 18px 15px 25px;
+  }
+
+  .welcome-section {
+    margin-bottom: 17px;
+  }
+
+  .welcome-section .small-title {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .welcome-section h1 {
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: #252525;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(130deg, #263dc4, #405de8, #536df0);
+    color: #fff;
+    border-radius: 17px;
+    padding: 20px 18px;
+    box-shadow: 0 7px 20px rgba(45,68,195,.20);
+    margin-bottom: 17px;
+  }
+
+  .profile-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 25px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -65px;
+    top: -90px;
+  }
+
+  .profile-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 17px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: 50px;
+    bottom: -80px;
+  }
+
+  .profile-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .profile-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    border: 2px solid rgba(255,255,255,.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .profile-info {
+    min-width: 0;
+  }
+
+  .profile-label {
+    font-size: 10px;
+    color: rgba(255,255,255,.8);
+    margin-bottom: 3px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-phone {
+    font-size: 11px;
+    color: rgba(255,255,255,.85);
+    margin-top: 3px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 11px;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 2px 11px;
+  }
+
+  .section-heading h2 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .section-heading span {
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+
+  .summary-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 15px 13px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .summary-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    margin-bottom: 11px;
+  }
+
+  .summary-label {
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  .summary-value {
+    font-size: 15px;
+    font-weight: 800;
+    color: #262626;
+    overflow-wrap: anywhere;
+  }
+
+  .summary-note {
+    color: #999;
+    font-size: 9px;
+    margin-top: 5px;
+  }
+
+  .account-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 4px 15px;
+  }
+
+  .account-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .account-row:last-child {
+    border-bottom: 0;
+  }
+
+  .account-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    background: #edf0ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .account-detail {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .account-label {
+    color: #999;
+    font-size: 10px;
+    margin-bottom: 3px;
+  }
+
+  .account-value {
+    color: #303030;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .account-arrow {
+    color: #bbb;
+    font-size: 12px;
+  }
+
+/* SATU KOTAK UTAMA */
+.help-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e2e7ff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 17px;
+  box-shadow: var(--shadow);
+}
+
+/* IKON HEADSET */
+.help-banner-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 18px;
+}
+
+/* HILANGKAN KOTAK BAGIAN DALAM */
+.emergency-contact-section {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.help-banner > .emergency-contact-section {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.help-banner-text strong {
+  font-size: 12px;
+  display: block;
+  text-align: left;
+}
+
+.help-banner-text span {
+  font-size: 10px;
+  color: var(--muted);
+  display: block;
+  margin-top: 3px;
+  text-align: left;
+}
+
+.help-banner button {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 11px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.help-banner button:active {
+  background: var(--primary-dark);
+}
+
+  .platform-footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 9px;
+    padding: 23px 0 8px;
+  }
+
+  /* BOTTOM NAVIGATION */
+  .bottom-nav {
+    position: fixed;
+    z-index: 150;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+    box-shadow: 0 -3px 18px rgba(40,60,160,.08);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .nav-item {
+    border: 0;
+    background: transparent;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 52px;
+    font-size: 10px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-item i {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .nav-item.active i {
+    color: var(--primary);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    background: rgba(0,0,0,.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .2s;
+  }
+
+  .modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 17px;
+    padding: 21px 18px;
+    transform: translateY(12px);
+    transition: .2s;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.show .modal-box {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .modal-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: #eef1ff;
+    color: var(--primary);
+  }
+
+  .modal-description {
+    font-size: 11px;
+    color: #777;
+    line-height: 1.8;
+  }
+
+  .contact-line {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+  }
+
+  .contact-line:last-child {
+    border-bottom: 0;
+  }
+
+  .contact-line i {
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+  }
+
+  .contact-line div {
+    min-width: 0;
+  }
+
+  .contact-line small {
+    color: #999;
+    display: block;
+    font-size: 9px;
+  }
+
+  .contact-line strong {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .toast {
+    position: fixed;
+    z-index: 500;
+    left: 50%;
+    bottom: 85px;
+    transform: translate(-50%, 15px);
+    background: #292929;
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 11px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+    width: max-content;
+    max-width: calc(100% - 35px);
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .loading {
+    color: #999;
+    font-size: 11px;
+  }
+
+  @media (min-width: 600px) {
+    .page-container {
+      padding-top: 25px;
+    }
+
+    .top-header {
+      padding-left: max(17px, calc((100% - 650px) / 2));
+      padding-right: max(17px, calc((100% - 650px) / 2));
+    }
+  }
+
+
+
+/* LOGOUT CUSTOM POPUP */
+.logout-popup {
+  max-width: 340px;
+  text-align: center;
+  padding: 25px 20px 20px;
+  border-radius: 20px;
+}
+
+.logout-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #edf0ff;
+  color: #374fd8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.logout-popup h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #252525;
+  margin-bottom: 8px;
+}
+
+.logout-popup p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #888;
+  margin-bottom: 22px;
+}
+
+.logout-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.logout-actions button {
+  height: 43px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+#cancelLogout {
+  background: #f1f2f6;
+  color: #555;
+}
+
+#confirmLogout {
+  background: #374fd8;
+  color: #fff;
+}
+
+#cancelLogout:active,
+#confirmLogout:active {
+  transform: scale(.97);
+}
+
+#confirmLogout:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+
+
+
+/* =====================================
+   EMERGENCY CONTACT - PROFESSIONAL UI
+===================================== */
+
+.emergency-contact-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e9edf5;
+  border-radius: 18px;
+  padding: 19px;
+  margin-top: 16px;
+  box-shadow: 0 4px 16px rgba(25, 42, 85, 0.045);
+  box-sizing: border-box;
+}
+
+/* HEADER */
+.emergency-contact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.emergency-contact-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.emergency-contact-heading strong {
+  color: #202b45;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.emergency-contact-heading span {
+  color: #8a94a8;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.emergency-contact-heading > i {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: #f0f3ff;
+  color: #374fd8;
+  font-size: 17px;
+}
+
+/* CONTACT ITEM */
+.emergency-contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: 1px solid #f0f2f7;
+}
+
+.emergency-contact-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* NAME */
+.emergency-contact-name {
+  display: block;
+  max-width: 100%;
+  color: #26334d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* RELATION */
+.emergency-contact-relation {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #f3f5fa;
+  color: #788399;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* PHONE NUMBER */
+.emergency-contact-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: #374fd8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.emergency-contact-number:hover {
+  color: #2538b8;
+}
+
+/* CALL BUTTON */
+.emergency-contact-call {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8ff;
+  border-radius: 12px;
+  background: #f3f5ff;
+  color: #374fd8;
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.emergency-contact-call:hover {
+  background: #374fd8;
+  border-color: #374fd8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.emergency-contact-call:active {
+  transform: scale(0.94);
+}
+
+/* EMPTY STATE */
+.emergency-contact-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 75px;
+  padding: 14px;
+  border-top: 1px solid #f0f2f7;
+  color: #929bad;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* MOBILE */
+@media (max-width: 380px) {
+  .emergency-contact-section {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .emergency-contact-item {
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .emergency-contact-call {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+
+/* =====================================
+   FOTO KTP NASABAH - 2 FOTO
+===================================== */
+
+/* =====================================
+   FOTO KTP NASABAH - 2 FOTO
+===================================== */
+
+.ktp-preview-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  margin: 0 0 20px;
+  background: #fff;
+  border: 1px solid #e7eaf2;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+}
+
+.ktp-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.ktp-preview-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ktp-preview-header strong {
+  color: #25324a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ktp-preview-header span {
+  color: #929bad;
+  font-size: 11px;
+}
+
+.ktp-preview-header > i {
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 17px;
+}
+
+/* GRID FOTO */
+.ktp-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ktp-photo-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* GAMBAR DAN LABEL */
+.ktp-photo-image {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  overflow: hidden;
+  border: 1px solid #e8ebf2;
+  border-radius: 11px;
+  background: #f3f5f9;
+}
+
+.ktp-photo-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform .2s ease;
+}
+
+.ktp-photo-image img:hover {
+  transform: scale(1.03);
+}
+
+.ktp-photo-image img:active {
+  transform: scale(.97);
+}
+
+/* LABEL HITAM DI DALAM GAMBAR */
+.ktp-photo-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 9px 5px;
+  background: rgba(0, 0, 0, .82);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 380px) {
+  .ktp-preview-card {
+    padding: 13px;
+  }
+
+  .ktp-photo-grid {
+    gap: 8px;
+  }
+
+  .ktp-photo-image {
+    height: 120px;
+  }
+
+  .ktp-photo-label {
+    font-size: 9px;
+    padding: 8px 3px;
+  }
+}
+
+/* =====================================
+   POPUP REVIEW FOTO KTP
+===================================== */
+
+.ktp-review-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, .85);
+  box-sizing: border-box;
+}
+
+.ktp-review-modal.active {
+  display: flex;
+}
+
+.ktp-review-content {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+}
+
+.ktp-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.ktp-review-header strong {
+  font-size: 14px;
+  color: #26334d;
+}
+
+.ktp-review-header button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 9px;
+  background: #f1f3f7;
+  cursor: pointer;
+}
+
+.ktp-review-image-container {
+  padding: 12px;
+  overflow: auto;
+  max-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f5f8;
+}
+
+.ktp-review-image-container img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* METODE PEMBAYARAN */
+.metode-pembayaran-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.metode-pembayaran-logo {
+  width: 48px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid #edf0f5;
+  border-radius: 6px;
+}
+</style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="top-header">
+    <div class="brand">
+      <img
+        src=""
+        class="brand-logo"
+        id="appLogo"
+        alt="Logo Platform"
+        style="display:none"
+      >
+      <div class="brand-name" id="appName">DOMPETRUPIAH</div>
+    </div>
+
+    <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- OVERLAY MENU -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- SIDE MENU -->
+  <aside class="side-menu" id="sideMenu">
+    <div class="menu-top">
+      <div class="menu-title">Menu</div>
+      <button class="close-menu" id="closeMenu" type="button" aria-label="Tutup menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <button class="menu-item" type="button" id="helpButton">
+      <i class="fa-regular fa-circle-question"></i>
+      <span>Bantuan</span>
+    </button>
+
+    <button class="menu-item" type="button" id="contactButton">
+      <i class="fa-solid fa-headset"></i>
+      <span>Informasi Contact</span>
+    </button>
+
+    <button class="menu-item logout" type="button" id="logoutButton">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Keluar Akun</span>
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-container">
+
+    <section class="welcome-section">
+      <div class="small-title">Selamat datang di akun Anda</div>
+      <h1 id="welcomeName">Halo, Nasabah</h1>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="profile-card">
+      <div class="profile-content">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="profile-info">
+          <div class="profile-label">PROFIL NASABAH</div>
+          <div class="profile-name" id="profileName">Memuat nama...</div>
+          <div class="profile-phone" id="profilePhone">Memuat nomor HP...</div>
+
+          <div class="status-badge" id="profileStatus">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Memuat status...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARY -->
+    <div class="section-heading">
+      <h2>Ringkasan Pinjaman</h2>
+      <span>Informasi akun Anda</span>
+    </div>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">
+          <i class="fa-solid fa-money-bill-wave"></i>
+        </div>
+        <div class="summary-label">Jumlah Pinjaman</div>
+        <div class="summary-value" id="loanAmount">
+          <span class="loading">Memuat...</span>
+        </div>
+        <div class="summary-note">Informasi pinjaman Anda</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="summary-icon">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+        </div>
+        <div class="summary-label">Total Tagihan</div>
+        <div class="summary-value" id="billAmount">
+          <span class="loading">Memuat...</span>
+        </div>
+        <div class="summary-note">Informasi tagihan Anda</div>
+      </div>
+    </section>
+
+<br>
+<!-- FOTO KTP NASABAH -->
+<div class="ktp-preview-card" id="ktpPreviewCard">
+
+  <div class="ktp-preview-header">
+    <div>
+      <strong>Foto KTP</strong>
+      <span>Dokumentasi identitas nasabah</span>
+    </div>
+    <i class="fas fa-id-card"></i>
+  </div>
+
+  <div class="ktp-photo-grid">
+
+    <div class="ktp-photo-item">
+      <div class="ktp-photo-image">
+        <img id="ktpImage1" src="" alt="Foto KTP 1">
+        <div class="ktp-photo-label" id="ktpLabel1">
+          KTP - Nama Nasabah
+        </div>
+      </div>
+    </div>
+
+    <div class="ktp-photo-item">
+      <div class="ktp-photo-image">
+        <img id="ktpImage2" src="" alt="Foto KTP 2">
+        <div class="ktp-photo-label" id="ktpLabel2">
+          KTP - Nama Nasabah
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+
+<!-- POPUP REVIEW -->
+<div class="ktp-review-modal" id="ktpReviewModal">
+
+  <div class="ktp-review-content">
+
+    <div class="ktp-review-header">
+      <strong id="ktpReviewTitle">Review Foto KTP</strong>
+
+      <button type="button" id="ktpCloseReview">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="ktp-review-image-container">
+      <img id="ktpReviewImage" src="" alt="Review KTP">
+    </div>
+
+  </div>
+
+</div>
+    
+    <!-- ACCOUNT DETAILS -->
+    <div class="section-heading">
+      <h2>Informasi Nasabah</h2>
+    </div>
+
+    <section class="account-card">
+      <div class="account-row">
+        <div class="account-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="account-detail">
+          <div class="account-label">Nama Lengkap</div>
+          <div class="account-value" id="detailName">-</div>
+        </div>
+        <i class="fa-solid fa-chevron-right account-arrow"></i>
+      </div>
+
+      <div class="account-row">
+        <div class="account-icon">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <div class="account-detail">
+          <div class="account-label">Nomor Handphone</div>
+          <div class="account-value" id="detailPhone">-</div>
+        </div>
+        <i class="fa-solid fa-chevron-right account-arrow"></i>
+      </div>
+
+      <div class="account-row">
+        <div class="account-icon">
+          <i class="fa-solid fa-calendar-days"></i>
+        </div>
+        <div class="account-detail">
+          <div class="account-label">Tanggal Jatuh Tempo</div>
+          <div class="account-value" id="detailDueDate">-</div>
+        </div>
+        <i class="fa-solid fa-chevron-right account-arrow"></i>
+      </div>
+
+      <div class="account-row">
+        <div class="account-icon">
+          <i class="fa-solid fa-building-columns"></i>
+        </div>
+<!-- METODE PEMBAYARAN -->
+<div class="account-detail" id="metodePembayaranSection" style="display:none;">
+  <div class="account-label">VA Tersedia</div>
+  <div class="metode-pembayaran-list" id="metodePembayaranList"></div>
+</div>
+        <i class="fa-solid fa-chevron-right account-arrow"></i>
+      </div>
+
+      <div class="account-row">
+        <div class="account-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="account-detail">
+          <div class="account-label">Status Akun</div>
+          <div class="account-value" id="detailStatus">-</div>
+        </div>
+        <i class="fa-solid fa-chevron-right account-arrow"></i>
+      </div>
+    </section>
+
+    <!-- HELP BANNER -->
+   <!-- HELP BANNER / KONTAK DARURAT -->
+<section class="help-banner">
+
+  <div class="help-banner-icon">
+    <i class="fa-solid fa-headset"></i>
+  </div>
+
+  <div class="emergency-contact-section">
+
+    <div class="emergency-contact-heading">
+      <div>
+        <strong>Kontak Darurat</strong>
+        <span>Informasi kontak keluarga nasabah</span>
+      </div>
+      <i class="fas fa-address-book"></i>
+    </div>
+
+    <div id="emergencyContactList">
+      <div class="emergency-contact-empty">
+        Memuat kontak darurat...
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+    <div class="platform-footer">
+      <div id="footerAppName">DOMPETRUPIAH</div>
+      <div style="margin-top:4px">Layanan informasi nasabah</div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+
+    <a href="Pinjaman.html" class="nav-item">
+      <i class="fa-solid fa-hand-holding-dollar"></i>
+      <span>Pinjaman</span>
+    </a>
+
+    <a href="Pinjaman-saya.html" class="nav-item">
+      <i class="fa-solid fa-file-invoice"></i>
+      <span>Tagihan</span>
+    </a>
+
+    <a href="saya.html" class="nav-item active">
+      <i class="fa-solid fa-user"></i>
+      <span>Saya</span>
+    </a>
+
+  </nav>
+
+  <!-- HELP MODAL -->
+  <div class="modal-overlay" id="helpModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-regular fa-circle-question" style="color:#b10808;margin-right:7px"></i>Bantuan</h3>
+        <button class="modal-close" type="button" data-close-modal="helpModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="modal-description">
+        Selamat datang di pusat bantuan nasabah <strong id="helpPlatformName">DOMPETRUPIAH</strong>.
+        Jika Anda mengalami kendala terkait akun, pinjaman, atau tagihan, silakan hubungi layanan nasabah melalui informasi kontak yang tersedia.
+      </p>
+
+      <div style="margin-top:16px;background:#fff3f3;padding:13px;border-radius:11px">
+        <div style="font-size:11px;font-weight:700;color:#b10808;margin-bottom:5px">
+          <i class="fa-solid fa-circle-info"></i> Informasi
+        </div>
+        <div style="font-size:10px;color:#777;line-height:1.7">
+          Pastikan Anda menggunakan informasi akun yang benar ketika menghubungi layanan nasabah.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-headset" style="color:#b10808;margin-right:7px"></i>Informasi Contact</h3>
+        <button class="modal-close" type="button" data-close-modal="contactModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="modal-description" style="margin-bottom:12px">
+        Informasi layanan resmi platform.
+      </p>
+
+      <div class="contact-line">
+        <i class="fa-solid fa-phone"></i>
+        <div>
+          <small>Layanan Nasabah</small>
+          <strong id="contactPhone">Memuat...</strong>
+        </div>
+      </div>
+
+      <div class="contact-line">
+        <i class="fa-regular fa-envelope"></i>
+        <div>
+          <small>Email</small>
+          <strong id="contactEmail">Memuat...</strong>
+        </div>
+      </div>
+
+      <div class="contact-line">
+        <i class="fa-regular fa-clock"></i>
+        <div>
+          <small>Jam Operasional</small>
+          <strong id="contactHours">Memuat...</strong>
+        </div>
+      </div>
+
+      <div class="contact-line">
+        <i class="fa-solid fa-building"></i>
+        <div>
+          <small>Nama Platform</small>
+          <strong id="contactPlatformName">DOMPETRUPIAH</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+
+<!-- FIREBASE + JAVASCRIPT -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getDatabase,
+    ref,
+    get
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+    authDomain: "dompetrupiah-70db1.firebaseapp.com",
+    databaseURL: "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "dompetrupiah-70db1",
+    storageBucket: "dompetrupiah-70db1.firebasestorage.app",
+    messagingSenderId: "667126023290",
+    appId: "1:667126023290:web:5fb190329945f9068327c3",
+    measurementId: "G-XE48BHBTHJ"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+
+
+
+  // =====================================
+// RENDER LOGO METODE PEMBAYARAN
+// =====================================
+function renderMetodePembayaran(data) {
+  const section = document.getElementById("metodePembayaranSection");
+  const list = document.getElementById("metodePembayaranList");
+
+  if (!section || !list) return;
+
+  list.innerHTML = "";
+
+  const metode = data?.metodePembayaran;
+
+  if (!metode || typeof metode !== "object") {
+    section.style.display = "none";
+    return;
+  }
+
+  const urutanMetode = ["BCA", "BRI", "QRIS"];
+
+  urutanMetode.forEach(nama => {
+    const item = metode[nama];
+
+    if (!item || !item.logo) return;
+
+    try {
+      const url = new URL(String(item.logo).trim());
+
+      if (!["http:", "https:"].includes(url.protocol)) return;
+
+      const img = document.createElement("img");
+      img.className = "metode-pembayaran-logo";
+      img.src = url.href;
+      img.alt = item.namaBank || nama;
+      img.loading = "lazy";
+
+      img.onerror = function() {
+        img.remove();
+
+        if (!list.children.length) {
+          section.style.display = "none";
+        }
+      };
+
+      list.appendChild(img);
+
+    } catch (error) {
+      console.warn("Logo metode pembayaran tidak valid:", nama);
+    }
+  });
+
+  section.style.display = list.children.length ? "block" : "none";
+}
+
+
+
+// =====================================
+// POPUP REVIEW 2 FOTO KTP
+// =====================================
+(function initKtpReview() {
+  const modal = document.getElementById("ktpReviewModal");
+  const reviewImage = document.getElementById("ktpReviewImage");
+  const reviewTitle = document.getElementById("ktpReviewTitle");
+  const closeButton = document.getElementById("ktpCloseReview");
+
+  const image1 = document.getElementById("ktpImage1");
+  const image2 = document.getElementById("ktpImage2");
+
+  if (!modal || !reviewImage || !reviewTitle ||
+      !closeButton || !image1 || !image2) {
+    console.warn("Elemen popup review KTP tidak ditemukan.");
+    return;
+  }
+
+  // Membuka popup
+  function openReview(image, title) {
+    if (!image.src || !image.complete || image.naturalWidth === 0) {
+      return;
+    }
+
+    reviewImage.src = image.src;
+    reviewTitle.textContent = title;
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  // Menutup popup
+  function closeReview() {
+    modal.classList.remove("active");
+    reviewImage.src = "";
+    document.body.style.overflow = "";
+  }
+
+  // Klik foto pertama
+  image1.addEventListener("click", function() {
+    openReview(image1, "Review Foto KTP 1");
+  });
+
+  // Klik foto kedua
+  image2.addEventListener("click", function() {
+    openReview(image2, "Review Foto KTP 2");
+  });
+
+  // Tombol tutup
+  closeButton.addEventListener("click", closeReview);
+
+  // Klik area luar popup
+  modal.addEventListener("click", function(event) {
+    if (event.target === modal) {
+      closeReview();
+    }
+  });
+
+  // Tombol Escape
+  document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && modal.classList.contains("active")) {
+      closeReview();
+    }
+  });
+})();
+
+
+
+
+
+// =====================================
+// RENDER 2 FOTO KTP NASABAH
+// =====================================
+function renderKtp(data) {
+  const card = document.getElementById("ktpPreviewCard");
+  const image1 = document.getElementById("ktpImage1");
+  const image2 = document.getElementById("ktpImage2");
+
+  if (!card || !image1 || !image2) {
+    console.warn("Elemen foto KTP tidak ditemukan.");
+    return;
+  }
+
+  const fotoKtp = String(data?.fotoKtp || "").trim();
+
+
+  const namaNasabah = String(data?.nama || "Nasabah").trim();
+
+document.getElementById("ktpLabel1").textContent =
+  `KTP - ${namaNasabah}`;
+
+document.getElementById("ktpLabel2").textContent =
+  `KTP - ${namaNasabah}`;
+
+
+  if (!fotoKtp) {
+    card.style.display = "none";
+    return;
+  }
+
+  try {
+    const url = new URL(fotoKtp);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      throw new Error("URL foto KTP tidak valid");
+    }
+
+    card.style.display = "block";
+
+    image1.src = url.href;
+    image2.src = url.href;
+
+    image1.onerror = function() {
+      card.style.display = "none";
+    };
+
+    image2.onerror = function() {
+      card.style.display = "none";
+    };
+
+  } catch (error) {
+    console.error("Gagal menampilkan foto KTP:", error);
+    card.style.display = "none";
+  }
+}
+
+  // ==========================================
+  // ELEMENT HELPER
+  // ==========================================
+  const getElement = (id) => document.getElementById(id);
+
+  // ==========================================
+  // SESSION LOGIN
+  // ==========================================
+  let userData = null;
+
+  try {
+    const isLogin = localStorage.getItem("isLogin");
+    const savedData = localStorage.getItem("userData");
+
+    if (isLogin !== "true" || !savedData) {
+      window.location.replace("index.html");
+    } else {
+      userData = JSON.parse(savedData);
+
+      if (!userData || !userData.id) {
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("userData");
+        window.location.replace("index.html");
+      }
+    }
+  } catch (error) {
+    console.error("Session error:", error);
+    localStorage.removeItem("isLogin");
+    localStorage.removeItem("userData");
+    window.location.replace("index.html");
+  }
+
+  // ==========================================
+  // FORMAT RUPIAH
+  // ==========================================
+  function formatRupiah(value) {
+    if (value === null || value === undefined || value === "") {
+      return "Rp0";
+    }
+
+    let amount = value;
+
+    if (typeof amount === "object") {
+      amount =
+        amount.nominal ??
+        amount.jumlah ??
+        amount.total ??
+        amount.sisa ??
+        amount.amount ??
+        amount.nilai ??
+        0;
+    }
+
+    if (typeof amount === "string") {
+      amount = amount.replace(/[^\d,-]/g, "").replace(",", ".");
+    }
+
+    const number = Number(amount);
+
+    if (!Number.isFinite(number)) {
+      return "Rp0";
+    }
+
+    return "Rp" + number.toLocaleString("id-ID");
+  }
+
+  // ==========================================
+  // FORMAT TANGGAL
+  // ==========================================
+  function formatDate(value) {
+    if (!value) return "-";
+
+    if (typeof value === "number") {
+      const date = new Date(value);
+
+      if (!Number.isNaN(date.getTime())) {
+        return date.toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric"
+        });
+      }
+    }
+
+    const raw = String(value).trim();
+    const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (match) {
+      const date = new Date(
+        Number(match[1]),
+        Number(match[2]) - 1,
+        Number(match[3])
+      );
+
+      return date.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    const date = new Date(raw);
+
+    if (!Number.isNaN(date.getTime())) {
+      return date.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    return raw;
+  }
+
+  // ==========================================
+  // ESCAPE HTML
+  // ==========================================
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
+
+  // ==========================================
+  // TOAST NOTIFICATION
+  // ==========================================
+  let toastTimer;
+
+  function showToast(message) {
+    const toast = getElement("toast");
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2600);
+  }
+
+  // ==========================================
+  // MENU HAMBURGER
+  // ==========================================
+  const sideMenu = getElement("sideMenu");
+  const menuOverlay = getElement("menuOverlay");
+
+  function openMenu() {
+    if (sideMenu) sideMenu.classList.add("show");
+    if (menuOverlay) menuOverlay.classList.add("show");
+  }
+
+  function closeMenu() {
+    if (sideMenu) sideMenu.classList.remove("show");
+    if (menuOverlay) menuOverlay.classList.remove("show");
+  }
+
+  getElement("menuButton")?.addEventListener("click", openMenu);
+  getElement("closeMenu")?.addEventListener("click", closeMenu);
+  menuOverlay?.addEventListener("click", closeMenu);
+
+  // ==========================================
+  // MODAL
+  // ==========================================
+  function openModal(id) {
+    const modal = getElement(id);
+    if (modal) modal.classList.add("show");
+    closeMenu();
+  }
+
+  function closeModal(id) {
+    const modal = getElement(id);
+    if (modal) modal.classList.remove("show");
+  }
+
+  document.querySelectorAll("[data-close-modal]").forEach(button => {
+    button.addEventListener("click", () => {
+      closeModal(button.dataset.closeModal);
+    });
+  });
+
+  document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay) {
+        overlay.classList.remove("show");
+      }
+    });
+  });
+
+  getElement("helpButton")?.addEventListener("click", () => {
+    openModal("helpModal");
+  });
+
+  getElement("contactButton")?.addEventListener("click", () => {
+    openModal("contactModal");
+  });
+
+  getElement("bannerContactButton")?.addEventListener("click", () => {
+    openModal("contactModal");
+  });
+
+  // ==========================================
+  // LOGOUT CUSTOM POPUP
+  // ==========================================
+  getElement("logoutButton")?.addEventListener("click", () => {
+    closeMenu();
+    openModal("logoutModal");
+  });
+
+  getElement("cancelLogout")?.addEventListener("click", () => {
+    closeModal("logoutModal");
+  });
+
+  getElement("confirmLogout")?.addEventListener("click", () => {
+    localStorage.removeItem("isLogin");
+    localStorage.removeItem("userData");
+
+    window.location.replace("index.html");
+  });
+
+  // ==========================================
+  // TAMPILKAN DATA KONTAK DARURAT
+  // ==========================================
+  function renderEmergencyContacts(data) {
+    const container = getElement("emergencyContactList");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const emergencyData = data?.informasiKontakDarurat;
+
+    if (!emergencyData || typeof emergencyData !== "object") {
+      container.innerHTML = `
+        <div class="emergency-contact-empty">
+          Belum ada informasi kontak darurat.
+        </div>
+      `;
+      return;
+    }
+
+    const contactKeys = ["kontak1", "kontak2", "kontak3"];
+    let totalContact = 0;
+
+    contactKeys.forEach((key, index) => {
+      const contact = emergencyData[key];
+
+      if (!contact || typeof contact !== "object") return;
+
+      const nama = String(contact.namaKerabat || "").trim();
+      const hubungan = String(contact.hubunganKerabat || "").trim();
+      const nomor = String(contact.nomorPonselKerabat || "").trim();
+
+      if (!nama && !hubungan && !nomor) return;
+
+      totalContact++;
+
+      const item = document.createElement("div");
+      item.className = "emergency-contact-item";
+
+      const info = document.createElement("div");
+      info.className = "emergency-contact-info";
+
+      const nameElement = document.createElement("strong");
+      nameElement.className = "emergency-contact-name";
+      nameElement.textContent = nama || `Kontak ${index + 1}`;
+
+      const relationElement = document.createElement("span");
+      relationElement.className = "emergency-contact-relation";
+      relationElement.textContent = hubungan || "Hubungan tidak tersedia";
+
+      info.appendChild(nameElement);
+      info.appendChild(relationElement);
+
+      if (nomor) {
+        const numberElement = document.createElement("a");
+        numberElement.className = "emergency-contact-number";
+        numberElement.href = `tel:${nomor.replace(/[^\d+]/g, "")}`;
+        numberElement.textContent = nomor;
+
+        info.appendChild(numberElement);
+      }
+
+      item.appendChild(info);
+
+      if (nomor) {
+        const callButton = document.createElement("a");
+        callButton.className = "emergency-contact-call";
+        callButton.href = `tel:${nomor.replace(/[^\d+]/g, "")}`;
+        callButton.setAttribute(
+          "aria-label",
+          `Telepon ${nama || "kontak darurat"}`
+        );
+
+        const icon = document.createElement("i");
+        icon.className = "fas fa-phone";
+
+        callButton.appendChild(icon);
+        item.appendChild(callButton);
+      }
+
+      container.appendChild(item);
+    });
+
+    if (totalContact === 0) {
+      container.innerHTML = `
+        <div class="emergency-contact-empty">
+          Belum ada informasi kontak darurat.
+        </div>
+      `;
+    }
+  }
+
+
+// ==========================================
+// TAMPILKAN DATA NASABAH
+// ==========================================
+function displayUserData(data) {
+  if (!data) return;
+
+  const name = data.nama || "Nasabah";
+  const phone = data.nomorHp ?? "-";
+  const status = data.status || "-";
+
+  getElement("welcomeName").textContent = "Halo, " + name;
+  getElement("profileName").textContent = name;
+  getElement("profilePhone").textContent = phone;
+
+  getElement("profileStatus").innerHTML = `
+    <i class="fa-solid fa-circle-check"></i>
+    <span>${escapeHTML(status)}</span>
+  `;
+
+  getElement("detailName").textContent = name;
+  getElement("detailPhone").textContent = phone;
+  getElement("detailStatus").textContent = status;
+
+  getElement("loanAmount").textContent = formatRupiah(data.pinjaman);
+  getElement("billAmount").textContent = formatRupiah(data.tagihan);
+  getElement("detailDueDate").textContent = formatDate(data.tglJatuhTempo);
+}
+
+  // ==========================================
+  // LOAD DATA NASABAH DARI FIREBASE
+  // ==========================================
+  async function loadUserData() {
+    if (!userData || !userData.id) return;
+
+    // Tampilkan data tersimpan terlebih dahulu.
+    displayUserData(userData);
+    renderEmergencyContacts(userData);
+
+    try {
+      const snapshot = await get(
+        ref(database, "Datanasabah/" + userData.id)
+      );
+
+      if (!snapshot.exists()) {
+        showToast("Data nasabah tidak ditemukan.");
+        return;
+      }
+
+      const latestData = snapshot.val();
+
+      // Perbarui seluruh data nasabah.
+      userData = {
+        ...latestData,
+        id: userData.id
+      };
+
+      // Simpan data terbaru ke localStorage.
+      localStorage.setItem("userData", JSON.stringify(userData));
+
+      // Perbarui tampilan profil.
+      displayUserData(userData);
+      renderKtp(userData);
+      renderMetodePembayaran(userData);
+
+
+      // Perbarui tampilan kontak darurat.
+      renderEmergencyContacts(userData);
+
+    } catch (error) {
+      console.error("Gagal memuat data nasabah:", error);
+      showToast("Tidak dapat memperbarui data. Menampilkan data tersimpan.");
+    }
+  }
+
+  // ==========================================
+  // LOAD INFORMASI PLATFORM
+  // ==========================================
+  async function loadPlatform() {
+    try {
+      const snapshot = await get(ref(database, "InformasiPlatform"));
+
+      if (!snapshot.exists()) return;
+
+      const platform = snapshot.val();
+
+      const platformName = platform.namaPlatform || "DOMPETRUPIAH";
+
+      getElement("appName").textContent = platformName;
+      getElement("footerAppName").textContent = platformName;
+      getElement("helpPlatformName").textContent = platformName;
+      getElement("contactPlatformName").textContent = platformName;
+
+      if (platform.logoPlatform) {
+        const logo = getElement("appLogo");
+
+        logo.src = platform.logoPlatform;
+        logo.style.display = "block";
+
+        logo.onerror = () => {
+          logo.style.display = "none";
+        };
+      }
+
+      getElement("contactPhone").textContent =
+        platform.layananNasabah || "-";
+
+      getElement("contactEmail").textContent =
+        platform.email || "-";
+
+      getElement("contactHours").textContent =
+        platform.jamOperasi || "-";
+
+    } catch (error) {
+      console.error("Gagal memuat informasi platform:", error);
+    }
+  }
+
+  // ==========================================
+  // MULAI HALAMAN
+  // ==========================================
+  if (userData && userData.id) {
+    loadUserData();
+    loadPlatform();
+  }
+</script>
+
+
+<!-- LOGOUT CONFIRMATION POPUP -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box logout-popup">
+
+    <div class="logout-icon">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </div>
+
+    <h3>Keluar dari Akun?</h3>
+
+    <p>
+      Apakah kamu yakin ingin keluar dari akun DOMPETRUPIAH?
+      Kamu perlu login kembali untuk mengakses akun.
+    </p>
+
+    <div class="logout-actions">
+      <button type="button" id="cancelLogout">
+        Batal
+      </button>
+
+      <button type="button" id="confirmLogout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Keluar
+      </button>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

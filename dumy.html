@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Dummy Informasi Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .info {
+            background: #f3f6ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        button {
+            width: 100%;
+            border: none;
+            background: #111827;
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #000000;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Create Dummy Informasi Platform</h1>
+
+    <div class="info">
+
+        <strong>Nama Platform:</strong>
+        DOMPETRUPIAH
+        <br>
+
+        <strong>Layanan Nasabah:</strong>
+        +0823372738723
+        <br>
+
+        <strong>Email:</strong>
+        Dompetrupiah99@gmail.com
+        <br>
+
+        <strong>Jam Operasi:</strong>
+        08:00 WIB - 12:00 WIB
+        <br>
+
+        <strong>Terverifikasi Oleh:</strong>
+        Danapinjamanindonesia
+
+    </div>
+
+    <button id="btnCreate">
+        Create Data Dummy
+    </button>
+
+    <div id="hasil"></div>
+
+</div>
+
+
+<script type="module">
+
+    import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+    import {
+        getDatabase,
+        ref,
+        set
+    }
+        from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+    // =========================================
+    // FIREBASE CONFIG
+    // =========================================
+
+    const firebaseConfig = {
+
+        apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+
+        authDomain:
+            "dompetrupiah-70db1.firebaseapp.com",
+
+        databaseURL:
+            "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+        projectId:
+            "dompetrupiah-70db1",
+
+        storageBucket:
+            "dompetrupiah-70db1.firebasestorage.app",
+
+        messagingSenderId:
+            "667126023290",
+
+        appId:
+            "1:667126023290:web:5fb190329945f9068327c3",
+
+        measurementId:
+            "G-XE48BHBTHJ"
+
+    };
+
+
+    // =========================================
+    // INITIALIZE FIREBASE
+    // =========================================
+
+    const app =
+        initializeApp(firebaseConfig);
+
+    const db =
+        getDatabase(app);
+
+
+    // =========================================
+    // ELEMENT
+    // =========================================
+
+    const btnCreate =
+        document.getElementById("btnCreate");
+
+    const hasil =
+        document.getElementById("hasil");
+
+
+    // =========================================
+    // CREATE DATA
+    // =========================================
+
+    btnCreate.addEventListener("click", async () => {
+
+        btnCreate.disabled = true;
+
+        btnCreate.textContent =
+            "Menyimpan data...";
+
+        hasil.style.display = "none";
+
+
+        try {
+
+            // =====================================
+            // DATA INFORMASI PLATFORM
+            // =====================================
+
+            const informasiPlatform = {
+
+                namaPlatform:
+                    "DOMPETRUPIAH",
+
+                layananNasabah:
+                    "+0823372738723",
+
+                email:
+                    "Dompetrupiah99@gmail.com",
+
+                logoPlatform:
+                    "https://res.cloudinary.com/demo/image/upload/v1312461204/sample.jpg",
+
+                jamOperasi:
+                    "08:00 WIB - 12:00 WIB",
+
+                terverifikasiOleh:
+                    "Danapinjamanindonesia"
+
+            };
+
+
+            // =====================================
+            // SIMPAN KE FIREBASE
+            // =====================================
+
+            const platformRef =
+                ref(db, "InformasiPlatform");
+
+
+            await set(
+                platformRef,
+                informasiPlatform
+            );
+
+
+            // =====================================
+            // BERHASIL
+            // =====================================
+
+            hasil.className =
+                "success";
+
+            hasil.style.display =
+                "block";
+
+            hasil.textContent =
+                "✓ Informasi platform berhasil dibuat!\n\n" +
+
+                "Nama Platform:\n" +
+                informasiPlatform.namaPlatform +
+                "\n\n" +
+
+                "Layanan Nasabah:\n" +
+                informasiPlatform.layananNasabah +
+                "\n\n" +
+
+                "Email:\n" +
+                informasiPlatform.email +
+                "\n\n" +
+
+                "Data tersimpan di:\n" +
+                "InformasiPlatform";
+
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            hasil.className =
+                "error";
+
+            hasil.style.display =
+                "block";
+
+            hasil.textContent =
+                "✕ Gagal menyimpan data.\n\n" +
+                error.message;
+
+        }
+
+
+        btnCreate.disabled = false;
+
+        btnCreate.textContent =
+            "Create Data Dummy";
+
+    });
+
+</script>
+
+</body>
+</html>

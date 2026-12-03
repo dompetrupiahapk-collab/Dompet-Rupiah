@@ -1,0 +1,1610 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#374fd8">
+<title>Tagihan - DOMPETRUPIAH</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #374fd8;
+  --primary-dark: #2538b8;
+  --primary-light: #edf0ff;
+  --background: #f5f6fa;
+  --text: #242424;
+  --muted: #858585;
+  --border: #eeeeee;
+  --white: #ffffff;
+  --shadow: 0 5px 20px rgba(40,60,160,.055);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* HEADER */
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 17px;
+  box-shadow: 0 2px 12px rgba(40,60,160,.055);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: .1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 210px;
+}
+
+.menu-button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 11px;
+  background: #eef1ff;
+  color: var(--primary);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-button:active {
+  transform: scale(.95);
+}
+
+/* SIDE MENU */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0,0,0,.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.menu-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-menu {
+  position: fixed;
+  z-index: 201;
+  top: 0;
+  right: -310px;
+  width: min(290px, 82%);
+  height: 100%;
+  background: #fff;
+  padding: 22px 17px;
+  transition: right .28s ease;
+  box-shadow: -5px 0 25px rgba(0,0,0,.12);
+}
+
+.side-menu.show {
+  right: 0;
+}
+
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 17px;
+}
+
+.menu-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.close-menu {
+  border: 0;
+  background: #eef1ff;
+  color: var(--primary);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 12px;
+  border: 0;
+  background: transparent;
+  color: #333;
+  border-radius: 11px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-decoration: none;
+}
+
+.menu-item i {
+  width: 20px;
+  text-align: center;
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.menu-item:active {
+  background: var(--primary-light);
+}
+
+.menu-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.menu-item.logout {
+  color: #d40000;
+  margin-top: 15px;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-top: 20px;
+}
+
+.menu-item.logout i {
+  color: #d40000;
+}
+
+/* CONTENT */
+.page-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 18px 15px 25px;
+}
+
+.welcome-section {
+  margin-bottom: 17px;
+}
+
+.welcome-section .small-title {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.welcome-section h1 {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #252525;
+  overflow-wrap: anywhere;
+}
+
+/* TAGIHAN UTAMA */
+.invoice-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(130deg, #263dc4, #405de8, #536df0);
+  color: #fff;
+  border-radius: 18px;
+  padding: 21px 18px;
+  box-shadow: 0 7px 20px rgba(45,68,195,.20);
+  margin-bottom: 18px;
+}
+
+.invoice-card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 25px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  right: -65px;
+  top: -90px;
+}
+
+.invoice-card::after {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border: 17px solid rgba(255,255,255,.07);
+  border-radius: 50%;
+  right: 50px;
+  bottom: -80px;
+}
+
+.invoice-content {
+  position: relative;
+  z-index: 1;
+}
+
+.invoice-label {
+  font-size: 11px;
+  color: rgba(255,255,255,.85);
+  margin-bottom: 7px;
+}
+
+.invoice-amount {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.invoice-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.17);
+  border: 1px solid rgba(255,255,255,.25);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.invoice-date {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+}
+
+.invoice-date strong {
+  font-size: 11px;
+  text-align: right;
+}
+
+/* SECTION */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 2px 11px;
+}
+
+.section-heading h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+
+/* =========================================
+   RINCIAN TAGIHAN - STRUK PEMBAYARAN
+========================================= */
+
+.info-card {
+    position: relative;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 18px 17px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+/* Garis dekorasi bagian atas */
+.info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #374fd8, #7186ff);
+}
+
+/* Setiap baris informasi */
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #e3e6ed;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+/* Ikon */
+.info-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #edf0ff;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+/* Logo pemberi pinjaman */
+.lender-logo-box {
+    overflow: hidden;
+}
+
+.lender-logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+    display: block;
+}
+
+.info-detail {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.info-label {
+    color: #858b98;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.info-value {
+    color: #252b38;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+/* METODE PEMBAYARAN */
+.payment-card {
+  background: #ff7824;
+  border-radius: 15px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+
+.payment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.payment-bank-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.payment-logo {
+  width: 55px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  padding: 4px;
+  background: #fff;
+}
+
+.payment-bank-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.payment-caption {
+  color: #ffffff;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.payment-number-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #f7f8fc;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  padding: 11px 10px;
+}
+
+.payment-number {
+  color: #26334d;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.copy-button {
+  border: 0;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.copy-button:active {
+  transform: scale(.95);
+}
+
+/* QRIS */
+.qris-image-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fc;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+}
+
+.qris-image {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  max-height: 300px;
+  object-fit: contain;
+  cursor: zoom-in;
+  border-radius: 8px;
+}
+
+.qris-hint {
+  margin-top: 10px;
+  color: #8b95a6;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* EMPTY */
+.payment-empty {
+  background: #fff;
+  border: 1px dashed #dfe3ed;
+  border-radius: 14px;
+  padding: 22px 15px;
+  text-align: center;
+  color: #929bad;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.payment-empty i {
+  display: block;
+  color: #aab3c5;
+  font-size: 24px;
+  margin-bottom: 9px;
+}
+
+/* NOTE */
+.payment-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background: #fff9e9;
+  border: 1px solid #f8e9c1;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.payment-note i {
+  color: #d99a24;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.payment-note p {
+  color: #8a6a2d;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+.platform-footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 9px;
+  padding: 23px 0 8px;
+}
+
+/* BOTTOM NAVIGATION - SAMA DENGAN SAYA.HTML */
+.bottom-nav {
+  position: fixed;
+  z-index: 150;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 9px 8px calc(9px + env(safe-area-inset-bottom));
+  box-shadow: 0 -3px 18px rgba(40,60,160,.08);
+  border-radius: 16px 16px 0 0;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 52px;
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-item i {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.nav-item.active {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-item.active i {
+  color: var(--primary);
+}
+
+/* QRIS REVIEW MODAL */
+.qris-review-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(0,0,0,.85);
+}
+
+.qris-review-modal.active {
+  display: flex;
+}
+
+.qris-review-content {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+}
+
+.qris-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.qris-review-header strong {
+  font-size: 13px;
+  color: #26334d;
+}
+
+.qris-review-header button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 9px;
+  background: #f1f3f7;
+  color: #333;
+}
+
+.qris-review-image-wrap {
+  padding: 12px;
+  overflow: auto;
+  max-height: 78vh;
+  display: flex;
+  justify-content: center;
+  background: #f4f5f8;
+}
+
+.qris-review-image-wrap img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  z-index: 1000000;
+  left: 50%;
+  bottom: 88px;
+  transform: translate(-50%, 15px);
+  background: #292929;
+  color: #fff;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 11px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+  width: max-content;
+  max-width: calc(100% - 35px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.loading {
+  color: #999;
+  font-size: 11px;
+}
+
+@media (min-width: 600px) {
+  .page-container {
+    padding-top: 25px;
+  }
+
+  .top-header {
+    padding-left: max(17px, calc((100% - 650px) / 2));
+    padding-right: max(17px, calc((100% - 650px) / 2));
+  }
+}
+
+@media (max-width: 380px) {
+  .invoice-amount {
+    font-size: 26px;
+  }
+
+  .payment-card {
+    padding: 13px;
+  }
+
+  .payment-number {
+    font-size: 12px;
+  }
+}
+
+
+/* CARD PEMBERI PINJAMAN */
+.lender-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.lender-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lender-row .info-label {
+    color: #858b98;
+    font-size: 11px;
+    margin: 0;
+}
+
+.lender-value {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    color: #252b38;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.lender-value img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    border-radius: 5px;
+    display: block;
+}
+
+.lender-value i {
+    color: var(--primary);
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="top-header">
+  <div class="brand">
+    <img
+      src="assets/images/agencylogo.png"
+      class="brand-logo"
+      id="appLogo"
+      alt="Logo Platform"
+    >
+    <div class="brand-name" id="appName">DOMPETRUPIAH</div>
+  </div>
+
+  <button class="menu-button" id="menuButton" type="button" aria-label="Buka menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</header>
+
+<!-- OVERLAY MENU -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- SIDE MENU -->
+<aside class="side-menu" id="sideMenu">
+  <div class="menu-top">
+    <div class="menu-title">Menu</div>
+    <button class="close-menu" id="closeMenu" type="button" aria-label="Tutup menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <a href="Pinjaman.html" class="menu-item">
+    <i class="fa-solid fa-hand-holding-dollar"></i>
+    <span>Pinjama Sekarang</span>
+  </a>
+
+  <a href="Pinjaman-saya.html" class="menu-item active">
+    <i class="fa-solid fa-file-invoice-dollar"></i>
+    <span>Tagihan</span>
+  </a>
+
+  <a href="saya.html" class="menu-item">
+    <i class="fa-solid fa-user"></i>
+    <span>Profil Saya</span>
+  </a>
+
+  <button class="menu-item logout" id="logoutButton" type="button">
+    <i class="fa-solid fa-right-from-bracket"></i>
+    <span>Keluar Akun</span>
+  </button>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="page-container">
+
+  <section class="welcome-section">
+    <div class="small-title">Informasi pembayaran Anda</div>
+    <h1 id="welcomeName">Tagihan Nasabah</h1>
+  </section>
+
+  <!-- TOTAL TAGIHAN -->
+  <section class="invoice-card">
+    <div class="invoice-content">
+      <div class="invoice-label">Total tagihan yang harus dibayar</div>
+
+      <div class="invoice-amount" id="billAmount">
+        <span class="loading">Memuat...</span>
+      </div>
+
+      <div class="invoice-status">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span>Tagihan berjalan</span>
+      </div>
+
+      <div class="invoice-date">
+        <span>Tanggal jatuh tempo</span>
+        <strong id="dueDate">Memuat...</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL TAGIHAN -->
+  <div class="section-heading">
+    <h2>Rincian Tagihan</h2>
+    <span>Detail pinjaman</span>
+  </div>
+
+  <section class="info-card">
+    <div class="info-row">
+      <div class="info-icon">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div class="info-detail">
+        <div class="info-label">Nama Nasabah</div>
+        <div class="info-value" id="customerName">-</div>
+      </div>
+    </div>
+
+
+
+<!-- PEMBERI PINJAMAN -->
+<div class="info-row lender-row">
+    <div class="info-detail">
+        <div class="info-label">Pemberi Pinjaman</div>
+
+        <div class="lender-value">
+            <img
+                id="lenderLogo"
+                src=""
+                alt="Logo"
+                style="display:none;"
+            >
+            <i class="fa-solid fa-building-columns" id="lenderLogoFallback"></i>
+            <span id="lenderName">Memuat...</span>
+        </div>
+    </div>
+</div>
+
+
+
+    <div class="info-row">
+      <div class="info-icon">
+        <i class="fa-solid fa-money-bill-wave"></i>
+      </div>
+      <div class="info-detail">
+        <div class="info-label">Jumlah Pinjaman</div>
+        <div class="info-value" id="loanAmount">-</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon">
+        <i class="fa-solid fa-file-invoice-dollar"></i>
+      </div>
+      <div class="info-detail">
+        <div class="info-label">Total Tagihan</div>
+        <div class="info-value" id="detailBillAmount">-</div>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon">
+        <i class="fa-solid fa-calendar-days"></i>
+      </div>
+      <div class="info-detail">
+        <div class="info-label">Tanggal Jatuh Tempo</div>
+        <div class="info-value" id="detailDueDate">-</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METODE PEMBAYARAN -->
+  <div class="section-heading">
+    <h2>Metode Pembayaran</h2>
+    <span>Pilih rekening pembayaran</span>
+  </div>
+
+  <div id="paymentMethods">
+    <div class="payment-empty">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      Memuat metode pembayaran...
+    </div>
+  </div>
+
+  <div class="payment-note">
+    <i class="fa-solid fa-circle-info"></i>
+    <p>
+      Pastikan Anda melakukan pembayaran melalui metode pembayaran
+      yang tersedia di halaman ini. Periksa kembali nomor rekening
+      atau gambar QRIS sebelum melakukan transaksi.
+    </p>
+  </div>
+
+  <div class="platform-footer">
+    <div id="footerAppName">DOMPETRUPIAH</div>
+    <div style="margin-top:4px">Informasi tagihan nasabah</div>
+  </div>
+
+</main>
+
+<!-- POPUP REVIEW QRIS -->
+<div class="qris-review-modal" id="qrisReviewModal">
+  <div class="qris-review-content">
+    <div class="qris-review-header">
+      <strong>QRIS Pembayaran</strong>
+      <button type="button" id="closeQrisReview" aria-label="Tutup QRIS">
+        <i class="fa-solid fa-times"></i>
+      </button>
+    </div>
+
+    <div class="qris-review-image-wrap">
+      <img id="qrisReviewImage" src="" alt="QRIS Pembayaran">
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <a href="Pinjaman.html" class="nav-item">
+    <i class="fa-solid fa-hand-holding-dollar"></i>
+    <span>Pinjaman</span>
+  </a>
+
+  <a href="Pinjaman-saya.html" class="nav-item active">
+    <i class="fa-solid fa-file-invoice"></i>
+    <span>Tagihan</span>
+  </a>
+
+  <a href="saya.html" class="nav-item">
+    <i class="fa-solid fa-user"></i>
+    <span>Saya</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getDatabase,
+  ref,
+  get
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// ==========================================
+// FIREBASE
+// ==========================================
+const firebaseConfig = {
+  apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+  authDomain: "dompetrupiah-70db1.firebaseapp.com",
+  databaseURL: "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "dompetrupiah-70db1",
+  storageBucket: "dompetrupiah-70db1.firebasestorage.app",
+  messagingSenderId: "667126023290",
+  appId: "1:667126023290:web:5fb190329945f9068327c3",
+  measurementId: "G-XE48BHBTHJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+
+
+
+/* =========================================
+   PEMBERI PINJAMAN
+   PATH: InformasiPlatform
+========================================= */
+
+async function loadLenderInfo() {
+    const lenderName = document.getElementById("lenderName");
+    const lenderLogo = document.getElementById("lenderLogo");
+    const logoFallback = document.getElementById("lenderLogoFallback");
+
+    if (!lenderName) return;
+
+    try {
+        const snapshot = await get(
+            ref(db, "InformasiPlatform")
+        );
+
+        if (snapshot.exists()) {
+            const data = snapshot.val() || {};
+
+            // Nama platform
+            lenderName.textContent = data.namaPlatform || "Dompet Rupiah";
+
+            // Logo platform dari Firebase
+            if (data.logoPlatform && lenderLogo) {
+                lenderLogo.src = data.logoPlatform;
+                lenderLogo.style.display = "block";
+
+                if (logoFallback) {
+                    logoFallback.style.display = "none";
+                }
+
+                lenderLogo.onerror = function() {
+                    lenderLogo.style.display = "none";
+
+                    if (logoFallback) {
+                        logoFallback.style.display = "block";
+                    }
+                };
+            }
+
+        } else {
+            lenderName.textContent = "Dompet Rupiah";
+        }
+
+    } catch (error) {
+        console.error("Gagal memuat informasi pemberi pinjaman:", error);
+        lenderName.textContent = "Dompet Rupiah";
+    }
+}
+
+loadLenderInfo();
+
+
+// ==========================================
+// SESSION LOGIN
+// ==========================================
+let userData = null;
+
+try {
+  userData = JSON.parse(localStorage.getItem("userData") || "null");
+} catch (error) {
+  userData = null;
+}
+
+if (
+  localStorage.getItem("isLogin") !== "true" ||
+  !userData?.id
+) {
+  window.location.replace("login.html");
+}
+
+// ==========================================
+// ELEMENT HELPER
+// ==========================================
+function getElement(id) {
+  return document.getElementById(id);
+}
+
+// ==========================================
+// FORMAT RUPIAH
+// ==========================================
+function formatRupiah(value) {
+  const number = Number(value) || 0;
+
+  return "Rp " + number.toLocaleString("id-ID");
+}
+
+// ==========================================
+// FORMAT TANGGAL
+// ==========================================
+function formatDate(value) {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  return date.toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+// ==========================================
+// ESCAPE HTML
+// ==========================================
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    const map = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return map[char];
+  });
+}
+
+// ==========================================
+// TOAST
+// ==========================================
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = getElement("toast");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// ==========================================
+// VALIDASI URL GAMBAR
+// ==========================================
+function validImageUrl(value) {
+  if (typeof value !== "string" || !value.trim()) {
+    return "";
+  }
+
+  try {
+    const url = new URL(value.trim());
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      return "";
+    }
+
+    return url.href;
+  } catch (error) {
+    return "";
+  }
+}
+
+// ==========================================
+// TAMPILKAN DATA TAGIHAN
+// ==========================================
+function displayBillData(data) {
+  if (!data) return;
+
+  const nama = data.nama || "Nasabah";
+  const pinjaman = data.pinjaman ?? 0;
+  const tagihan = data.tagihan ?? 0;
+  const jatuhTempo = data.tglJatuhTempo || "";
+
+  getElement("welcomeName").textContent = "Tagihan " + nama;
+
+  getElement("billAmount").textContent = formatRupiah(tagihan);
+  getElement("detailBillAmount").textContent = formatRupiah(tagihan);
+
+  getElement("customerName").textContent = nama;
+  getElement("loanAmount").textContent = formatRupiah(pinjaman);
+
+  getElement("dueDate").textContent = formatDate(jatuhTempo);
+  getElement("detailDueDate").textContent = formatDate(jatuhTempo);
+}
+
+// ==========================================
+// RENDER METODE PEMBAYARAN
+// ==========================================
+function renderPaymentMethods(data) {
+  const container = getElement("paymentMethods");
+  if (!container) return;
+
+  const metode = data?.metodePembayaran;
+
+  if (!metode || typeof metode !== "object") {
+    container.innerHTML = `
+      <div class="payment-empty">
+        <i class="fa-solid fa-building-columns"></i>
+        Metode pembayaran belum tersedia.
+        Silakan hubungi layanan bantuan.
+      </div>
+    `;
+    return;
+  }
+
+  const bankEntries = Object.entries(metode);
+
+  if (!bankEntries.length) {
+    container.innerHTML = `
+      <div class="payment-empty">
+        <i class="fa-solid fa-building-columns"></i>
+        Metode pembayaran belum tersedia.
+      </div>
+    `;
+    return;
+  }
+
+  let html = "";
+  let renderedCount = 0;
+
+  bankEntries.forEach(([key, item]) => {
+    if (!item || typeof item !== "object") return;
+
+    const namaBank = String(item.namaBank || key).trim();
+    const logo = validImageUrl(item.logo);
+
+    // ======================================
+    // QRIS
+    // ======================================
+    if (key.toUpperCase() === "QRIS" || namaBank.toUpperCase() === "QRIS") {
+      const gambarQRIS = validImageUrl(
+        item.gambarQRIS || item.logo
+      );
+
+      if (!gambarQRIS) return;
+
+      renderedCount++;
+
+      html += `
+        <section class="payment-card">
+          <div class="payment-header">
+            <div class="payment-bank-info">
+              ${
+                logo
+                  ? `<img class="payment-logo" src="${escapeHTML(logo)}" alt="Logo QRIS">`
+                  : `<div class="payment-logo"></div>`
+              }
+
+              <div>
+                <div class="payment-bank-name">${escapeHTML(namaBank)}</div>
+                <div class="payment-caption">Pembayaran menggunakan QRIS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qris-image-box">
+            <img
+              class="qris-image"
+              src="${escapeHTML(gambarQRIS)}"
+              alt="QRIS Pembayaran"
+              data-qris="${escapeHTML(gambarQRIS)}"
+            >
+          </div>
+
+          <div class="qris-hint">
+            Tekan gambar QRIS untuk memperbesar, lalu scan menggunakan aplikasi pembayaran Anda.
+          </div>
+        </section>
+      `;
+
+      return;
+    }
+
+    // ======================================
+    // BANK BCA / BRI / BANK LAIN
+    // ======================================
+    const nomorVA = String(
+      item.nomorVA ||
+      item.nomor ||
+      item.accountNumber ||
+      item.nomorVirtualAccount ||
+      ""
+    ).trim();
+
+    if (!nomorVA && !logo) return;
+
+    renderedCount++;
+
+    html += `
+      <section class="payment-card">
+        <div class="payment-header">
+          <div class="payment-bank-info">
+            ${
+              logo
+                ? `<img class="payment-logo" src="${escapeHTML(logo)}" alt="Logo ${escapeHTML(namaBank)}">`
+                : `<div class="payment-logo"></div>`
+            }
+
+            <div>
+              <div class="payment-bank-name">${escapeHTML(namaBank)}</div>
+              <div class="payment-caption">Virtual Account</div>
+            </div>
+          </div>
+        </div>
+
+        ${
+          nomorVA
+            ? `
+              <div class="payment-number-box">
+                <div class="payment-number">${escapeHTML(nomorVA)}</div>
+                <button
+                  type="button"
+                  class="copy-button"
+                  data-copy="${escapeHTML(nomorVA)}"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  SALIN
+                </button>
+              </div>
+            `
+            : `
+              <div class="payment-caption">
+                Nomor Virtual Account belum tersedia.
+              </div>
+            `
+        }
+      </section>
+    `;
+  });
+
+  if (!renderedCount) {
+    container.innerHTML = `
+      <div class="payment-empty">
+        <i class="fa-solid fa-building-columns"></i>
+        Belum ada metode pembayaran yang dapat ditampilkan.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = html;
+}
+
+// ==========================================
+// LOAD DATA NASABAH DARI FIREBASE
+// ==========================================
+async function loadNasabah() {
+  if (!userData?.id) return;
+
+  try {
+    const snapshot = await get(
+      ref(db, "Datanasabah/" + userData.id)
+    );
+
+    if (!snapshot.exists()) {
+      throw new Error("Data nasabah tidak ditemukan.");
+    }
+
+    const data = snapshot.val();
+
+    // Perbarui data lokal
+    userData = {
+      ...data,
+      id: userData.id
+    };
+
+    localStorage.setItem(
+      "userData",
+      JSON.stringify(userData)
+    );
+
+    displayBillData(data);
+    renderPaymentMethods(data);
+
+  } catch (error) {
+    console.error("Gagal memuat data nasabah:", error);
+
+    getElement("paymentMethods").innerHTML = `
+      <div class="payment-empty">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        Gagal memuat informasi tagihan.
+        Silakan muat ulang halaman.
+      </div>
+    `;
+  }
+}
+
+// ==========================================
+// LOAD INFORMASI PLATFORM
+// ==========================================
+async function loadPlatform() {
+  try {
+    const snapshot = await get(
+      ref(db, "InformasiPlatform")
+    );
+
+    if (!snapshot.exists()) return;
+
+    const data = snapshot.val();
+
+    const namaAplikasi =
+      data.namaAplikasi ||
+      data.namaPlatform ||
+      data.nama ||
+      data.title;
+
+    const logoAplikasi =
+      data.logo ||
+      data.logoAplikasi ||
+      data.logoPlatform;
+
+    if (namaAplikasi) {
+      getElement("appName").textContent = namaAplikasi;
+      getElement("footerAppName").textContent = namaAplikasi;
+
+      document.title = "Tagihan - " + namaAplikasi;
+    }
+
+    const logoUrl = validImageUrl(logoAplikasi);
+
+    if (logoUrl) {
+      getElement("appLogo").src = logoUrl;
+      getElement("appLogo").style.display = "block";
+    }
+
+  } catch (error) {
+    console.error("Gagal memuat informasi platform:", error);
+  }
+}
+
+// ==========================================
+// HAMBURGER MENU
+// ==========================================
+const sideMenu = getElement("sideMenu");
+const menuOverlay = getElement("menuOverlay");
+
+function openMenu() {
+  sideMenu.classList.add("show");
+  menuOverlay.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMenu() {
+  sideMenu.classList.remove("show");
+  menuOverlay.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+getElement("menuButton").addEventListener("click", openMenu);
+getElement("closeMenu").addEventListener("click", closeMenu);
+menuOverlay.addEventListener("click", closeMenu);
+
+// ==========================================
+// SALIN NOMOR VIRTUAL ACCOUNT
+// ==========================================
+getElement("paymentMethods").addEventListener("click", async function(event) {
+  const button = event.target.closest("[data-copy]");
+  if (!button) return;
+
+  const nomor = button.getAttribute("data-copy");
+  if (!nomor) return;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(nomor);
+    } else {
+      const textarea = document.createElement("textarea");
+      textarea.value = nomor;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand("copy");
+      textarea.remove();
+
+      if (!success) {
+        throw new Error("Gagal menyalin nomor.");
+      }
+    }
+
+    showToast("Nomor Virtual Account berhasil disalin.");
+
+  } catch (error) {
+    console.error("Gagal menyalin nomor VA:", error);
+    showToast("Tidak dapat menyalin nomor VA.");
+  }
+});
+
+// ==========================================
+// POPUP REVIEW QRIS
+// ==========================================
+const qrisModal = getElement("qrisReviewModal");
+const qrisReviewImage = getElement("qrisReviewImage");
+
+getElement("paymentMethods").addEventListener("click", function(event) {
+  const image = event.target.closest(".qris-image");
+  if (!image) return;
+
+  const imageUrl = image.getAttribute("data-qris");
+  if (!imageUrl) return;
+
+  qrisReviewImage.src = imageUrl;
+  qrisModal.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+function closeQrisReview() {
+  qrisModal.classList.remove("active");
+  qrisReviewImage.src = "";
+  document.body.style.overflow = "";
+}
+
+getElement("closeQrisReview").addEventListener("click", closeQrisReview);
+
+qrisModal.addEventListener("click", function(event) {
+  if (event.target === qrisModal) {
+    closeQrisReview();
+  }
+});
+
+// ==========================================
+// LOGOUT
+// ==========================================
+getElement("logoutButton").addEventListener("click", function() {
+  const yakin = confirm("Apakah Anda yakin ingin keluar dari akun?");
+
+  if (!yakin) return;
+
+  localStorage.removeItem("isLogin");
+  localStorage.removeItem("userData");
+
+  window.location.replace("login.html");
+});
+
+// ==========================================
+// TUTUP MENU / QRIS DENGAN ESC
+// ==========================================
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeMenu();
+
+    if (qrisModal.classList.contains("active")) {
+      closeQrisReview();
+    }
+  }
+});
+
+// ==========================================
+// JALANKAN
+// ==========================================
+if (userData?.id) {
+  loadNasabah();
+  loadPlatform();
+}
+
+</script>
+
+</body>
+</html>
