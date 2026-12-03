@@ -623,6 +623,92 @@ button {
     text-overflow: ellipsis;
 }
 
+
+
+.fitur-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    box-sizing: border-box;
+}
+
+.fitur-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.fitur-item:last-child {
+    margin-bottom: 0;
+}
+
+.fitur-icon {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fitur-icon img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.fitur-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.fitur-content h3 {
+    margin: 0 0 4px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #333;
+}
+
+.fitur-content p {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #999;
+}
+
+@media (max-width: 480px) {
+    .fitur-container {
+        padding: 8px 14px;
+    }
+
+    .fitur-item {
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .fitur-icon,
+    .fitur-icon img {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+    }
+
+    .fitur-content h3 {
+        font-size: 13px;
+    }
+
+    .fitur-content p {
+        font-size: 9.5px;
+    }
+}
+
 </style>
 </head>
 
@@ -695,7 +781,7 @@ button {
     </div>
 
 <div class="loan-brand">
-    <img id="logoPusat" src="logo.png" alt="Logo">
+    <img id="logoPusat" src="assets/images/loading.png" alt="Logo">
     <span id="namaPusat" style="
     color: #ffff;
 ">danaindonesia</span>
@@ -749,7 +835,49 @@ button {
     <i class="fa-solid fa-triangle-exclamation warning-alert"></i>
   </section>
 
+
+
 </main>
+
+
+
+
+<!-- FITUR INFORMASI -->
+<div class="fitur-container">
+
+    <div class="fitur-item">
+        <div class="fitur-icon">
+            <img src="assets/images/Ikon Dompet Digital Berkilau.png" alt="Bunga yang ringan">
+        </div>
+        <div class="fitur-content">
+            <h3>Bunga yang ringan</h3>
+            <p>Dapatkan bunga ringan dengan pinjaman dana tunai di aplikasi ini.</p>
+        </div>
+    </div>
+
+    <div class="fitur-item">
+        <div class="fitur-icon">
+            <img src="assets/images/Avatar Profesional dengan Lencana Cek.png" alt="Pengisian formulir cepat">
+        </div>
+        <div class="fitur-content">
+            <h3>Pengisian formulir cepat</h3>
+            <p>Kami memberikan kemudahan pada proses pengisian formulir.</p>
+        </div>
+    </div>
+
+    <div class="fitur-item">
+        <div class="fitur-icon">
+            <img src="assets/images/Dokumen dan Perisai Centang Berwarna-warni.png" alt="Formulir pengajuan tersimpan">
+        </div>
+        <div class="fitur-content">
+            <h3>Formulir pengajuan tersimpan</h3>
+            <p>Lanjutkan pengisian formulir kapan saja, kami menyimpan proses terakhir pengajuan.</p>
+        </div>
+    </div>
+
+</div>
+
+
 
 <!-- =====================================
      POPUP PINJAM SEKARANG
