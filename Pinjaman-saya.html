@@ -794,6 +794,27 @@ button {
     color: var(--primary);
     font-size: 16px;
 }
+
+
+
+#pusatLogo {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.lender-value {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
 </style>
 </head>
 
@@ -903,18 +924,25 @@ button {
         <div class="info-label">Pemberi Pinjaman</div>
 
         <div class="lender-value">
-            <img
-                id="lenderLogo"
-                src=""
-                alt="Logo"
-                style="display:none;"
-            >
+            <img id="lenderLogo" src="" alt="Logo" style="display:none;">
             <i class="fa-solid fa-building-columns" id="lenderLogoFallback"></i>
             <span id="lenderName">Memuat...</span>
         </div>
     </div>
 </div>
 
+<!-- PUSAT PINJAMAN -->
+<div class="info-row lender-row">
+    <div class="info-detail">
+        <div class="info-label">Induk Aplikasi</div>
+
+        <div class="lender-value">
+            <img id="pusatLogo" src="" alt="Logo" style="display:none;">
+            <i class="fa-solid fa-building" id="pusatLogoFallback"></i>
+            <span id="pusatName">Memuat...</span>
+        </div>
+    </div>
+</div>
 
 
     <div class="info-row">
@@ -1447,6 +1475,9 @@ async function loadPlatform() {
 
     const data = snapshot.val();
 
+    // ==========================================
+    // NAMA DAN LOGO APLIKASI
+    // ==========================================
     const namaAplikasi =
       data.namaAplikasi ||
       data.namaPlatform ||
@@ -1470,6 +1501,38 @@ async function loadPlatform() {
     if (logoUrl) {
       getElement("appLogo").src = logoUrl;
       getElement("appLogo").style.display = "block";
+    }
+
+    // ==========================================
+    // PUSAT PINJAMAN
+    // ==========================================
+    const pusatLogo = document.getElementById("pusatLogo");
+    const pusatName = document.getElementById("pusatName");
+    const pusatFallback = document.getElementById("pusatLogoFallback");
+
+    if (pusatLogo && data.logopusat) {
+      const urlPusat = validImageUrl(data.logopusat);
+
+      if (urlPusat) {
+        pusatLogo.src = urlPusat;
+        pusatLogo.style.display = "block";
+
+        if (pusatFallback) {
+          pusatFallback.style.display = "none";
+        }
+
+        pusatLogo.onerror = function() {
+          this.style.display = "none";
+
+          if (pusatFallback) {
+            pusatFallback.style.display = "inline-block";
+          }
+        };
+      }
+    }
+
+    if (pusatName && data["nama pusat"]) {
+      pusatName.textContent = data["nama pusat"];
     }
 
   } catch (error) {

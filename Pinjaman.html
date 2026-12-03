@@ -578,6 +578,51 @@ button {
     object-fit: contain;
     display: block;
 }
+
+
+
+.loan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.loan-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 0;
+}
+
+.loan-brand img {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 50%;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+    padding: 2px;
+    display: block;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.loan-brand span {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 </style>
 </head>
 
@@ -643,10 +688,19 @@ button {
   <section class="loan-card">
     <div class="loan-card-content">
 
-      <div class="loan-badge">
+<div class="loan-header">
+    <div class="loan-badge">
         <i class="fa-solid fa-gift"></i>
         Ajukan pinjaman hingga 30 juta
-      </div>
+    </div>
+
+<div class="loan-brand">
+    <img id="logoPusat" src="logo.png" alt="Logo">
+    <span id="namaPusat" style="
+    color: #ffff;
+">danaindonesia</span>
+</div>
+</div>
 
       <div class="loan-label">Dapat pinjam hingga (Rp)</div>
 
@@ -689,14 +743,7 @@ button {
     <i class="fa-solid fa-bell warning-icon"></i>
 
 <div class="warning-text">
-  WASPADA PENIPUAN! SELURUH PEMBAYARAN DOMPETRUPIAH
-  WAJIB DILAKUKAN MELALUI APLIKASI.
-  DILARANG MELAKUKAN PEMBAYARAN VIRTUAL ACCOUNT (VA)
-  ATAU TRANSFER DANA MELALUI PIHAK MAUPUN TAUTAN
-  DI LUAR APLIKASI. SELALU PERIKSA DETAIL TRANSAKSI
-  SEBELUM MELAKUKAN PEMBAYARAN. LINDUNGI DANA ANDA
-  DENGAN BERTRANSAKSI HANYA MELALUI SISTEM RESMI
-  DOMPETRUPIAH.
+  WASPADA PENIPUAN!<br> SILAHKAN GUNAKAN APLIKASI UNTUK MELAKUKAN PEMBAYARAN DAN JANGAN PERNAH MEMBAYAR DILUAR APLIKASI .
 </div>
 
     <i class="fa-solid fa-triangle-exclamation warning-alert"></i>
@@ -789,6 +836,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+
+
+
 // ==========================================
 // SESSION LOGIN
 // ==========================================
@@ -803,6 +853,11 @@ try {
 if (localStorage.getItem("isLogin") !== "true" || !userData?.id) {
   window.location.replace("index.html");
 }
+
+
+
+
+
 
 // ==========================================
 // FORMAT RUPIAH
@@ -863,6 +918,7 @@ async function loadPlatform() {
 
     const data = snapshot.val();
 
+    // LOGO DAN NAMA APLIKASI
     const namaAplikasi =
       data.namaAplikasi ||
       data.namaPlatform ||
@@ -875,9 +931,7 @@ async function loadPlatform() {
       data.logoPlatform;
 
     if (namaAplikasi) {
-      document.getElementById("titleHeader").textContent =
-        namaAplikasi;
-
+      document.getElementById("titleHeader").textContent = namaAplikasi;
       document.title = "Pinjaman - " + namaAplikasi;
     }
 
@@ -889,6 +943,20 @@ async function loadPlatform() {
       logo.onerror = function() {
         this.style.display = "none";
       };
+    }
+
+    // LOGO PUSAT
+    const logoPusat = document.getElementById("logoPusat");
+
+    if (logoPusat && data.logopusat) {
+      logoPusat.src = data.logopusat;
+    }
+
+    // NAMA PUSAT
+    const namaPusat = document.getElementById("namaPusat");
+
+    if (namaPusat && data["nama pusat"]) {
+      namaPusat.textContent = data["nama pusat"];
     }
 
   } catch (error) {

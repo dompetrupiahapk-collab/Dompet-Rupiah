@@ -769,11 +769,13 @@ import {
     getDatabase,
     ref,
     get,
+    onValue,
     query,
     orderByChild,
     equalTo,
     limitToFirst
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
 
 
 /* =========================================
@@ -811,30 +813,90 @@ let contactData = {};
    CEK SESSION
 ========================================= */
 
-try {
+/* =========================================
+   MAINTENANCE REALTIME
+   PATH: DumySetting/maintenance
 
-    const isLogin = localStorage.getItem("isLogin");
-    const savedUserData = localStorage.getItem("userData");
+   true  = Arahkan ke maintenance.html
+   false = Website berjalan normal
+========================================= */
 
-    if (isLogin === "true" && savedUserData) {
+let maintenanceReady = false;
 
-        const user = JSON.parse(savedUserData);
+const maintenanceRef = ref(
+    database,
+    "DumySetting/maintenance"
+);
 
-        if (user && user.id) {
-            window.location.replace("saya.html");
+function checkSavedSession() {
+
+    try {
+
+        const isLogin = localStorage.getItem("isLogin");
+        const savedUserData = localStorage.getItem("userData");
+
+        if (isLogin === "true" && savedUserData) {
+
+            const user = JSON.parse(savedUserData);
+
+            if (user && user.id) {
+                window.location.replace("saya.html");
+            }
+
         }
+
+    } catch (error) {
+
+        console.error("Session error:", error);
+
+        localStorage.removeItem("isLogin");
+        localStorage.removeItem("userData");
 
     }
 
-} catch (error) {
-
-    console.error("Session error:", error);
-
-    localStorage.removeItem("isLogin");
-    localStorage.removeItem("userData");
-
 }
 
+onValue(
+    maintenanceRef,
+
+    (snapshot) => {
+
+        const maintenanceAktif = snapshot.val() === true;
+
+        if (maintenanceAktif) {
+
+            maintenanceReady = false;
+
+            window.location.replace("maintenance.html");
+
+            return;
+
+        }
+
+        // Maintenance false: website normal
+        if (!maintenanceReady) {
+
+            maintenanceReady = true;
+
+            checkSavedSession();
+
+        }
+
+    },
+
+    (error) => {
+
+        console.error("Maintenance Firebase Error:", error);
+
+        maintenanceReady = false;
+
+        showToast(
+            "Tidak dapat memeriksa status layanan. Silakan coba kembali.",
+            "error"
+        );
+
+    }
+);
 
 /* =========================================
    TOAST
@@ -1264,6 +1326,11 @@ async function loginUser(inputValue) {
 loginForm.addEventListener("submit", async event => {
 
     event.preventDefault();
+
+        if (!maintenanceReady) {
+        showToast("Sedang memeriksa status layanan.", "error");
+        return;
+    }
 
     const inputValue = normalizePhone(phoneInput.value);
 
