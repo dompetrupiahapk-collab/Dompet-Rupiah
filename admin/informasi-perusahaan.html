@@ -1,0 +1,1263 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informasi Perusahaan - Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --primary: #c62828;
+    --primary-dark: #a71919;
+    --bg: #f5f6fa;
+    --text: #252b36;
+    --muted: #89909d;
+    --border: #e9ebf0;
+    --white: #fff;
+    --green: #168653;
+    --red-light: #fff0f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--red-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.header h1 {
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.header p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.admin-label {
+    background: #f4f5f7;
+    color: #555d6a;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    padding: 28px 20px 50px;
+    margin: auto;
+}
+
+.page-title {
+    margin-bottom: 23px;
+}
+
+.page-title h2 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.page-title p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 19px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.card-header i {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.card-header h3 {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.card-body {
+    padding: 23px;
+}
+
+.field {
+    margin-bottom: 21px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.field label span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9aa1ad;
+    font-size: 14px;
+}
+
+.field input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    padding: 0 14px 0 42px;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(198,40,40,.08);
+}
+
+.logo-area {
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.logo-preview {
+    width: 145px;
+    height: 145px;
+    border: 1px dashed #d5d9e1;
+    background: #fafbfc;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+}
+
+.logo-placeholder {
+    text-align: center;
+    color: #a0a7b3;
+    font-size: 12px;
+}
+
+.logo-placeholder i {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.logo-controls {
+    flex: 1;
+    min-width: 230px;
+}
+
+.upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--red-light);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid #f4d4d4;
+}
+
+.upload-button:hover {
+    background: #ffe5e5;
+}
+
+.upload-button input {
+    display: none;
+}
+
+.or-text {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 15px 0 10px;
+}
+
+.logo-controls .field {
+    margin-bottom: 10px;
+}
+
+.upload-status {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 12px;
+    min-height: 16px;
+}
+
+.upload-status.success {
+    color: var(--green);
+}
+
+.upload-status.error {
+    color: var(--primary);
+}
+
+.progress-wrap {
+    display: none;
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width .2s;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    height: 45px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #eef0f4;
+    color: #515967;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    min-width: 155px;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.notice {
+    background: #fff9ed;
+    border: 1px solid #f3e4c5;
+    color: #85652a;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.notice i {
+    margin-right: 6px;
+}
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,.96);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    font-size: 12px;
+    color: #626a77;
+}
+
+.spinner {
+    width: 35px;
+    height: 35px;
+    border: 3px solid #f0dada;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #222936;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    z-index: 200;
+    display: none;
+    max-width: calc(100% - 40px);
+    line-height: 1.5;
+}
+
+.toast.success {
+    background: #147b4c;
+}
+
+.toast.error {
+    background: #b42323;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 14px 16px;
+    }
+
+    .header h1 {
+        font-size: 14px;
+    }
+
+    .admin-label {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .container {
+        padding: 22px 14px 35px;
+    }
+
+    .page-title h2 {
+        font-size: 20px;
+    }
+
+    .card-body {
+        padding: 18px 15px;
+    }
+
+    .card-header {
+        padding: 16px;
+    }
+
+    .logo-area {
+        flex-direction: column;
+    }
+
+    .logo-preview {
+        width: 125px;
+        height: 125px;
+    }
+
+    .logo-controls {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column-reverse;
+    }
+
+    .actions .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <span id="loadingText">Memeriksa login admin...</span>
+</div>
+
+<header class="header">
+    <div class="header-left">
+        <div class="header-icon">
+            <i class="fa-solid fa-building"></i>
+        </div>
+        <div>
+            <h1>Dompet Rupiah</h1>
+            <p>Pengaturan Informasi Perusahaan</p>
+        </div>
+    </div>
+
+    <div class="admin-label">
+        <i class="fa-solid fa-user-shield"></i>
+        ADMIN PANEL
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h2>Informasi Perusahaan</h2>
+        <p>Kelola informasi resmi perusahaan yang ditampilkan pada platform Dompet Rupiah.</p>
+    </div>
+
+    <div class="notice">
+        <i class="fa-solid fa-circle-info"></i>
+        Perubahan hanya akan diterapkan pada informasi yang kamu edit. Data lama pada kolom lainnya akan tetap dipertahankan.
+    </div>
+
+    <section class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-building"></i>
+            <h3>Informasi Utama Perusahaan</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="field">
+                <label for="namaPlatform">Nama Platform</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-signature"></i>
+                    <input type="text" id="namaPlatform" placeholder="Nama platform">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="email">Email Perusahaan</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Email perusahaan">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="jamOperasi">Jam Operasional</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-clock"></i>
+                    <input type="text" id="jamOperasi" placeholder="Contoh: 08:00 WIB - 12:00 WIB">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="layananNasabah">Layanan Nasabah</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-headset"></i>
+                    <input type="text" id="layananNasabah" placeholder="Nomor layanan nasabah">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="terverifikasiOleh">Terverifikasi Oleh</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <input type="text" id="terverifikasiOleh" placeholder="Nama pihak verifikasi">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="card-header">
+            <i class="fa-solid fa-image"></i>
+            <h3>Logo Perusahaan</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="logo-area">
+
+                <div class="logo-preview" id="logoPreview">
+                    <div class="logo-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        Logo perusahaan
+                    </div>
+                </div>
+
+                <div class="logo-controls">
+
+                    <label class="upload-button">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        Pilih Gambar
+                        <input type="file" id="logoFile" accept="image/*">
+                    </label>
+
+                    <p class="or-text">ATAU MASUKKAN LINK GAMBAR</p>
+
+                    <div class="field">
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-link"></i>
+                            <input type="url" id="logoUrl" placeholder="https://contoh.com/logo.png">
+                        </div>
+                    </div>
+
+                    <div class="upload-status" id="uploadStatus">
+                        Pilih gambar atau masukkan URL logo.
+                    </div>
+
+                    <div class="progress-wrap" id="progressWrap">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="actions">
+        <button type="button" class="btn btn-secondary" id="resetButton">
+            <i class="fa-solid fa-rotate-left"></i>
+            Muat Ulang Data
+        </button>
+
+        <button type="button" class="btn btn-primary" id="saveButton">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan Perubahan
+        </button>
+    </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    get,
+    update
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+/* =====================================
+   FIREBASE CONFIGURATION
+===================================== */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyC1mvlwl0nm5xeM79O2Nq0ylOZLVH0KEl8",
+    authDomain: "dompetrupiah-70db1.firebaseapp.com",
+    databaseURL: "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "dompetrupiah-70db1",
+    storageBucket: "dompetrupiah-70db1.firebasestorage.app",
+    messagingSenderId: "667126023290",
+    appId: "1:667126023290:web:5fb190329945f9068327c3",
+    measurementId: "G-XE48BHBTHJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+
+/* =====================================
+   CLOUDINARY CONFIGURATION
+===================================== */
+
+const CLOUDINARY_CLOUD_NAME = "hzm0pjuh";
+const CLOUDINARY_UPLOAD_PRESET = "dompetrupiah";
+const CLOUDINARY_FOLDER = "dompetrupiah";
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const loadingScreen = document.getElementById("loadingScreen");
+const loadingText = document.getElementById("loadingText");
+
+const namaPlatform = document.getElementById("namaPlatform");
+const email = document.getElementById("email");
+const jamOperasi = document.getElementById("jamOperasi");
+const layananNasabah = document.getElementById("layananNasabah");
+const terverifikasiOleh = document.getElementById("terverifikasiOleh");
+
+const logoFile = document.getElementById("logoFile");
+const logoUrl = document.getElementById("logoUrl");
+const logoPreview = document.getElementById("logoPreview");
+
+const uploadStatus = document.getElementById("uploadStatus");
+const progressWrap = document.getElementById("progressWrap");
+const progressBar = document.getElementById("progressBar");
+
+const saveButton = document.getElementById("saveButton");
+const resetButton = document.getElementById("resetButton");
+const toast = document.getElementById("toast");
+
+
+/* =====================================
+   STATE
+===================================== */
+
+let originalData = {};
+let selectedLogoFile = null;
+let currentLogoUrl = "";
+let toastTimer = null;
+
+
+/* =====================================
+   TOAST
+===================================== */
+
+function showToast(message, type = "success") {
+
+    toast.textContent = message;
+    toast.className = "toast " + type;
+    toast.style.display = "block";
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 3500);
+}
+
+
+/* =====================================
+   LOADING
+===================================== */
+
+function showLoading(message = "Memuat data...") {
+    loadingText.textContent = message;
+    loadingScreen.style.display = "flex";
+}
+
+function hideLoading() {
+    loadingScreen.style.display = "none";
+}
+
+
+/* =====================================
+   CLOUDINARY UPLOAD
+===================================== */
+
+async function uploadToCloudinary(file, statusElement, progressElement) {
+
+    if (!file) {
+        throw new Error("Silakan pilih gambar terlebih dahulu.");
+    }
+
+    if (!file.type.startsWith("image/")) {
+        throw new Error("File harus berupa gambar.");
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        throw new Error("Ukuran gambar maksimal 8 MB: " + file.name);
+    }
+
+    if (!CLOUDINARY_CLOUD_NAME) {
+        throw new Error("Cloud Name Cloudinary belum diisi.");
+    }
+
+    const updateStatus = (message, className = "upload-status") => {
+        if (statusElement) {
+            statusElement.textContent = message;
+            statusElement.className = className;
+        }
+    };
+
+    const updateProgress = (percent) => {
+        if (progressElement) {
+            progressElement.style.width = percent + "%";
+
+            if (progressElement.parentElement) {
+                progressElement.parentElement.style.display = "block";
+            }
+        }
+    };
+
+    updateStatus("Sedang mengunggah gambar...");
+    updateProgress(0);
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    formData.append("folder", CLOUDINARY_FOLDER);
+
+    try {
+
+        const result = await new Promise((resolve, reject) => {
+
+            const xhr = new XMLHttpRequest();
+
+            xhr.open(
+                "POST",
+                `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`
+            );
+
+            xhr.upload.addEventListener("progress", (event) => {
+
+                if (event.lengthComputable) {
+
+                    const percent = Math.round(
+                        (event.loaded / event.total) * 100
+                    );
+
+                    updateProgress(percent);
+
+                    updateStatus(
+                        "Mengunggah gambar... " + percent + "%"
+                    );
+                }
+
+            });
+
+            xhr.onload = () => {
+
+                let data = {};
+
+                try {
+                    data = JSON.parse(xhr.responseText);
+                } catch (error) {
+                    reject(new Error("Respons Cloudinary tidak valid."));
+                    return;
+                }
+
+                if (
+                    xhr.status >= 200 &&
+                    xhr.status < 300 &&
+                    data.secure_url
+                ) {
+                    resolve(data);
+                } else {
+
+                    reject(
+                        new Error(
+                            data.error?.message ||
+                            "Upload Cloudinary gagal."
+                        )
+                    );
+
+                }
+
+            };
+
+            xhr.onerror = () => {
+                reject(new Error("Koneksi ke Cloudinary gagal."));
+            };
+
+            xhr.onabort = () => {
+                reject(new Error("Upload gambar dibatalkan."));
+            };
+
+            xhr.send(formData);
+
+        });
+
+        updateProgress(100);
+
+        updateStatus(
+            "Upload berhasil.",
+            "upload-status success"
+        );
+
+        return result.secure_url;
+
+    } catch (error) {
+
+        updateStatus(
+            error.message,
+            "upload-status error"
+        );
+
+        throw error;
+    }
+}
+
+
+/* =====================================
+   LOGO PREVIEW
+===================================== */
+
+function displayLogo(url) {
+
+    if (!url) {
+        logoPreview.innerHTML = `
+            <div class="logo-placeholder">
+                <i class="fa-regular fa-image"></i>
+                Logo perusahaan
+            </div>
+        `;
+        return;
+    }
+
+    const img = document.createElement("img");
+
+    img.alt = "Logo perusahaan";
+    img.src = url;
+
+    img.onerror = () => {
+        logoPreview.innerHTML = `
+            <div class="logo-placeholder">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Gambar tidak dapat dimuat
+            </div>
+        `;
+    };
+
+    logoPreview.innerHTML = "";
+    logoPreview.appendChild(img);
+}
+
+
+/* =====================================
+   LOGIN CHECK
+===================================== */
+
+async function checkAdminLogin() {
+
+    const session = JSON.parse(
+        localStorage.getItem("adminLogin") || "null"
+    );
+
+    if (
+        !session ||
+        !["admin", "admin2", "admin3"].includes(session.uid)
+    ) {
+        window.location.replace("login-admin.html");
+        return false;
+    }
+
+    try {
+
+        const adminSnapshot = await get(
+            ref(db, "admin/" + session.uid)
+        );
+
+        if (!adminSnapshot.exists()) {
+            localStorage.removeItem("adminLogin");
+            window.location.replace("login-admin.html");
+            return false;
+        }
+
+        const adminData = adminSnapshot.val();
+
+        if (
+            session.uid !== "admin" &&
+            adminData.status !== "aktif"
+        ) {
+            localStorage.removeItem("adminLogin");
+            window.location.replace("login-admin.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Pemeriksaan admin gagal:", error);
+
+        showToast(
+            "Gagal memeriksa akun admin. Periksa koneksi atau izin Firebase.",
+            "error"
+        );
+
+        hideLoading();
+
+        return false;
+    }
+}
+
+
+/* =====================================
+   LOAD FIREBASE DATA
+===================================== */
+
+async function loadCompanyData() {
+
+    showLoading("Mengambil informasi perusahaan...");
+
+    try {
+
+        const snapshot = await get(
+            ref(db, "InformasiPlatform")
+        );
+
+        if (!snapshot.exists()) {
+            originalData = {};
+        } else {
+            originalData = snapshot.val() || {};
+        }
+
+        namaPlatform.value = originalData.namaPlatform ?? "";
+        email.value = originalData.email ?? "";
+        jamOperasi.value = originalData.jamOperasi ?? "";
+        layananNasabah.value = originalData.layananNasabah ?? "";
+        terverifikasiOleh.value = originalData.terverifikasiOleh ?? "";
+
+        currentLogoUrl = originalData.logoPlatform ?? "";
+
+        logoUrl.value = "";
+        selectedLogoFile = null;
+        logoFile.value = "";
+
+        displayLogo(currentLogoUrl);
+
+        uploadStatus.textContent =
+            currentLogoUrl
+                ? "Logo saat ini berhasil dimuat."
+                : "Belum ada logo perusahaan.";
+
+        uploadStatus.className = "upload-status";
+
+        progressWrap.style.display = "none";
+        progressBar.style.width = "0%";
+
+    } catch (error) {
+
+        console.error(error);
+
+        showToast(
+            "Gagal mengambil data Firebase: " + error.message,
+            "error"
+        );
+
+    } finally {
+
+        hideLoading();
+    }
+}
+
+
+/* =====================================
+   SELECT IMAGE
+===================================== */
+
+logoFile.addEventListener("change", () => {
+
+    const file = logoFile.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        showToast("File harus berupa gambar.", "error");
+        logoFile.value = "";
+        return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        showToast("Ukuran gambar maksimal 8 MB.", "error");
+        logoFile.value = "";
+        return;
+    }
+
+    selectedLogoFile = file;
+
+    // Jika gambar dipilih, URL manual dikosongkan.
+    logoUrl.value = "";
+
+    const previewUrl = URL.createObjectURL(file);
+
+    displayLogo(previewUrl);
+
+    uploadStatus.textContent = "Gambar dipilih: " + file.name;
+    uploadStatus.className = "upload-status";
+    progressWrap.style.display = "none";
+});
+
+
+/* =====================================
+   MANUAL LOGO URL
+===================================== */
+
+logoUrl.addEventListener("input", () => {
+
+    const url = logoUrl.value.trim();
+
+    // Jika URL dimasukkan, file upload dibatalkan.
+    if (url) {
+        selectedLogoFile = null;
+        logoFile.value = "";
+    }
+
+    if (!url) {
+        displayLogo(currentLogoUrl);
+        return;
+    }
+
+    try {
+
+        const parsedUrl = new URL(url);
+
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+            throw new Error("URL tidak valid");
+        }
+
+        displayLogo(url);
+
+        uploadStatus.textContent = "Preview menggunakan URL gambar.";
+        uploadStatus.className = "upload-status";
+
+    } catch (error) {
+
+        uploadStatus.textContent = "Masukkan URL gambar yang valid.";
+        uploadStatus.className = "upload-status error";
+    }
+
+});
+
+
+/* =====================================
+   SAVE COMPANY DATA
+===================================== */
+
+async function saveCompanyData() {
+
+    if (saveButton.disabled) return;
+
+    saveButton.disabled = true;
+
+    saveButton.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Menyimpan...
+    `;
+
+    try {
+
+        const updates = {};
+
+        const fields = {
+            namaPlatform: namaPlatform.value.trim(),
+            email: email.value.trim(),
+            jamOperasi: jamOperasi.value.trim(),
+            layananNasabah: layananNasabah.value.trim(),
+            terverifikasiOleh: terverifikasiOleh.value.trim()
+        };
+
+        // Hanya simpan field yang benar-benar berubah.
+        for (const [key, value] of Object.entries(fields)) {
+
+            if (value !== String(originalData[key] ?? "")) {
+                updates[key] = value;
+            }
+
+        }
+
+        // Logo hanya diperbarui jika admin menggantinya.
+        if (selectedLogoFile) {
+
+            const uploadedUrl = await uploadToCloudinary(
+                selectedLogoFile,
+                uploadStatus,
+                progressBar
+            );
+
+            updates.logoPlatform = uploadedUrl;
+
+        } else if (logoUrl.value.trim()) {
+
+            const newUrl = logoUrl.value.trim();
+
+            let validUrl;
+
+            try {
+                validUrl = new URL(newUrl);
+            } catch (error) {
+                throw new Error("URL logo tidak valid.");
+            }
+
+            if (!["http:", "https:"].includes(validUrl.protocol)) {
+                throw new Error("URL logo harus menggunakan HTTP atau HTTPS.");
+            }
+
+            if (newUrl !== String(originalData.logoPlatform ?? "")) {
+                updates.logoPlatform = newUrl;
+            }
+
+        }
+
+        // Tidak ada perubahan.
+        if (Object.keys(updates).length === 0) {
+
+            showToast("Tidak ada perubahan informasi.", "success");
+            return;
+        }
+
+        // Update hanya field yang berubah.
+        await update(
+            ref(db, "InformasiPlatform"),
+            updates
+        );
+
+        // Perbarui data lokal setelah berhasil.
+        originalData = {
+            ...originalData,
+            ...updates
+        };
+
+        currentLogoUrl = originalData.logoPlatform ?? "";
+
+        selectedLogoFile = null;
+        logoFile.value = "";
+        logoUrl.value = "";
+
+        displayLogo(currentLogoUrl);
+
+        uploadStatus.textContent = "Informasi perusahaan berhasil diperbarui.";
+        uploadStatus.className = "upload-status success";
+
+        progressWrap.style.display = "none";
+
+        showToast("Informasi perusahaan berhasil disimpan!", "success");
+
+    } catch (error) {
+
+        console.error("Gagal menyimpan:", error);
+
+        showToast(
+            error.message || "Gagal menyimpan informasi perusahaan.",
+            "error"
+        );
+
+    } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.innerHTML = `
+            <i class="fa-solid fa-floppy-disk"></i>
+            Simpan Perubahan
+        `;
+    }
+}
+
+
+/* =====================================
+   BUTTON EVENTS
+===================================== */
+
+saveButton.addEventListener("click", saveCompanyData);
+
+resetButton.addEventListener("click", async () => {
+
+    if (!confirm("Muat ulang data dari Firebase? Perubahan yang belum disimpan akan hilang.")) {
+        return;
+    }
+
+    await loadCompanyData();
+
+    showToast("Data berhasil dimuat ulang.", "success");
+});
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+async function initializePage() {
+
+    const authorized = await checkAdminLogin();
+
+    if (!authorized) return;
+
+    await loadCompanyData();
+}
+
+initializePage();
+
+</script>
+
+</body>
+</html>

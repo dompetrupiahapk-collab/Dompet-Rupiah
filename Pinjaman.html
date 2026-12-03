@@ -650,7 +650,7 @@ button {
 
       <div class="loan-label">Dapat pinjam hingga (Rp)</div>
 
-      <div class="loan-amount">0</div>
+      <div class="loan-amount" id="loanAmount">...</div>
 
       <button type="button" class="loan-button" id="pinjamSekarang">
         PINJAM SEKARANG
@@ -839,8 +839,13 @@ async function loadNasabah() {
     localStorage.setItem("userData", JSON.stringify(userData));
 
     // Tampilkan tagihan nasabah
-    document.getElementById("billAmount").textContent =
-      formatRupiah(data.tagihan);
+// Tampilkan limit pinjaman masing-masing nasabah
+document.getElementById("loanAmount").textContent =
+  formatRupiah(data.limit);
+
+// Tampilkan tagihan nasabah
+document.getElementById("billAmount").textContent =
+  formatRupiah(data.tagihan);
 
   } catch (error) {
     console.error("Gagal memuat data nasabah:", error);
