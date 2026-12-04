@@ -3,16 +3,81 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Masuk ke aplikasi DOMPETRUPIAH untuk melihat informasi pinjaman dan tagihan Anda.">
-<title>Masuk - DOMPETRUPIAH</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+
+<!-- SEO UTAMA -->
+<title>Dompet Rupiah - Layanan Informasi Pinjaman dan Tagihan Online</title>
+
+<meta name="description" content="Dompet Rupiah merupakan platform layanan informasi pinjaman dan tagihan online. Akses informasi akun, pengajuan, serta rincian tagihan dengan mudah melalui layanan digital Dompet Rupiah.">
+
+<meta name="keywords" content="Dompet Rupiah, dompetrupiah, informasi pinjaman, cek tagihan online, layanan pinjaman digital, informasi pembayaran, aplikasi Dompet Rupiah">
+
+<meta name="author" content="Dompet Rupiah">
+<meta name="publisher" content="Dompet Rupiah">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+
+<!-- CANONICAL -->
+<link rel="canonical" href="https://dompetrupiah.sbs/">
+
+<!-- FAVICON -->
+<link rel="icon" type="image/jpeg" href="https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg">
+<link rel="apple-touch-icon" href="https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg">
+
+<!-- OPEN GRAPH / WHATSAPP / FACEBOOK / TELEGRAM -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dompet Rupiah">
+<meta property="og:title" content="Dompet Rupiah - Layanan Digital Pinjaman dan Tagihan">
+<meta property="og:description" content="Selamat datang di Dompet Rupiah. Akses informasi pinjaman, rincian tagihan, dan layanan akun Anda melalui platform digital Dompet Rupiah.">
+<meta property="og:url" content="https://dompetrupiah.sbs/">
+<meta property="og:image" content="https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg">
+<meta property="og:image:secure_url" content="https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Logo Resmi Dompet Rupiah">
+<meta property="og:locale" content="id_ID">
+
+<!-- TWITTER / X CARD -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dompet Rupiah - Layanan Digital Pinjaman dan Tagihan">
+<meta name="twitter:description" content="Akses informasi pinjaman, rincian tagihan, dan layanan akun melalui platform Dompet Rupiah.">
+<meta name="twitter:image" content="https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg">
+<meta name="twitter:image:alt" content="Logo Dompet Rupiah">
+
+<!-- STRUCTURED DATA / JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Dompet Rupiah",
+  "alternateName": "DOMPETRUPIAH",
+  "url": "https://dompetrupiah.sbs/",
+  "description": "Platform digital Dompet Rupiah untuk mengakses informasi pinjaman dan tagihan online.",
+  "inLanguage": "id-ID",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dompet Rupiah",
+    "url": "https://dompetrupiah.sbs/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://dompetrupiah.sbs/logoviewdompetrupiah.jpeg"
+    }
+  }
+}
+</script>
+
+<!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<!-- FONT AWESOME -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
 
 <style>
 
@@ -47,6 +112,26 @@ body {
     background: var(--background);
     min-height: 100vh;
     min-height: 100dvh;
+}
+
+
+/* NONAKTIFKAN SELEKSI TEKS */
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* NONAKTIFKAN DRAG GAMBAR */
+img {
+  -webkit-user-drag: none;
+}
+
+/* NONAKTIFKAN HIGHLIGHT */
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button, input {
@@ -1434,6 +1519,45 @@ if (footerYear) {
 loadPlatform();
 loadContact();
 
+
+
+
+(function () {
+  // Nonaktifkan klik kanan
+  document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan copy dan cut
+  document.addEventListener("copy", function(e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("cut", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan drag
+  document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan shortcut tertentu
+  document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      ["c", "u", "s", "a", "p", "x"].includes(key)
+    ) {
+      e.preventDefault();
+    }
+
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+})();
 </script>
 
 </body>

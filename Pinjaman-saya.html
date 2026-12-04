@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#374fd8">
 <title>Tagihan - DOMPETRUPIAH</title>
 
@@ -36,6 +36,26 @@ body {
   color: var(--text);
   min-height: 100vh;
   padding-bottom: 90px;
+}
+
+
+/* NONAKTIFKAN SELEKSI TEKS */
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* NONAKTIFKAN DRAG GAMBAR */
+img {
+  -webkit-user-drag: none;
+}
+
+/* NONAKTIFKAN HIGHLIGHT */
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {
@@ -421,13 +441,39 @@ button {
     line-height: 1.6;
 }
 
-/* METODE PEMBAYARAN */
 .payment-card {
-  background: #ff7824;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(130deg, #263dc4, #405de8, #536df0);
   border-radius: 15px;
   padding: 16px;
   box-shadow: var(--shadow);
   margin-bottom: 14px;
+}
+
+.payment-card::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  top: -90px;
+  right: -35px;
+  z-index: -1;
+}
+
+.payment-card::after {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 25px solid rgba(255,255,255,.08);
+  bottom: -85px;
+  right: 45px;
+  z-index: -1;
 }
 
 .payment-header {
@@ -1657,6 +1703,45 @@ if (userData?.id) {
   loadNasabah();
   loadPlatform();
 }
+
+
+
+(function () {
+  // Nonaktifkan klik kanan
+  document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan copy dan cut
+  document.addEventListener("copy", function(e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("cut", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan drag
+  document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan shortcut tertentu
+  document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      ["c", "u", "s", "a", "p", "x"].includes(key)
+    ) {
+      e.preventDefault();
+    }
+
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+})();
 
 </script>
 

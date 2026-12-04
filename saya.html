@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#374fd8">
   <meta name="description" content="Halaman akun nasabah DOMPETRUPIAH. Kelola informasi akun dan lihat ringkasan pinjaman Anda.">
   <title>Saya - DOMPETRUPIAH</title>
@@ -40,6 +40,26 @@
     min-height: 100vh;
     padding-bottom: 90px;
   }
+
+  /* NONAKTIFKAN SELEKSI TEKS */
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* NONAKTIFKAN DRAG GAMBAR */
+img {
+  -webkit-user-drag: none;
+
+}
+
+/* NONAKTIFKAN HIGHLIGHT */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
 
   button {
     font-family: inherit;
@@ -507,6 +527,8 @@
   gap: 10px;
 }
 
+
+
 .emergency-contact-item {
   position: relative;
   display: flex;
@@ -514,19 +536,47 @@
   gap: 12px;
   width: 100%;
   padding: 13px;
-  background: #fff;
-  border: 1px solid #e9edf5;
+  background: linear-gradient(115deg, #172554, #1e40af, #2563eb);
+  border: 1px solid rgba(255,255,255,.16);
   border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(25,42,85,.035);
+  box-shadow: 0 5px 16px rgba(30,64,175,.16);
+  overflow: hidden;
+  isolation: isolate;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
-.emergency-contact-item:hover {
-  transform: translateY(-1px);
-  border-color: #dce2f8;
-  box-shadow: 0 7px 18px rgba(55,79,216,.07);
+/* ORNAMEN DIAGONAL */
+.emergency-contact-item::before {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 220px;
+  top: -115px;
+  right: 15px;
+  background: rgba(255,255,255,.07);
+  transform: rotate(35deg);
+  border-radius: 35px;
+  z-index: -1;
 }
 
+/* EFEK LINGKARAN */
+.emergency-contact-item::after {
+  content: "";
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  right: -28px;
+  bottom: -48px;
+  border: 15px solid rgba(255,255,255,.09);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.emergency-contact-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30,64,175,.23);
+  border-color: rgba(255,255,255,.35);
+}
 .emergency-contact-number-badge {
   width: 38px;
   height: 38px;
@@ -551,7 +601,7 @@
 }
 
 .emergency-contact-label {
-  color: #a0a7b5;
+  color: #ffffff;
   font-size: 9px;
   font-weight: 700;
   text-transform: uppercase;
@@ -561,7 +611,7 @@
 .emergency-contact-name {
   display: block;
   max-width: 100%;
-  color: #26334d;
+  color: #ddffc3;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
@@ -586,7 +636,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 1px;
-  color: var(--primary);
+  color: #ffffff;
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
@@ -1289,6 +1339,8 @@
     color: #888;
 }
 
+
+
 @media(max-width: 360px) {
     .plb-content {
         padding: 15px;
@@ -1298,6 +1350,8 @@
         grid-template-columns: 1fr;
     }
 }
+
+
 </style>
 
 </head>
@@ -1424,7 +1478,7 @@
 
     <div class="ktp-photo-item">
       <div class="ktp-photo-image">
-        <img id="ktpImage1" src="" alt="Foto KTP 1">
+        <img id="ktpImage1" src="assets/images/loading.png" alt="Foto KTP 1">
         <div class="ktp-photo-label" id="ktpLabel1">
           KTP - Nama Nasabah
         </div>
@@ -1433,7 +1487,7 @@
 
     <div class="ktp-photo-item">
       <div class="ktp-photo-image">
-        <img id="ktpImage2" src="" alt="Foto KTP 2">
+        <img id="ktpImage2" src="assets/images/loading.png" alt="Foto KTP 2">
         <div class="ktp-photo-label" id="ktpLabel2">
           KTP - Nama Nasabah
         </div>
@@ -1737,7 +1791,7 @@ function renderMetodePembayaran(data) {
     }
 
     // Maksimal 4 logo di halaman utama
-    const metodeUtama = semuaMetode.slice(0, 4);
+    const metodeUtama = semuaMetode.slice(0,10);
 
     function buatLogo(item, parent, className = "metode-pembayaran-logo") {
         const img = document.createElement("img");
@@ -2424,6 +2478,46 @@ function displayUserData(data) {
     loadUserData();
     loadPlatform();
   }
+
+
+  (function () {
+  // Nonaktifkan klik kanan
+  document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan copy dan cut
+  document.addEventListener("copy", function(e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("cut", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan drag
+  document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan shortcut tertentu
+  document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      ["c", "u", "s", "a", "p", "x"].includes(key)
+    ) {
+      e.preventDefault();
+    }
+
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+})();
+
+
 </script>
 
 

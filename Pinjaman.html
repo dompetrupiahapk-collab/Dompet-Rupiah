@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#374fd8">
 <title>Pinjaman - DOMPETRUPIAH</title>
 
@@ -37,6 +37,29 @@ body {
   min-height: 100vh;
   padding-bottom: 90px;
 }
+
+
+
+/* NONAKTIFKAN SELEKSI TEKS */
+html, body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* NONAKTIFKAN DRAG GAMBAR */
+img {
+  -webkit-user-drag: none;
+ 
+}
+
+/* NONAKTIFKAN HIGHLIGHT */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
 
 button {
   font-family: inherit;
@@ -709,6 +732,13 @@ button {
     }
 }
 
+.fitur-item{
+    background: #ebebeb;
+    border-radius: 10px;
+}
+
+
+
 </style>
 </head>
 
@@ -847,7 +877,8 @@ button {
 
     <div class="fitur-item">
         <div class="fitur-icon">
-            <img src="assets/images/Ikon Dompet Digital Berkilau.png" alt="Bunga yang ringan">
+            <img src="assets/images/Ikon Dompet Digital Berkilau.png" alt="Bunga yang ringan"style="
+    border-radius: 10px;">
         </div>
         <div class="fitur-content">
             <h3>Bunga yang ringan</h3>
@@ -857,7 +888,8 @@ button {
 
     <div class="fitur-item">
         <div class="fitur-icon">
-            <img src="assets/images/Avatar Profesional dengan Lencana Cek.png" alt="Pengisian formulir cepat">
+            <img src="assets/images/Avatar Profesional dengan Lencana Cek.png" alt="Pengisian formulir cepat"style="
+    border-radius: 10px;">
         </div>
         <div class="fitur-content">
             <h3>Pengisian formulir cepat</h3>
@@ -867,7 +899,8 @@ button {
 
     <div class="fitur-item">
         <div class="fitur-icon">
-            <img src="assets/images/Dokumen dan Perisai Centang Berwarna-warni.png" alt="Formulir pengajuan tersimpan">
+            <img src="assets/images/Dokumen dan Perisai Centang Berwarna-warni.png" alt="Formulir pengajuan tersimpan"style="
+    border-radius: 10px;">
         </div>
         <div class="fitur-content">
             <h3>Formulir pengajuan tersimpan</h3>
@@ -1183,6 +1216,49 @@ if (userData?.id) {
   loadNasabah();
   loadPlatform();
 }
+
+
+
+
+
+  (function () {
+  // Nonaktifkan klik kanan
+  document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan copy dan cut
+  document.addEventListener("copy", function(e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("cut", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan drag
+  document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan shortcut tertentu
+  document.addEventListener("keydown", function(e) {
+    const key = e.key.toLowerCase();
+
+    if (
+      (e.ctrlKey || e.metaKey) &&
+      ["c", "u", "s", "a", "p", "x"].includes(key)
+    ) {
+      e.preventDefault();
+    }
+
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+})();
+
+
 
 </script>
 
