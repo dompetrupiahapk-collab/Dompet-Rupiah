@@ -412,7 +412,7 @@ if (
     !["admin", "admin2", "admin3"].includes(adminSession.uid)
 ) {
     localStorage.removeItem("adminLogin");
-    window.location.replace("login_admin.html");
+    window.location.replace("Login_admin.html");
     throw new Error("Akses ditolak. Admin belum login.");
 }
 

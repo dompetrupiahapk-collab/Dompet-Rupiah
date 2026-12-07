@@ -1,1 +1,1185 @@
-atur iklan
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b10808">
+<title>Atur Iklan | Dompet Rupiah</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f6fa;
+    color: #242424;
+    padding-bottom: 40px;
+}
+
+.header {
+    height: 68px;
+    background: linear-gradient(120deg, #b10808, #e12b2b);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 22px;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
+
+.back-button {
+    width: 39px;
+    height: 39px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.header-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.header-subtitle {
+    font-size: 10px;
+    opacity: .85;
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    padding: 25px 18px;
+    margin: auto;
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.page-heading p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.045);
+    border: 1px solid #eee;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-heading .heading-icon {
+    width: 39px;
+    height: 39px;
+    background: #fff0f0;
+    color: #b10808;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+}
+
+.card-heading h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.card-heading p {
+    color: #888;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #e1e1e1;
+    border-radius: 10px;
+    padding: 13px 14px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    background: #fff;
+    transition: .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #b10808;
+    box-shadow: 0 0 0 3px rgba(177,8,8,.07);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.upload-area {
+    border: 2px dashed #ddd;
+    border-radius: 13px;
+    padding: 22px;
+    text-align: center;
+    cursor: pointer;
+    background: #fafafa;
+    transition: .2s;
+}
+
+.upload-area:hover {
+    border-color: #b10808;
+    background: #fffafa;
+}
+
+.upload-area i {
+    font-size: 30px;
+    color: #b10808;
+    margin-bottom: 10px;
+}
+
+.upload-area strong {
+    display: block;
+    font-size: 12px;
+}
+
+.upload-area span {
+    display: block;
+    color: #999;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+#imageInput {
+    display: none;
+}
+
+.preview-wrapper {
+    display: none;
+    margin-top: 14px;
+    position: relative;
+}
+
+.preview-wrapper img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #f4f4f4;
+}
+
+.remove-preview {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 32px;
+    height: 32px;
+    background: #b10808;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.progress-container {
+    display: none;
+    margin-top: 13px;
+    background: #eee;
+    height: 7px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #b10808;
+    transition: width .2s;
+}
+
+.image-upload-status {
+    font-size: 11px;
+    color: #777;
+    margin-top: 8px;
+}
+
+.image-upload-status.success {
+    color: #159447;
+}
+
+.image-upload-status.error {
+    color: #d32626;
+}
+
+.submit-button {
+    width: 100%;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #b10808, #e12b2b);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    transition: .2s;
+}
+
+.submit-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.section-title h2 {
+    font-size: 16px;
+}
+
+.total-badge {
+    background: #fff0f0;
+    color: #b10808;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ad-item {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+}
+
+.ad-image {
+    width: 115px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #f2f2f2;
+    flex-shrink: 0;
+}
+
+.ad-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.ad-content h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.ad-description {
+    font-size: 11px;
+    color: #777;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ad-meta {
+    font-size: 9px;
+    color: #999;
+    margin-top: 8px;
+}
+
+.ad-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-button {
+    background: #eaf8ef;
+    color: #168a43;
+}
+
+.toggle-button.inactive {
+    background: #fff2e7;
+    color: #c66b16;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #c51e1e;
+}
+
+.status-label {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 20px;
+    margin-bottom: 7px;
+}
+
+.status-active {
+    background: #e9f8ee;
+    color: #178743;
+}
+
+.status-inactive {
+    background: #fff0e5;
+    color: #c36b20;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: #999;
+}
+
+.empty-state i {
+    font-size: 35px;
+    margin-bottom: 12px;
+    color: #ccc;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+.loading-state {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    opacity: 0;
+    background: #222;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 11px;
+    z-index: 999;
+    transition: .3s;
+    max-width: calc(100% - 30px);
+    text-align: center;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+@media(max-width:600px) {
+    .header {
+        height: 64px;
+        padding: 0 14px;
+    }
+
+    .container {
+        padding: 20px 13px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .page-heading h1 {
+        font-size: 19px;
+    }
+
+    .ad-item {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .ad-image {
+        width: 90px;
+        height: 80px;
+    }
+
+    .ad-content h3 {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <button class="back-button" onclick="history.back()" aria-label="Kembali">
+        <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <img src="../gambar.png" alt="Logo" class="header-logo"
+         onerror="this.style.display='none'">
+
+    <div>
+        <div class="header-title">Atur Iklan</div>
+        <div class="header-subtitle">Dompet Rupiah · Panel Admin</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Manajemen Iklan</h1>
+        <p>Tambahkan dan kelola gambar iklan yang tersimpan di Firebase.</p>
+    </div>
+
+    <section class="card">
+        <div class="card-heading">
+            <div class="heading-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <div>
+                <h2>Tambah Iklan Baru</h2>
+                <p>Isi informasi dan unggah gambar iklan.</p>
+            </div>
+        </div>
+
+        <form id="adForm">
+
+            <div class="form-group">
+                <label for="adTitle">Judul Iklan</label>
+                <input
+                    type="text"
+                    id="adTitle"
+                    placeholder="Masukkan judul iklan"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="adDescription">Deskripsi Iklan</label>
+                <textarea
+                    id="adDescription"
+                    placeholder="Masukkan deskripsi iklan..."
+                    maxlength="2000"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Gambar Iklan</label>
+
+                <label for="imageInput" class="upload-area">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <strong>Pilih gambar iklan</strong>
+                    <span>Format gambar · Maksimal 8 MB</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    required
+                >
+
+                <div class="preview-wrapper" id="previewWrapper">
+                    <img id="imagePreview" alt="Preview gambar iklan">
+                    <button type="button" class="remove-preview"
+                            id="removePreview">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="image-upload-status" id="uploadStatus">
+                    Belum ada gambar yang diunggah.
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button" id="submitButton">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Simpan Iklan
+            </button>
+
+        </form>
+    </section>
+
+    <section class="card">
+        <div class="section-title">
+            <h2><i class="fa-solid fa-images"></i> Daftar Iklan</h2>
+            <span class="total-badge" id="totalAds">0 IKLAN</span>
+        </div>
+
+        <div id="adsList">
+            <div class="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Memuat data iklan...
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================
+   ADMIN SESSION
+===================================== */
+
+(function () {
+    let adminSession = null;
+
+    try {
+        adminSession = JSON.parse(
+            localStorage.getItem("adminLogin")
+        );
+    } catch (error) {
+        adminSession = null;
+    }
+
+    const allowedAdmins = ["admin", "admin2", "admin3"];
+
+    if (
+        !adminSession ||
+        !allowedAdmins.includes(adminSession.uid)
+    ) {
+        window.location.href = "../login_admin.html";
+        return;
+    }
+
+    window.currentAdmin = adminSession;
+})();
+
+
+/* =====================================
+   FIREBASE CONFIGURATION
+   Menggunakan Firebase REST API
+===================================== */
+
+const FIREBASE_DB_URL =
+    "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+const FIREBASE_ADS_PATH = "Iklan";
+
+
+/* =====================================
+   CLOUDINARY CONFIGURATION
+===================================== */
+
+const CLOUDINARY_CLOUD_NAME = "hzm0pjuh";
+const CLOUDINARY_UPLOAD_PRESET = "dompetrupiah";
+const CLOUDINARY_FOLDER = "dompetrupiah";
+const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const adForm = document.getElementById("adForm");
+const imageInput = document.getElementById("imageInput");
+const imagePreview = document.getElementById("imagePreview");
+const previewWrapper = document.getElementById("previewWrapper");
+const removePreview = document.getElementById("removePreview");
+const uploadStatus = document.getElementById("uploadStatus");
+const progressBar = document.getElementById("progressBar");
+const progressContainer = document.getElementById("progressContainer");
+const submitButton = document.getElementById("submitButton");
+const adsList = document.getElementById("adsList");
+const totalAds = document.getElementById("totalAds");
+const toast = document.getElementById("toast");
+
+let selectedImage = null;
+let uploadedImageUrl = null;
+let isSaving = false;
+
+
+/* =====================================
+   TOAST
+===================================== */
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+
+/* =====================================
+   CLOUDINARY UPLOAD
+===================================== */
+
+async function uploadToCloudinary(
+    file,
+    statusElement,
+    progressElement
+) {
+    if (!file) {
+        throw new Error("Silakan pilih gambar terlebih dahulu.");
+    }
+
+    if (!file.type.startsWith("image/")) {
+        throw new Error("File harus berupa gambar.");
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        throw new Error("Ukuran gambar maksimal 8 MB.");
+    }
+
+    const updateStatus = (message, className = "image-upload-status") => {
+        if (statusElement) {
+            statusElement.textContent = message;
+            statusElement.className = className;
+        }
+    };
+
+    const updateProgress = (percent) => {
+        if (progressElement) {
+            progressElement.style.width = percent + "%";
+
+            if (progressElement.parentElement) {
+                progressElement.parentElement.style.display = "block";
+            }
+        }
+    };
+
+    updateStatus("Sedang mengunggah gambar...");
+
+    updateProgress(0);
+
+    const formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    formData.append("folder", CLOUDINARY_FOLDER);
+
+    try {
+        const result = await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+
+            xhr.open(
+                "POST",
+                `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`
+            );
+
+            xhr.upload.addEventListener("progress", (event) => {
+                if (event.lengthComputable) {
+                    const percent = Math.round(
+                        (event.loaded / event.total) * 100
+                    );
+
+                    updateProgress(percent);
+                    updateStatus("Mengunggah gambar... " + percent + "%");
+                }
+            });
+
+            xhr.onload = () => {
+                let data = {};
+
+                try {
+                    data = JSON.parse(xhr.responseText);
+                } catch (error) {
+                    reject(new Error("Respons Cloudinary tidak valid."));
+                    return;
+                }
+
+                if (
+                    xhr.status >= 200 &&
+                    xhr.status < 300 &&
+                    data.secure_url
+                ) {
+                    resolve(data);
+                } else {
+                    reject(
+                        new Error(
+                            data.error?.message || "Upload Cloudinary gagal."
+                        )
+                    );
+                }
+            };
+
+            xhr.onerror = () => {
+                reject(new Error("Koneksi ke Cloudinary gagal."));
+            };
+
+            xhr.onabort = () => {
+                reject(new Error("Upload gambar dibatalkan."));
+            };
+
+            xhr.send(formData);
+        });
+
+        updateProgress(100);
+
+        updateStatus(
+            "Upload berhasil.",
+            "image-upload-status success"
+        );
+
+        return result.secure_url;
+
+    } catch (error) {
+        updateStatus(
+            error.message,
+            "image-upload-status error"
+        );
+
+        throw error;
+    }
+}
+
+
+/* =====================================
+   FIREBASE REST HELPERS
+===================================== */
+
+async function firebaseRequest(path, options = {}) {
+    const response = await fetch(
+        `${FIREBASE_DB_URL}/${path}.json`,
+        {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
+        }
+    );
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+        throw new Error(
+            data?.error || "Gagal mengakses Firebase."
+        );
+    }
+
+    return data;
+}
+
+
+/* =====================================
+   LOAD ADS
+===================================== */
+
+async function loadAds() {
+    adsList.innerHTML = `
+        <div class="loading-state">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Memuat data iklan...
+        </div>
+    `;
+
+    try {
+        const data = await firebaseRequest(FIREBASE_ADS_PATH);
+
+        renderAds(data || {});
+
+    } catch (error) {
+        adsList.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>${escapeHTML(error.message)}</p>
+                <button class="action-button delete-button"
+                        onclick="loadAds()">
+                    Coba Lagi
+                </button>
+            </div>
+        `;
+    }
+}
+
+
+/* =====================================
+   RENDER ADS
+===================================== */
+
+function renderAds(data) {
+    const entries = Object.entries(data || {})
+        .filter(([id, ad]) => ad && typeof ad === "object")
+        .sort((a, b) => {
+            return (Number(b[1].createdAt) || 0) -
+                   (Number(a[1].createdAt) || 0);
+        });
+
+    totalAds.textContent = entries.length + " IKLAN";
+
+    if (!entries.length) {
+        adsList.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-regular fa-images"></i>
+                <p>Belum ada iklan yang ditambahkan.</p>
+            </div>
+        `;
+        return;
+    }
+
+    adsList.innerHTML = entries.map(([id, ad]) => {
+        const active = ad.status !== false;
+
+        const date = ad.createdAt
+            ? new Date(ad.createdAt).toLocaleString("id-ID", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            })
+            : "-";
+
+        return `
+            <div class="ad-item">
+                <img
+                    class="ad-image"
+                    src="${escapeHTML(ad.gambar || "")}"
+                    alt="Gambar iklan"
+                    loading="lazy"
+                    onerror="this.style.opacity='.25'"
+                >
+
+                <div class="ad-content">
+                    <span class="status-label ${
+                        active ? "status-active" : "status-inactive"
+                    }">
+                        ${active ? "AKTIF" : "NONAKTIF"}
+                    </span>
+
+                    <h3>${escapeHTML(ad.judul || "Tanpa judul")}</h3>
+
+                    <div class="ad-description">${
+                        escapeHTML(ad.deskripsi || "")
+                    }</div>
+
+                    <div class="ad-meta">
+                        <i class="fa-regular fa-clock"></i> ${date}
+                    </div>
+
+                    <div class="ad-actions">
+                        <button
+                            class="action-button toggle-button ${
+                                active ? "" : "inactive"
+                            }"
+                            onclick="toggleAd('${id}', ${!active})"
+                        >
+                            <i class="fa-solid ${
+                                active ? "fa-eye-slash" : "fa-eye"
+                            }"></i>
+                            ${active ? "Nonaktifkan" : "Aktifkan"}
+                        </button>
+
+                        <button
+                            class="action-button delete-button"
+                            onclick="deleteAd('${id}')"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Hapus
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+
+/* =====================================
+   ESCAPE HTML
+===================================== */
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    selectedImage = file || null;
+    uploadedImageUrl = null;
+
+    if (!file) {
+        clearPreview();
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        showToast("File harus berupa gambar.");
+        this.value = "";
+        clearPreview();
+        return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        showToast("Ukuran gambar maksimal 8 MB.");
+        this.value = "";
+        clearPreview();
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        imagePreview.src = event.target.result;
+        previewWrapper.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+
+    uploadStatus.textContent = "Gambar siap diunggah.";
+    uploadStatus.className = "image-upload-status";
+});
+
+
+function clearPreview() {
+    selectedImage = null;
+    uploadedImageUrl = null;
+
+    imageInput.value = "";
+    imagePreview.removeAttribute("src");
+    previewWrapper.style.display = "none";
+
+    uploadStatus.textContent = "Belum ada gambar yang diunggah.";
+    uploadStatus.className = "image-upload-status";
+
+    progressContainer.style.display = "none";
+    progressBar.style.width = "0%";
+}
+
+
+removePreview.addEventListener("click", clearPreview);
+
+
+/* =====================================
+   SAVE NEW AD
+===================================== */
+
+adForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (isSaving) return;
+
+    const judul = document.getElementById("adTitle").value.trim();
+    const deskripsi = document.getElementById("adDescription").value.trim();
+    const file = selectedImage;
+
+    if (!judul || !deskripsi || !file) {
+        showToast("Lengkapi judul, deskripsi, dan gambar iklan.");
+        return;
+    }
+
+    isSaving = true;
+
+    submitButton.disabled = true;
+
+    submitButton.innerHTML = `
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Sedang Memproses...
+    `;
+
+    try {
+        // 1. Upload gambar ke Cloudinary
+        const imageUrl = await uploadToCloudinary(
+            file,
+            uploadStatus,
+            progressBar
+        );
+
+        uploadedImageUrl = imageUrl;
+
+        // 2. Buat data iklan
+        const adData = {
+            judul: judul,
+            deskripsi: deskripsi,
+            gambar: imageUrl,
+            status: true,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+            createdBy: window.currentAdmin?.uid || "admin"
+        };
+
+        // 3. Simpan otomatis ke Firebase
+        await firebaseRequest(FIREBASE_ADS_PATH, {
+            method: "POST",
+            body: JSON.stringify(adData)
+        });
+
+        showToast("Iklan berhasil disimpan ke Firebase.");
+
+        adForm.reset();
+        clearPreview();
+
+        await loadAds();
+
+    } catch (error) {
+        console.error("Gagal menyimpan iklan:", error);
+        showToast(error.message || "Gagal menyimpan iklan.");
+    } finally {
+        isSaving = false;
+
+        submitButton.disabled = false;
+
+        submitButton.innerHTML = `
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Simpan Iklan
+        `;
+    }
+});
+
+
+/* =====================================
+   TOGGLE AD STATUS
+===================================== */
+
+async function toggleAd(id, status) {
+    if (!confirm(
+        status
+            ? "Aktifkan iklan ini?"
+            : "Nonaktifkan iklan ini?"
+    )) {
+        return;
+    }
+
+    try {
+        await firebaseRequest(
+            `${FIREBASE_ADS_PATH}/${encodeURIComponent(id)}`,
+            {
+                method: "PATCH",
+                body: JSON.stringify({
+                    status: status,
+                    updatedAt: Date.now()
+                })
+            }
+        );
+
+        showToast(
+            status
+                ? "Iklan berhasil diaktifkan."
+                : "Iklan berhasil dinonaktifkan."
+        );
+
+        await loadAds();
+
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+
+/* =====================================
+   DELETE AD
+===================================== */
+
+async function deleteAd(id) {
+    if (!confirm(
+        "Yakin ingin menghapus iklan ini dari Firebase?"
+    )) {
+        return;
+    }
+
+    try {
+        await firebaseRequest(
+            `${FIREBASE_ADS_PATH}/${encodeURIComponent(id)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        showToast("Iklan berhasil dihapus.");
+        await loadAds();
+
+    } catch (error) {
+        showToast(error.message);
+    }
+}
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+loadAds();
+</script>
+
+</body>
+</html>

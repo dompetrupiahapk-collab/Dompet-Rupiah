@@ -25,6 +25,9 @@
     --text: #252a38;
     --muted: #858b9a;
     --sidebar-width: 265px;
+    --green: #159b65;
+    --blue: #3975d7;
+    --orange: #e99a30;
 }
 
 body {
@@ -82,7 +85,7 @@ body {
     width: 39px;
     height: 39px;
     border-radius: 11px;
-    background: linear-gradient(135deg, #bd1010, #850606);
+    background: linear-gradient(135deg, #ffffff, #ffffff);
     color: #fff;
     display: flex;
     align-items: center;
@@ -121,6 +124,7 @@ body {
     overflow: hidden;
     font-size: 14px;
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .admin-avatar img {
@@ -220,10 +224,6 @@ body {
     padding: 10px 8px 15px;
 }
 
-.sidebar-admin .admin-avatar {
-    flex-shrink: 0;
-}
-
 .sidebar-admin-info {
     min-width: 0;
 }
@@ -271,7 +271,6 @@ body {
     transition: margin-left .3s ease;
 }
 
-/* SIDEBAR COLLAPSED */
 body.sidebar-collapsed .sidebar {
     transform: translateX(-100%);
 }
@@ -280,7 +279,6 @@ body.sidebar-collapsed .main-content {
     margin-left: 0;
 }
 
-/* OVERLAY MOBILE */
 .sidebar-overlay {
     position: fixed;
     inset: 70px 0 0;
@@ -293,7 +291,656 @@ body.sidebar-mobile-open .sidebar-overlay {
     display: block;
 }
 
+/* DASHBOARD CONTENT */
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.welcome-title h1 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.welcome-title p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #eaf8f1;
+    color: #148252;
+    border-radius: 30px;
+    padding: 9px 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: #18a66b;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(24,166,107,.12);
+}
+
+/* DATE FILTER */
+.filter-panel {
+    background: #fff;
+    padding: 17px 19px;
+    border-radius: 15px;
+    border: 1px solid #eeeef3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 19px;
+}
+
+.filter-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.filter-icon {
+    width: 38px;
+    height: 38px;
+    background: #fff0f0;
+    color: var(--primary);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-info strong {
+    display: block;
+    font-size: 12px;
+}
+
+.filter-info span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.date-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.date-control input {
+    height: 39px;
+    padding: 0 12px;
+    border: 1px solid #e8e9ef;
+    background: #fafbfc;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+}
+
+.date-control input:focus {
+    border-color: var(--primary);
+}
+
+.date-today {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    height: 39px;
+    padding: 0 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* STATISTICS */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 15px;
+    padding: 18px;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.045);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+.stat-icon.red {
+    color: #b10808;
+    background: #fff0f0;
+}
+
+.stat-icon.blue {
+    color: #3975d7;
+    background: #edf3ff;
+}
+
+.stat-icon.green {
+    color: #159b65;
+    background: #eaf8f1;
+}
+
+.stat-icon.orange {
+    color: #dc9025;
+    background: #fff6e9;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 15px;
+}
+
+.stat-number {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+.stat-description {
+    font-size: 9px;
+    color: #9ba0ac;
+    margin-top: 6px;
+}
+
+/* PANEL */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.panel {
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.panel-heading h3 {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.panel-heading-icon {
+    width: 35px;
+    height: 35px;
+    background: #fff0f0;
+    color: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GAUGE */
+.gauge-container {
+    max-width: 370px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.gauge-svg {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    overflow: visible;
+}
+
+.gauge-track {
+    fill: none;
+    stroke: #f0f1f5;
+    stroke-width: 17;
+    stroke-linecap: round;
+}
+
+.gauge-progress {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 17;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .7s ease;
+}
+
+.gauge-needle {
+    stroke: #282c39;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1);
+    transform-origin: 150px 140px;
+}
+
+.gauge-center {
+    fill: #fff;
+    stroke: #dedfe5;
+    stroke-width: 3;
+}
+
+.gauge-value {
+    font-size: 31px;
+    font-weight: 800;
+    fill: #252a38;
+    text-anchor: middle;
+}
+
+.gauge-caption {
+    font-size: 10px;
+    fill: #9298a6;
+    text-anchor: middle;
+}
+
+.gauge-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 15px;
+    margin-top: -3px;
+    font-size: 9px;
+    color: #9ba0ac;
+}
+
+.gauge-summary {
+    margin-top: 17px;
+    background: #fff6f6;
+    border: 1px solid #ffe6e6;
+    padding: 13px;
+    border-radius: 11px;
+}
+
+.gauge-summary strong {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.gauge-summary p {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+/* ACTIVITY */
+.activity-total {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.activity-total strong {
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.activity-total span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.activity-bars {
+    height: 175px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0 0;
+    border-bottom: 1px solid #eceef3;
+}
+
+.activity-day {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.activity-bar-wrap {
+    height: 135px;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.activity-bar {
+    width: 65%;
+    max-width: 30px;
+    min-height: 3px;
+    background: #f4d5d5;
+    border-radius: 6px 6px 0 0;
+    transition: height .4s;
+    position: relative;
+}
+
+.activity-bar.active {
+    background: linear-gradient(180deg,#d84b4b,#a80808);
+}
+
+.activity-bar-value {
+    font-size: 8px;
+    font-weight: 700;
+    color: #858b9a;
+}
+
+.activity-day-label {
+    font-size: 8px;
+    color: #9298a6;
+    padding-bottom: 9px;
+}
+
+/* ADMIN PANEL */
+.admin-section {
+    margin-bottom: 19px;
+}
+
+.admin-list {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 13px;
+}
+
+.admin-card {
+    border: 1px solid #eeeef3;
+    border-radius: 13px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    background: #fff;
+    transition: .2s;
+}
+
+.admin-card:hover {
+    border-color: #e6c3c3;
+    box-shadow: 0 5px 15px rgba(0,0,0,.035);
+}
+
+.admin-card-photo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff0f0;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.admin-card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-card-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.admin-card-info strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-card-info span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8px;
+    font-weight: 700;
+    margin-top: 8px;
+    border-radius: 20px;
+    padding: 5px 8px;
+    background: #eaf8f1;
+    color: #168654;
+}
+
+.admin-status.inactive {
+    background: #fff0f0;
+    color: #b10808;
+}
+
+.admin-status.unknown {
+    background: #fff6e9;
+    color: #bd7a17;
+}
+
+/* OTHER DATA */
+.other-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.other-card {
+    background: #fff;
+    border: 1px solid #eeeef3;
+    border-radius: 14px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.other-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+    background: #edf3ff;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.other-card strong {
+    display: block;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.other-card span {
+    font-size: 9px;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+}
+
+/* MAINTENANCE */
+.maintenance-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid #eeeef3;
+    padding: 17px 19px;
+    border-radius: 14px;
+    margin-bottom: 19px;
+}
+
+.maintenance-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.maintenance-icon {
+    width: 40px;
+    height: 40px;
+    background: #fff5e8;
+    color: #db9028;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.maintenance-left strong {
+    display: block;
+    font-size: 11px;
+}
+
+.maintenance-left span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.maintenance-status {
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 800;
+    background: #eaf8f1;
+    color: #168654;
+}
+
+.maintenance-status.active {
+    background: #fff0f0;
+    color: #b10808;
+}
+
+/* FOOTER INFO */
+.dashboard-footer {
+    text-align: center;
+    color: #a1a5b0;
+    font-size: 9px;
+    padding: 10px 0 5px;
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+    padding: 25px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.loading-state i {
+    font-size: 20px;
+    color: var(--primary);
+    margin-bottom: 9px;
+}
+
+.error-state {
+    color: #b10808;
+}
+
+.refresh-info {
+    font-size: 9px;
+    color: #9ba0ac;
+    text-align: right;
+    margin-top: 10px;
+}
+
 /* RESPONSIVE */
+@media(max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .admin-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
 @media(max-width: 760px) {
     .dashboard-header {
         padding: 0 15px;
@@ -360,12 +1007,87 @@ body.sidebar-mobile-open .sidebar-overlay {
     .admin-header-name span {
         font-size: 8px;
     }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-title h1 {
+        font-size: 20px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .filter-panel {
+        padding: 14px;
+    }
+}
+
+@media(max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-number {
+        font-size: 23px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .admin-list {
+        grid-template-columns: 1fr;
+    }
+
+    .other-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-panel {
+        align-items: flex-start;
+    }
+
+    .date-control {
+        width: 100%;
+    }
+
+    .date-control input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .date-control button {
+        flex-shrink: 0;
+    }
+
+    .live-indicator {
+        font-size: 9px;
+    }
 }
 
 @media(min-width: 761px) {
     body.sidebar-collapsed .sidebar-overlay {
         display: none;
     }
+
+
+    
+}
+
+
+
+.header-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
 }
 </style>
 </head>
@@ -381,8 +1103,13 @@ body.sidebar-mobile-open .sidebar-overlay {
         </button>
 
         <div class="header-brand">
-
- 
+            <div class="header-logo">
+                <img src="logoviewdompetrupiah.jpeg" alt="Logo" class="header-logo">
+            </div>
+            <div>
+                <h2>Dashboard</h2>
+                
+            </div>
         </div>
     </div>
 
@@ -453,15 +1180,277 @@ body.sidebar-mobile-open .sidebar-overlay {
 
 </aside>
 
-<!-- CONTENT KOSONG -->
+<!-- DASHBOARD CONTENT -->
 <main class="main-content" id="mainContent">
-    <!-- Konten dashboard akan ditambahkan nanti -->
+
+    <div class="dashboard-welcome">
+        <div class="welcome-title">
+            <h1>Analisis Dashboard</h1>
+            <p>Pantau aktivitas data, nasabah, dan administrator Dompet Rupiah.</p>
+        </div>
+
+        <div class="live-indicator">
+            <span class="live-dot"></span>
+            DATA MYSQL REALTIME
+        </div>
+    </div>
+
+    <!-- FILTER TANGGAL -->
+    <section class="filter-panel">
+
+        <div class="filter-info">
+            <div class="filter-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+
+            <div>
+                <strong>Analisis berdasarkan tanggal</strong>
+                <span id="selectedDateLabel">Memuat tanggal...</span>
+            </div>
+        </div>
+
+        <div class="date-control">
+            <input type="date" id="analysisDate">
+            <button class="date-today" id="todayButton" type="button">
+                <i class="fa-solid fa-calendar-check"></i>
+                Hari ini
+            </button>
+        </div>
+
+    </section>
+
+    <!-- STATISTIK UTAMA -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <i class="fa-solid fa-chart-line" style="color:#d5a1a1;font-size:13px"></i>
+            </div>
+
+            <div class="stat-label">TOTAL DATA NASABAH</div>
+            <div class="stat-number" id="totalNasabah">0</div>
+            <div class="stat-description">Seluruh data dalam Datanasabah</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-calendar-plus"></i>
+                </div>
+                <i class="fa-solid fa-arrow-trend-up" style="color:#a6bee9;font-size:13px"></i>
+            </div>
+
+            <div class="stat-label">DATA PADA TANGGAL DIPILIH</div>
+            <div class="stat-number" id="totalDataTanggal">0</div>
+            <div class="stat-description" id="dataTanggalDescription">Data berdasarkan tanggal pilihan</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <i class="fa-solid fa-check-circle" style="color:#a6d8bf;font-size:13px"></i>
+            </div>
+
+            <div class="stat-label">TOTAL ADMIN PENGELOLA</div>
+            <div class="stat-number" id="totalAdmin">0</div>
+            <div class="stat-description">Administrator terdaftar di Firebase</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <i class="fa-solid fa-database" style="color:#e7c99d;font-size:13px"></i>
+            </div>
+
+            <div class="stat-label">DATA PENAGIHAN</div>
+            <div class="stat-number" id="totalPenagihan">0</div>
+            <div class="stat-description">Seluruh data AdminPenagihan</div>
+        </div>
+
+    </section>
+
+    <!-- GAUGE DAN AKTIVITAS -->
+    <section class="dashboard-grid">
+
+        <!-- GAUGE -->
+        <div class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Indikator Input Data</h3>
+                    <p>Jumlah data nasabah yang tercatat pada tanggal pilihan</p>
+                </div>
+
+                <div class="panel-heading-icon">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+            </div>
+
+            <div class="gauge-container">
+
+                <svg class="gauge-svg" viewBox="0 0 300 175">
+
+                    <path class="gauge-track"
+                          d="M 35 140 A 115 115 0 0 1 265 140"
+                          pathLength="100"/>
+
+                    <path class="gauge-progress"
+                          id="gaugeProgress"
+                          d="M 35 140 A 115 115 0 0 1 265 140"
+                          pathLength="100"
+                          stroke-dasharray="100"
+                          stroke-dashoffset="100"/>
+
+                    <g id="gaugeNeedle" transform="rotate(-90 150 140)">
+                        <line class="gauge-needle"
+                              x1="150" y1="140"
+                              x2="150" y2="43"/>
+                    </g>
+
+                    <circle class="gauge-center" cx="150" cy="140" r="9"/>
+
+                    <text class="gauge-value" x="150" y="110" id="gaugeNumber">0</text>
+                    <text class="gauge-caption" x="150" y="128">DATA MASUK</text>
+
+                </svg>
+
+                <div class="gauge-bottom">
+                    <span>0</span>
+                    <span id="gaugeMaximum">Target dinamis</span>
+                </div>
+
+                <div class="gauge-summary">
+                    <strong id="gaugeResult">0 Data</strong>
+                    <p id="gaugeDescription">Jumlah data nasabah pada tanggal yang dipilih</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GRAFIK -->
+        <div class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Aktivitas Input 7 Hari</h3>
+                    <p>Pergerakan jumlah data nasabah setiap hari</p>
+                </div>
+
+                <div class="panel-heading-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+            </div>
+
+            <div class="activity-total">
+                <strong id="total7Hari">0</strong>
+                <span>data dalam 7 hari terakhir</span>
+            </div>
+
+            <div class="activity-bars" id="activityBars">
+                <div class="loading-state">Memuat aktivitas...</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ADMINISTRATOR -->
+    <section class="panel admin-section">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Administrator Pengelola</h3>
+                <p>Daftar admin beserta foto profil dan informasi akun dari Firebase</p>
+            </div>
+
+            <div class="panel-heading-icon">
+                <i class="fa-solid fa-user-group"></i>
+            </div>
+        </div>
+
+        <div class="admin-list" id="adminList">
+            <div class="loading-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <div>Memuat administrator...</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- DATA TAMBAHAN -->
+    <section class="other-grid">
+
+        <div class="other-card">
+            <div class="other-icon">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+
+            <div>
+                <strong id="totalDataFirebase">0</strong>
+                <span>Total data nasabah dan penagihan</span>
+            </div>
+        </div>
+
+        <div class="other-card">
+            <div class="other-icon" style="background:#eaf8f1;color:#159b65">
+                <i class="fa-solid fa-user-check"></i>
+            </div>
+
+            <div>
+                <strong id="adminAktif">0</strong>
+                <span>Admin dengan status aktif</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- MAINTENANCE -->
+    <section class="maintenance-panel">
+
+        <div class="maintenance-left">
+            <div class="maintenance-icon">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+
+            <div>
+                <strong>Status Maintenance Website</strong>
+                <span id="maintenanceMessage">Memeriksa pengaturan website...</span>
+            </div>
+        </div>
+
+        <div class="maintenance-status" id="maintenanceStatus">
+            Memeriksa...
+        </div>
+
+    </section>
+
+    <div class="refresh-info">
+        <i class="fa-solid fa-rotate"></i>
+        Pembaruan otomatis setiap 60 detik
+        <span id="lastUpdated"></span>
+    </div>
+
+    <div class="dashboard-footer">
+        Dompet Rupiah &copy; <span id="currentYear"></span> · Dashboard Analisis Administrator
+    </div>
+
 </main>
 
 <script>
 (function() {
 
-    // CEK LOGIN SEBELUM MENAMPILKAN HALAMAN
+    // ==========================================
+    // LOGIN - DIPERTAHANKAN SEPERTI KODE ASLI
+    // ==========================================
+
     let adminSession = null;
 
     try {
@@ -470,7 +1459,6 @@ body.sidebar-mobile-open .sidebar-overlay {
         adminSession = null;
     }
 
-    // Jika tidak login, langsung arahkan ke halaman login
     if (
         !adminSession ||
         !adminSession.uid ||
@@ -481,7 +1469,6 @@ body.sidebar-mobile-open .sidebar-overlay {
         return;
     }
 
-    // Login terdeteksi: baru tampilkan halaman
     document.body.style.visibility = "visible";
 
     const adminName = adminSession.nama || "Administrator";
@@ -492,7 +1479,6 @@ body.sidebar-mobile-open .sidebar-overlay {
     document.getElementById("sidebarAdminName").textContent = adminName;
     document.getElementById("sidebarAdminEmail").textContent = adminEmail;
 
-    // Foto profil admin
     function setAdminAvatar(elementId) {
         const element = document.getElementById(elementId);
 
@@ -513,7 +1499,10 @@ body.sidebar-mobile-open .sidebar-overlay {
     setAdminAvatar("headerAdminAvatar");
     setAdminAvatar("sidebarAdminAvatar");
 
-    // HAMBURGER
+    // ==========================================
+    // HAMBURGER - DIPERTAHANKAN
+    // ==========================================
+
     const hamburger = document.getElementById("hamburgerButton");
     const overlay = document.getElementById("sidebarOverlay");
 
@@ -529,7 +1518,6 @@ body.sidebar-mobile-open .sidebar-overlay {
         document.body.classList.remove("sidebar-mobile-open");
     });
 
-    // Tutup sidebar setelah memilih menu di HP
     document.querySelectorAll(".sidebar-menu .menu-link").forEach(link => {
         link.addEventListener("click", function() {
             if (window.innerWidth <= 760) {
@@ -538,7 +1526,10 @@ body.sidebar-mobile-open .sidebar-overlay {
         });
     });
 
-    // LOGOUT
+    // ==========================================
+    // LOGOUT - DIPERTAHANKAN
+    // ==========================================
+
     document.getElementById("logoutButton").addEventListener("click", function() {
         const confirmed = confirm("Apakah Anda yakin ingin keluar dari dashboard?");
 
@@ -547,6 +1538,621 @@ body.sidebar-mobile-open .sidebar-overlay {
         localStorage.removeItem("adminLogin");
         window.location.replace("login_admin.html");
     });
+
+    // ==========================================
+    // ANALISIS FIREBASE
+    // ==========================================
+
+    const DB_URL =
+        "https://dompetrupiah-70db1-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+    const $ = id => document.getElementById(id);
+
+    const ADMIN_IDS = ["admin", "admin2", "admin3"];
+
+    let nasabahData = {};
+    let penagihanData = {};
+    let adminData = {};
+    let dataLoaded = false;
+
+    const today = getLocalDateString(new Date());
+
+    $("analysisDate").value = today;
+    $("currentYear").textContent = new Date().getFullYear();
+
+    function getLocalDateString(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
+    function formatNumber(value) {
+        return new Intl.NumberFormat("id-ID").format(value || 0);
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return "-";
+
+        const date = new Date(dateString + "T12:00:00");
+
+        return new Intl.DateTimeFormat("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(date);
+    }
+
+    function safeText(value) {
+        return value === null || value === undefined ? "" : String(value);
+    }
+
+    // Mengambil data dari Firebase REST API.
+    async function firebaseGet(path) {
+        const url = DB_URL + "/" + path + ".json";
+
+        const response = await fetch(url, {
+            method: "GET",
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Firebase HTTP " + response.status + " pada " + path);
+        }
+
+        return await response.json();
+    }
+
+    // ==========================================
+    // PEMBACAAN TANGGAL DATA
+    // ==========================================
+
+    const DATE_KEYS = [
+        "createdAt",
+        "created_at",
+        "created",
+        "timestamp",
+        "timeStamp",
+        "waktuInput",
+        "tanggalInput",
+        "tanggalDibuat",
+        "dibuatPada",
+        "createdTime",
+        "inputAt",
+        "dateCreated",
+        "tanggal",
+        "waktu",
+        "date",
+        "time",
+        "updatedAt"
+    ];
+
+    function normalizeDateValue(value) {
+        if (value === null || value === undefined || value === "") {
+            return null;
+        }
+
+        // Timestamp angka (detik atau milidetik).
+        if (typeof value === "number" || (
+            typeof value === "string" &&
+            /^\d{10,13}$/.test(value.trim())
+        )) {
+            let number = Number(value);
+
+            if (number < 100000000000) {
+                number *= 1000;
+            }
+
+            const date = new Date(number);
+
+            if (!isNaN(date.getTime())) {
+                return getLocalDateString(date);
+            }
+
+            return null;
+        }
+
+        if (typeof value !== "string") return null;
+
+        const text = value.trim();
+
+        // Format YYYY-MM-DD atau YYYY/MM/DD.
+        const direct = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+
+        if (direct) {
+            return direct[1] + "-" +
+                String(direct[2]).padStart(2, "0") + "-" +
+                String(direct[3]).padStart(2, "0");
+        }
+
+        // Format DD-MM-YYYY atau DD/MM/YYYY.
+        const reverse = text.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+
+        if (reverse) {
+            return reverse[3] + "-" +
+                String(reverse[2]).padStart(2, "0") + "-" +
+                String(reverse[1]).padStart(2, "0");
+        }
+
+        const parsed = new Date(text);
+
+        if (!isNaN(parsed.getTime())) {
+            return getLocalDateString(parsed);
+        }
+
+        return null;
+    }
+
+    function findRecordDate(record) {
+        if (!record || typeof record !== "object") {
+            return null;
+        }
+
+        // Cari field tanggal di level utama dahulu.
+        for (const key of DATE_KEYS) {
+            if (Object.prototype.hasOwnProperty.call(record, key)) {
+                const result = normalizeDateValue(record[key]);
+
+                if (result) return result;
+            }
+        }
+
+        // Cari tanggal di dalam object bersarang.
+        for (const [key, value] of Object.entries(record)) {
+            if (value && typeof value === "object" && !Array.isArray(value)) {
+                const nested = findRecordDate(value);
+                if (nested) return nested;
+            }
+        }
+
+        return null;
+    }
+
+    function countRecords(data) {
+        if (!data || typeof data !== "object") return 0;
+
+        if (Array.isArray(data)) {
+            return data.filter(item => item !== null).length;
+        }
+
+        return Object.values(data).filter(item => item !== null).length;
+    }
+
+    function getEntries(data) {
+        if (!data || typeof data !== "object") return [];
+
+        return Object.entries(data).filter(([, value]) => value !== null);
+    }
+
+    // ==========================================
+    // ADMINISTRATOR
+    // ==========================================
+
+    function getAdminStatus(admin) {
+        const status = safeText(admin.status).toLowerCase();
+
+        if (status === "aktif" || status === "active") {
+            return "active";
+        }
+
+        if (
+            status === "nonaktif" ||
+            status === "tidak aktif" ||
+            status === "inactive" ||
+            status === "disabled"
+        ) {
+            return "inactive";
+        }
+
+        return "unknown";
+    }
+
+    function renderAdmins() {
+        const list = $("adminList");
+
+        const admins = ADMIN_IDS
+            .filter(id => adminData[id] && typeof adminData[id] === "object")
+            .map(id => ({
+                id,
+                ...adminData[id]
+            }));
+
+        $("totalAdmin").textContent = formatNumber(admins.length);
+
+        const activeCount = admins.filter(admin =>
+            getAdminStatus(admin) === "active"
+        ).length;
+
+        $("adminAktif").textContent = formatNumber(activeCount);
+
+        if (!admins.length) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    Data administrator tidak ditemukan.
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = admins.map(admin => {
+
+            const name = safeText(admin.nama) || admin.id;
+            const email = safeText(admin.email) || "Email belum tersedia";
+            const photo = safeText(admin.Profil);
+            const status = getAdminStatus(admin);
+
+            let statusText = "Status belum ditentukan";
+            let statusClass = "unknown";
+
+            if (status === "active") {
+                statusText = "Aktif";
+                statusClass = "";
+            } else if (status === "inactive") {
+                statusText = "Tidak Aktif";
+                statusClass = "inactive";
+            }
+
+            const avatar = photo
+                ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-user&quot;></i>'">`
+                : `<i class="fa-solid fa-user"></i>`;
+
+            return `
+                <div class="admin-card">
+                    <div class="admin-card-photo">
+                        ${avatar}
+                    </div>
+
+                    <div class="admin-card-info">
+                        <strong>${escapeHTML(name)}</strong>
+                        <span>${escapeHTML(email)}</span>
+
+                        <div class="admin-status ${statusClass}">
+                            <i class="fa-solid fa-circle" style="font-size:6px"></i>
+                            ${statusText}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        }).join("");
+    }
+
+    function escapeHTML(value) {
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    // ==========================================
+    // GAUGE JARUM
+    // ==========================================
+
+    function renderGauge(count) {
+
+        const maximum = Math.max(10, Math.ceil(count / 10) * 10);
+
+        const ratio = Math.min(count / maximum, 1);
+        const angle = -90 + (ratio * 180);
+
+        $("gaugeNeedle").setAttribute(
+            "transform",
+            `rotate(${angle} 150 140)`
+        );
+
+        $("gaugeProgress").style.strokeDashoffset =
+            String(100 - ratio * 100);
+
+        $("gaugeNumber").textContent = formatNumber(count);
+
+        $("gaugeMaximum").textContent =
+            formatNumber(maximum) + " Data";
+
+        $("gaugeResult").textContent =
+            formatNumber(count) + " Data";
+
+        $("gaugeDescription").textContent =
+            "Data nasabah tercatat pada " +
+            formatDate($("analysisDate").value);
+
+        $("totalDataTanggal").textContent = formatNumber(count);
+
+        $("dataTanggalDescription").textContent =
+            "Tanggal " + formatDate($("analysisDate").value);
+    }
+
+    // ==========================================
+    // GRAFIK AKTIVITAS 7 HARI
+    // ==========================================
+
+    function renderActivity() {
+
+        const bars = $("activityBars");
+        const selected = $("analysisDate").value;
+
+        const baseDate = selected
+            ? new Date(selected + "T12:00:00")
+            : new Date();
+
+        const days = [];
+
+        for (let i = 6; i >= 0; i--) {
+            const date = new Date(baseDate);
+            date.setDate(date.getDate() - i);
+
+            const dateKey = getLocalDateString(date);
+
+            const count = getEntries(nasabahData).filter(([, record]) =>
+                findRecordDate(record) === dateKey
+            ).length;
+
+            days.push({
+                date,
+                key: dateKey,
+                count
+            });
+        }
+
+        const total = days.reduce((sum, day) => sum + day.count, 0);
+
+        $("total7Hari").textContent = formatNumber(total);
+
+        const maximum = Math.max(1, ...days.map(day => day.count));
+
+        bars.innerHTML = days.map(day => {
+
+            const height = day.count === 0
+                ? 3
+                : Math.max(5, (day.count / maximum) * 100);
+
+            const active = day.key === selected ? "active" : "";
+
+            const label = new Intl.DateTimeFormat("id-ID", {
+                weekday: "short"
+            }).format(day.date);
+
+            return `
+                <div class="activity-day">
+                    <div class="activity-bar-wrap">
+                        <div class="activity-bar ${active}"
+                             style="height:${height}%"
+                             title="${formatNumber(day.count)} data">
+                        </div>
+                    </div>
+
+                    <span class="activity-bar-value">
+                        ${formatNumber(day.count)}
+                    </span>
+
+                    <span class="activity-day-label">
+                        ${label}
+                    </span>
+                </div>
+            `;
+
+        }).join("");
+    }
+
+    // ==========================================
+    // ANALISIS BERDASARKAN TANGGAL
+    // ==========================================
+
+    function renderAnalysis() {
+
+        const selectedDate = $("analysisDate").value;
+
+        if (!selectedDate) return;
+
+        const nasabahEntries = getEntries(nasabahData);
+
+        const selectedCount = nasabahEntries.filter(([, record]) => {
+            return findRecordDate(record) === selectedDate;
+        }).length;
+
+        const totalNasabah = nasabahEntries.length;
+        const totalPenagihan = countRecords(penagihanData);
+
+        $("totalNasabah").textContent = formatNumber(totalNasabah);
+        $("totalPenagihan").textContent = formatNumber(totalPenagihan);
+
+        $("totalDataFirebase").textContent =
+            formatNumber(totalNasabah + totalPenagihan);
+
+        $("selectedDateLabel").textContent =
+            formatDate(selectedDate);
+
+        renderGauge(selectedCount);
+        renderActivity();
+        renderAdmins();
+    }
+
+    // ==========================================
+    // STATUS MAINTENANCE
+    // ==========================================
+
+    function renderMaintenance(settings) {
+
+        const statusElement = $("maintenanceStatus");
+        const messageElement = $("maintenanceMessage");
+
+        const enabled = settings &&
+            settings.enabled === true;
+
+        if (enabled) {
+            statusElement.textContent = "MAINTENANCE AKTIF";
+            statusElement.classList.add("active");
+
+            messageElement.textContent =
+                safeText(settings.message) ||
+                "Website sedang dalam pemeliharaan.";
+        } else {
+            statusElement.textContent = "WEBSITE NORMAL";
+            statusElement.classList.remove("active");
+
+            messageElement.textContent =
+                "Maintenance website sedang tidak aktif.";
+        }
+    }
+
+    // ==========================================
+    // MEMUAT SEMUA DATA MYSQL
+    // ==========================================
+
+    async function loadDashboardData() {
+
+        try {
+
+            const results = await Promise.allSettled([
+
+                firebaseGet("Datanasabah"),
+                firebaseGet("AdminPenagihan"),
+                firebaseGet("PengaturanSitus/maintenance"),
+
+                // Membaca setiap profil admin tanpa membaca password.
+                ...ADMIN_IDS.flatMap(id => [
+                    firebaseGet(`admin/${id}/nama`),
+                    firebaseGet(`admin/${id}/email`),
+                    firebaseGet(`admin/${id}/Profil`),
+                    firebaseGet(`admin/${id}/status`)
+                ])
+
+            ]);
+
+            const nasabahResult = results[0];
+            const penagihanResult = results[1];
+            const maintenanceResult = results[2];
+
+            if (nasabahResult.status === "fulfilled") {
+                nasabahData = nasabahResult.value || {};
+            } else {
+                throw new Error(
+                    "Tidak dapat membaca Datanasabah: " +
+                    nasabahResult.reason.message
+                );
+            }
+
+            if (penagihanResult.status === "fulfilled") {
+                penagihanData = penagihanResult.value || {};
+            } else {
+                penagihanData = {};
+                console.warn("AdminPenagihan tidak dapat dibaca:", penagihanResult.reason);
+            }
+
+            if (maintenanceResult.status === "fulfilled") {
+                renderMaintenance(maintenanceResult.value || {});
+            } else {
+                $("maintenanceStatus").textContent = "TIDAK TERSEDIA";
+                $("maintenanceMessage").textContent =
+                    "Pengaturan maintenance tidak dapat dibaca.";
+            }
+
+            // Ambil hasil admin.
+            let index = 3;
+
+            ADMIN_IDS.forEach(id => {
+
+                const fields = [
+                    "nama",
+                    "email",
+                    "Profil",
+                    "status"
+                ];
+
+                const admin = {};
+
+                fields.forEach(field => {
+                    const result = results[index++];
+
+                    if (result.status === "fulfilled") {
+                        admin[field] = result.value;
+                    }
+                });
+
+                // Jangan tampilkan akun yang tidak ditemukan.
+                if (
+                    admin.nama !== undefined ||
+                    admin.email !== undefined ||
+                    admin.Profil !== undefined
+                ) {
+                    adminData[id] = admin;
+                }
+
+            });
+
+            dataLoaded = true;
+
+            renderAnalysis();
+
+            $("lastUpdated").textContent =
+                " · Terakhir diperbarui " +
+                new Date().toLocaleTimeString("id-ID");
+
+        } catch (error) {
+
+            console.error("Dashboard Firebase:", error);
+
+            if (!dataLoaded) {
+                $("totalNasabah").textContent = "-";
+                $("totalDataTanggal").textContent = "-";
+                $("totalPenagihan").textContent = "-";
+                $("totalDataFirebase").textContent = "-";
+                $("totalAdmin").textContent = "-";
+                $("adminAktif").textContent = "-";
+
+                $("activityBars").innerHTML = `
+                    <div class="error-state">
+                        <i class="fa-solid fa-triangle-exclamation"></i><br>
+                        Gagal memuat data Firebase.<br>
+                        ${escapeHTML(error.message)}
+                    </div>
+                `;
+
+                $("adminList").innerHTML = `
+                    <div class="error-state">
+                        Data administrator tidak dapat dimuat.
+                    </div>
+                `;
+            } else {
+                console.warn("Pembaruan dashboard gagal, data sebelumnya dipertahankan.");
+            }
+
+        }
+
+    }
+
+    // ==========================================
+    // FILTER TANGGAL
+    // ==========================================
+
+    $("analysisDate").addEventListener("change", function() {
+
+        if (dataLoaded) {
+            renderAnalysis();
+        }
+
+    });
+
+    $("todayButton").addEventListener("click", function() {
+
+        $("analysisDate").value = getLocalDateString(new Date());
+
+        if (dataLoaded) {
+            renderAnalysis();
+        }
+
+    });
+
+    // ==========================================
+    // MULAI DAN REFRESH OTOMATIS
+    // ==========================================
+
+    loadDashboardData();
+
+    setInterval(function() {
+        loadDashboardData();
+    }, 60000);
 
 })();
 </script>
