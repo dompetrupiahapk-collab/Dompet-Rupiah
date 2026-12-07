@@ -771,7 +771,7 @@ form.addEventListener("submit", async function(event) {
         console.error("Admin login error:", error);
 
         if (error.code === "PERMISSION_DENIED") {
-            showToast("Akses database ditolak. Periksa Firebase Rules.");
+            showToast("Akses database ditolak. Periksa MYSQL Rules.");
         } else {
             showToast(error.message || "Terjadi kesalahan saat login.");
         }

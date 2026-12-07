@@ -583,7 +583,7 @@ async function checkAdminLogin() {
         console.error("Pemeriksaan admin gagal:", error);
 
         showToast(
-            "Gagal memeriksa akun admin. Periksa koneksi atau izin Firebase.",
+            "Gagal memeriksa akun admin. Periksa koneksi atau izin MYSQL.",
             "error"
         );
 
@@ -659,7 +659,7 @@ async function loadCompanyData() {
         console.error(error);
 
         showToast(
-            "Gagal mengambil data Firebase: " + error.message,
+            "Gagal mengambil data MYSQL: " + error.message,
             "error"
         );
 
@@ -984,7 +984,7 @@ saveButton.addEventListener("click", saveCompanyData);
 
 resetButton.addEventListener("click", async () => {
 
-    if (!confirm("Muat ulang data dari Firebase? Perubahan yang belum disimpan akan hilang.")) {
+    if (!confirm("Muat ulang data dari MYSQL? Perubahan yang belum disimpan akan hilang.")) {
         return;
     }
 

@@ -2236,7 +2236,7 @@ async function loadDataNasabah() {
         if (!snapshot.exists()) {
 
             showError(
-                "Data nasabah tidak ditemukan di Firebase."
+                "Data nasabah tidak ditemukan di MYSQL."
             );
 
             return;
@@ -2480,7 +2480,7 @@ async function loadDataNasabah() {
 
         showError(
             error.message ||
-            "Gagal mengambil data dari Firebase."
+            "Gagal mengambil data dari MYSQL."
         );
 
     }
@@ -3069,7 +3069,7 @@ if (
             );
 
             showToast(
-                "Gagal menyimpan. Periksa Firebase Rules."
+                "Gagal menyimpan. Periksa MYSQL Rules."
             );
 
 

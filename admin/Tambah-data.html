@@ -28,7 +28,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .td-page-heading{margin-bottom:25px}
 .td-page-heading h1{font-size:23px;font-weight:800;margin-bottom:8px}
 .td-page-heading p{color:var(--muted);font-size:12px;line-height:1.7}
-.td-card{background:#fff;border-radius:16px;border:1px solid #eff0f4;padding:25px;margin-bottom:18px;box-shadow:0 4px 18px rgba(30,35,55,.025)}
+.td-card{background:#e9e9e9;border-radius:16px;border:1px solid #eff0f4;padding:25px;margin-bottom:18px;box-shadow:0 4px 18px rgba(30,35,55,.025)}
 .td-section-heading{display:flex;align-items:center;gap:11px;padding-bottom:18px;border-bottom:1px solid #f0f1f4;margin-bottom:21px}
 .td-section-icon{width:37px;height:37px;background:#fff0f0;color:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
 .td-section-heading h3{font-size:13px;font-weight:800}
@@ -42,7 +42,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .td-field input:focus,.td-field select:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(177,8,8,.06)}
 .td-field input::placeholder{color:#a9adba}
 .td-field small{display:block;font-size:9px;color:#999eaa;margin-top:6px;line-height:1.6}
-.td-contact-box{border:1px solid #eceef3;background:#fcfcfd;border-radius:12px;padding:17px;margin-bottom:13px}
+.td-contact-box{border:1px solid #0048ff;background:#fcfcfd;border-radius:12px;padding:17px;margin-bottom:13px}
 .td-contact-title{font-size:11px;font-weight:800;color:var(--primary);margin-bottom:15px;display:flex;align-items:center;gap:8px}
 .td-contact-box .td-grid{gap:13px}
 .td-payment-box{position:relative;border:1px solid #eceef3;border-radius:12px;padding:18px;margin-bottom:14px}
@@ -141,7 +141,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <main class="td-main">
     <div class="td-page-heading">
         <h1>Tambah Data Nasabah</h1>
-        <p>Lengkapi informasi nasabah di bawah ini. Data akan disimpan ke Firebase Realtime Database.</p>
+        <p>Lengkapi informasi nasabah di bawah ini. Data akan disimpan ke MYSQL Realtime Database.</p>
     </div>
 
     <form id="tdForm">
@@ -164,7 +164,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
                 <div class="td-field">
                     <label>Nomor HP <span class="required">*</span></label>
                     <input type="tel" id="tdNomorHp" placeholder="Contoh: 081234567890" required>
-                    <small>Nomor HP disimpan sebagai angka mengikuti struktur Firebase sebelumnya.</small>
+                    <small>Nomor HP disimpan sebagai angka mengikuti struktur MYSQL sebelumnya.</small>
                 </div>
 
                 <div class="td-field">
@@ -1226,7 +1226,7 @@ confirmSave.addEventListener("click", async function() {
 
         confirmModal.classList.remove("show");
 
-        showTdToast("Data nasabah berhasil disimpan ke Firebase.");
+        showTdToast("Data nasabah berhasil disimpan ke MYSQL.");
 
         console.log(
             "Nasabah berhasil dibuat:",
@@ -1241,7 +1241,7 @@ confirmSave.addEventListener("click", async function() {
 
         if (error.code === "PERMISSION_DENIED") {
             showTdToast(
-                "Akses Firebase ditolak. Periksa Firebase Rules.",
+                "Akses MYSQL ditolak. Periksa MYSQL Rules.",
                 "error"
             );
         } else {
