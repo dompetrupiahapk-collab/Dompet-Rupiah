@@ -45,18 +45,22 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .td-contact-box{border:1px solid #0048ff;background:#fcfcfd;border-radius:12px;padding:17px;margin-bottom:13px}
 .td-contact-title{font-size:11px;font-weight:800;color:var(--primary);margin-bottom:15px;display:flex;align-items:center;gap:8px}
 .td-contact-box .td-grid{gap:13px}
-.td-payment-box{position:relative;border:1px solid #eceef3;border-radius:12px;padding:18px;margin-bottom:14px}
+.td-contact-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.td-remove-contact{width:33px;height:33px;border:0;border-radius:9px;background:#fff0f0;color:#d32626;cursor:pointer;flex-shrink:0}
+.td-add-contact-wrap{display:flex;margin-top:8px;margin-bottom:5px}
+.td-add-contact{height:42px;padding:0 16px;border:1px dashed var(--primary);border-radius:9px;background:#fff7f7;color:var(--primary);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.td-add-contact:hover,.td-add-bank:hover{background:#ffeded}
+.td-payment-box{position:relative;border:1px solid #eceef3;border-radius:12px;padding:18px;margin-bottom:14px;background:#fff}
 .td-payment-title{display:flex;align-items:center;gap:10px;margin-bottom:17px;min-width:0}
 .td-payment-title>div{min-width:0}
 .td-payment-title img{width:42px;height:29px;object-fit:contain;border:1px solid #f0f0f0;border-radius:5px;padding:3px;background:#fff}
 .td-payment-title strong{font-size:12px;overflow-wrap:anywhere}
 .td-payment-title span{display:block;font-size:9px;color:var(--muted);margin-top:3px}
 .td-payment-box .td-grid{gap:13px}
-.td-add-bank-wrap{display:flex;justify-content:flex-start;margin:5px 0 18px}
+.td-add-bank-wrap{display:flex;justify-content:flex-start;margin:5px 0 18px;gap:9px;flex-wrap:wrap}
 .td-add-bank{height:42px;padding:0 16px;border:1px dashed var(--primary);border-radius:9px;background:#fff7f7;color:var(--primary);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.td-add-bank:hover{background:#ffeded}
 .td-remove-bank{margin-left:auto;width:34px;height:34px;flex-shrink:0;border:0;border-radius:9px;background:#fff0f0;color:#d32626;cursor:pointer;font-size:13px}
-.td-remove-bank:hover{background:#ffe0e0}
+.td-remove-bank:hover,.td-remove-contact:hover{background:#ffe0e0}
 .td-bank-preview{width:42px;height:29px;object-fit:contain;border:1px solid #f0f0f0;border-radius:5px;padding:3px;background:#fff}
 .td-upload-preview{display:none;max-width:150px;max-height:115px;object-fit:contain;margin-top:10px;border:1px solid #e8eaf0;border-radius:9px;padding:5px;background:#fff}
 .td-upload-status{font-size:10px!important;color:#777!important;margin-top:7px!important;line-height:1.6}
@@ -66,6 +70,12 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .td-file-input{height:auto!important;padding:10px!important;background:#fff!important;cursor:pointer}
 .td-upload-progress{height:5px;width:100%;background:#eee;border-radius:10px;overflow:hidden;margin-top:8px;display:none}
 .td-upload-progress-bar{height:100%;width:0;background:var(--primary);transition:width .2s}
+.td-qris-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.td-qris-header .td-payment-title{margin-bottom:0}
+.td-remove-qris{width:36px;height:36px;flex-shrink:0;border:0;border-radius:9px;background:#fff0f0;color:#d32626;cursor:pointer}
+.td-remove-qris:hover{background:#ffe0e0}
+.td-qris-disabled{display:none}
+.td-qris-info{padding:13px;border:1px dashed #d9dce5;border-radius:10px;color:#777;font-size:10px;line-height:1.7;background:#fff}
 .td-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:5px 0 20px}
 .td-button{height:45px;padding:0 20px;border-radius:10px;border:none;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s;text-decoration:none}
 .td-button.cancel{color:#666d7b;background:#e9ebf0}
@@ -141,7 +151,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <main class="td-main">
     <div class="td-page-heading">
         <h1>Tambah Data Nasabah</h1>
-        <p>Lengkapi informasi nasabah di bawah ini. Data akan disimpan ke MYSQL Realtime Database.</p>
+        <p>Lengkapi informasi nasabah di bawah ini. Data akan disimpan ke Firebase Realtime Database.</p>
     </div>
 
     <form id="tdForm">
@@ -164,7 +174,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
                 <div class="td-field">
                     <label>Nomor HP <span class="required">*</span></label>
                     <input type="tel" id="tdNomorHp" placeholder="Contoh: 081234567890" required>
-                    <small>Nomor HP disimpan sebagai angka mengikuti struktur MYSQL sebelumnya.</small>
+                    <small>Nomor HP disimpan sebagai angka mengikuti struktur sebelumnya.</small>
                 </div>
 
                 <div class="td-field">
@@ -191,11 +201,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
                 </div>
 
                 <div class="td-field">
-    <label>Limit (Rp) <span class="required">*</span></label>
-    <input type="number" id="tdLimit" min="0" step="1" value="38888" required>
-</div>
-
-
+                    <label>Limit (Rp) <span class="required">*</span></label>
+                    <input type="number" id="tdLimit" min="0" step="1" value="38888" required>
+                </div>
 
                 <div class="td-field">
                     <label>Tanggal Jatuh Tempo <span class="required">*</span></label>
@@ -217,73 +225,17 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
                 <div class="td-section-icon"><i class="fa-solid fa-address-book"></i></div>
                 <div>
                     <h3>Informasi Kontak Darurat</h3>
-                    <p>Kontak pertama wajib diisi. Kontak kedua dan ketiga bersifat opsional.</p>
+                    <p>Minimal 2 kontak wajib diisi. Tambahkan kontak lainnya sesuai kebutuhan.</p>
                 </div>
             </div>
 
-            <div id="tdContacts">
-                <div class="td-contact-box">
-                    <div class="td-contact-title">
-                        <i class="fa-solid fa-user-group"></i>
-                        KONTAK DARURAT 1 (WAJIB)
-                    </div>
-                    <div class="td-grid">
-                        <div class="td-field">
-                            <label>Nama Kerabat <span class="required">*</span></label>
-                            <input type="text" id="tdKontak1Nama" placeholder="Nama kerabat" required>
-                        </div>
-                        <div class="td-field">
-                            <label>Hubungan Kerabat <span class="required">*</span></label>
-                            <input type="text" id="tdKontak1Hubungan" placeholder="Contoh: Kakak" required>
-                        </div>
-                        <div class="td-field full">
-                            <label>Nomor Ponsel Kerabat <span class="required">*</span></label>
-                            <input type="tel" id="tdKontak1Nomor" placeholder="Nomor HP kerabat" required>
-                        </div>
-                    </div>
-                </div>
+            <div id="tdContacts"></div>
 
-                <div class="td-contact-box">
-                    <div class="td-contact-title">
-                        <i class="fa-solid fa-user-group"></i>
-                        KONTAK DARURAT 2 (OPSIONAL)
-                    </div>
-                    <div class="td-grid">
-                        <div class="td-field">
-                            <label>Nama Kerabat</label>
-                            <input type="text" id="tdKontak2Nama" placeholder="Nama kerabat (opsional)">
-                        </div>
-                        <div class="td-field">
-                            <label>Hubungan Kerabat</label>
-                            <input type="text" id="tdKontak2Hubungan" placeholder="Contoh: Adik (opsional)">
-                        </div>
-                        <div class="td-field full">
-                            <label>Nomor Ponsel Kerabat</label>
-                            <input type="tel" id="tdKontak2Nomor" placeholder="Nomor HP kerabat (opsional)">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="td-contact-box">
-                    <div class="td-contact-title">
-                        <i class="fa-solid fa-user-group"></i>
-                        KONTAK DARURAT 3 (OPSIONAL)
-                    </div>
-                    <div class="td-grid">
-                        <div class="td-field">
-                            <label>Nama Kerabat</label>
-                            <input type="text" id="tdKontak3Nama" placeholder="Nama kerabat (opsional)">
-                        </div>
-                        <div class="td-field">
-                            <label>Hubungan Kerabat</label>
-                            <input type="text" id="tdKontak3Hubungan" placeholder="Contoh: Saudara (opsional)">
-                        </div>
-                        <div class="td-field full">
-                            <label>Nomor Ponsel Kerabat</label>
-                            <input type="tel" id="tdKontak3Nomor" placeholder="Nomor HP kerabat (opsional)">
-                        </div>
-                    </div>
-                </div>
+            <div class="td-add-contact-wrap">
+                <button type="button" class="td-add-contact" id="tdAddContact">
+                    <i class="fa-solid fa-user-plus"></i>
+                    TAMBAHKAN KONTAK LAINNYA
+                </button>
             </div>
         </section>
 
@@ -298,13 +250,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
             <div id="tdBankContainer"></div>
 
-            <div class="td-payment-box">
-                <div class="td-payment-title">
-                    <img class="td-bank-preview" id="tdQrisLogoPreview" alt="Logo QRIS" style="display:none">
-                    <div>
-                        <strong>Pembayaran QRIS</strong>
-                        <span>Informasi gambar QRIS</span>
+            <div class="td-add-bank-wrap">
+                <button type="button" class="td-add-bank" id="tdAddBank">
+                    <i class="fa-solid fa-plus"></i>
+                    TAMBAHKAN BANK
+                </button>
+            </div>
+
+            <!-- QRIS DAPAT DIHAPUS -->
+            <div id="tdQrisContainer" class="td-payment-box">
+                <div class="td-qris-header">
+                    <div class="td-payment-title">
+                        <img class="td-bank-preview" id="tdQrisLogoPreview" alt="Logo QRIS" style="display:none">
+                        <div>
+                            <strong>Pembayaran QRIS</strong>
+                            <span>Informasi gambar QRIS</span>
+                        </div>
                     </div>
+
+                    <button type="button" class="td-remove-qris" id="tdRemoveQris" title="Hapus metode QRIS">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
                 </div>
 
                 <div class="td-grid">
@@ -332,9 +298,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
             </div>
 
             <div class="td-add-bank-wrap">
-                <button type="button" class="td-add-bank" id="tdAddBank">
-                    <i class="fa-solid fa-plus"></i>
-                    TAMBAHKAN BANK
+                <button type="button" class="td-add-bank" id="tdAddQris" style="display:none">
+                    <i class="fa-solid fa-qrcode"></i>
+                    TAMBAHKAN QRIS KEMBALI
                 </button>
             </div>
         </section>
@@ -356,7 +322,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     <div class="td-modal-box">
         <div class="td-modal-icon"><i class="fa-solid fa-user-plus"></i></div>
         <h3>Simpan Data Nasabah?</h3>
-        <p>Pastikan seluruh informasi nasabah, kontak darurat, dan metode pembayaran sudah benar.</p>
+        <p>Pastikan seluruh informasi nasabah, minimal dua kontak darurat, dan metode pembayaran sudah benar.</p>
         <div class="td-modal-actions">
             <button type="button" class="td-button cancel" id="tdCancelConfirm">BATAL</button>
             <button type="button" class="td-button save" id="tdConfirmSave">
@@ -370,11 +336,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-/* =====================================
-   KONFIGURASI CLOUDINARY
-===================================== */
-
 
 /* =====================================
    FIREBASE CONFIG
@@ -421,17 +382,26 @@ document.getElementById("tdAdminName").textContent =
     adminSession.nama || "Administrator";
 
 /* =====================================
-   ELEMENT
+   ELEMENT & STATE
 ===================================== */
 
 const form = document.getElementById("tdForm");
 const bankContainer = document.getElementById("tdBankContainer");
+const contactsContainer = document.getElementById("tdContacts");
+
 const addBankButton = document.getElementById("tdAddBank");
+const addContactButton = document.getElementById("tdAddContact");
+const addQrisButton = document.getElementById("tdAddQris");
+
+const qrisContainer = document.getElementById("tdQrisContainer");
+const removeQrisButton = document.getElementById("tdRemoveQris");
+
 const submitButton = document.getElementById("tdSubmit");
 const confirmModal = document.getElementById("tdConfirmModal");
 const confirmSave = document.getElementById("tdConfirmSave");
 
 let tdBankCounter = 0;
+let tdContactCounter = 0;
 let isSaving = false;
 let toastTimeout = null;
 
@@ -459,14 +429,6 @@ function showTdToast(message, type = "success") {
     }, 3500);
 }
 
-
-
-
-
-/* =====================================
-   CLOUDINARY CONFIGURATION
-===================================== */
-
 /* =====================================
    CLOUDINARY CONFIGURATION
 ===================================== */
@@ -475,7 +437,6 @@ const CLOUDINARY_CLOUD_NAME = "hzm0pjuh";
 const CLOUDINARY_UPLOAD_PRESET = "dompetrupiah";
 const CLOUDINARY_FOLDER = "dompetrupiah";
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
-
 
 /* =====================================
    CLOUDINARY UPLOAD
@@ -495,11 +456,6 @@ async function uploadToCloudinary(file, statusElement, progressElement) {
         throw new Error("Ukuran gambar maksimal 8 MB: " + file.name);
     }
 
-    if (!CLOUDINARY_CLOUD_NAME) {
-        throw new Error("Cloud Name Cloudinary belum diisi.");
-    }
-
-    // Elemen status dan progress bersifat opsional
     const updateStatus = (message, className = "td-upload-status loading") => {
         if (statusElement) {
             statusElement.textContent = message;
@@ -546,12 +502,8 @@ async function uploadToCloudinary(file, statusElement, progressElement) {
                     );
 
                     updateProgress(percent);
-
-                    updateStatus(
-                        "Mengunggah gambar... " + percent + "%"
-                    );
+                    updateStatus("Mengunggah gambar... " + percent + "%");
                 }
-
             });
 
             xhr.onload = () => {
@@ -572,16 +524,13 @@ async function uploadToCloudinary(file, statusElement, progressElement) {
                 ) {
                     resolve(data);
                 } else {
-
                     reject(
                         new Error(
                             data.error?.message ||
                             "Upload Cloudinary gagal."
                         )
                     );
-
                 }
-
             };
 
             xhr.onerror = () => {
@@ -593,38 +542,30 @@ async function uploadToCloudinary(file, statusElement, progressElement) {
             };
 
             xhr.send(formData);
-
         });
 
         updateProgress(100);
-
-        updateStatus(
-            "Upload berhasil.",
-            "td-upload-status success"
-        );
+        updateStatus("Upload berhasil.", "td-upload-status success");
 
         return result.secure_url;
 
     } catch (error) {
 
-        updateStatus(
-            error.message,
-            "td-upload-status error"
-        );
-
+        updateStatus(error.message, "td-upload-status error");
         throw error;
     }
 }
-
 
 /* =====================================
    PREVIEW FILE
 ===================================== */
 
 function setupImagePreview(input, preview, status) {
+
     let previousObjectUrl = null;
 
     input.addEventListener("change", function() {
+
         const file = this.files?.[0];
 
         if (previousObjectUrl) {
@@ -657,6 +598,7 @@ function setupImagePreview(input, preview, status) {
         }
 
         previousObjectUrl = URL.createObjectURL(file);
+
         preview.src = previousObjectUrl;
         preview.style.display = "block";
 
@@ -664,6 +606,10 @@ function setupImagePreview(input, preview, status) {
         status.className = "td-upload-status";
     });
 }
+
+/* =====================================
+   PREVIEW FILE UTAMA
+===================================== */
 
 setupImagePreview(
     document.getElementById("tdFotoKtp"),
@@ -684,13 +630,145 @@ setupImagePreview(
 );
 
 /* =====================================
+   KONTAK DARURAT DINAMIS
+   MINIMAL 2 KONTAK
+===================================== */
+
+function addTdContact() {
+
+    tdContactCounter++;
+
+    const number = tdContactCounter;
+
+    const contactBox = document.createElement("div");
+
+    contactBox.className = "td-contact-box";
+    contactBox.dataset.contactNumber = number;
+
+    const isRequired = number <= 2;
+
+    contactBox.innerHTML = `
+        <div class="td-contact-heading">
+
+            <div class="td-contact-title">
+                <i class="fa-solid fa-user-group"></i>
+                KONTAK DARURAT ${number}
+                ${isRequired ? "(WAJIB)" : "(TAMBAHAN)"}
+            </div>
+
+            ${
+                !isRequired
+                ? `
+                    <button type="button"
+                        class="td-remove-contact"
+                        title="Hapus kontak ini">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `
+                : ""
+            }
+
+        </div>
+
+        <div class="td-grid">
+
+            <div class="td-field">
+                <label>
+                    Nama Kerabat
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    class="td-contact-name"
+                    placeholder="Nama kerabat"
+                    required
+                >
+            </div>
+
+            <div class="td-field">
+                <label>
+                    Hubungan Kerabat
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    class="td-contact-relation"
+                    placeholder="Contoh: Kakak"
+                    required
+                >
+            </div>
+
+            <div class="td-field full">
+                <label>
+                    Nomor Ponsel Kerabat
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="tel"
+                    class="td-contact-phone"
+                    placeholder="Nomor HP kerabat"
+                    required
+                >
+            </div>
+
+        </div>
+    `;
+
+    contactsContainer.appendChild(contactBox);
+
+    const removeButton = contactBox.querySelector(".td-remove-contact");
+
+    if (removeButton) {
+        removeButton.addEventListener("click", function() {
+
+            if (isSaving) return;
+
+            contactBox.remove();
+
+            // Nomor kontak tetap unik dan tidak diubah
+            // setelah penghapusan agar data tersimpan konsisten.
+
+            showTdToast("Kontak darurat berhasil dihapus.");
+        });
+    }
+
+    return contactBox;
+}
+
+// Dua kontak pertama wajib tersedia
+addTdContact();
+addTdContact();
+
+// Tombol tambah kontak
+addContactButton.addEventListener("click", function() {
+
+    if (isSaving) return;
+
+    const newContact = addTdContact();
+
+    newContact.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    newContact.querySelector(".td-contact-name").focus();
+
+    showTdToast("Form kontak darurat berhasil ditambahkan.");
+});
+
+/* =====================================
    BANK DINAMIS
 ===================================== */
 
 function addTdBank(defaultName = "", defaultVa = "") {
+
     tdBankCounter++;
 
     const bankId = "tdBank_" + tdBankCounter;
+
     const bankBox = document.createElement("div");
 
     bankBox.className = "td-payment-box td-dynamic-bank";
@@ -698,6 +776,7 @@ function addTdBank(defaultName = "", defaultVa = "") {
 
     bankBox.innerHTML = `
         <div class="td-payment-title">
+
             <img
                 class="td-bank-preview"
                 alt="Logo Bank"
@@ -708,6 +787,7 @@ function addTdBank(defaultName = "", defaultVa = "") {
                 <strong class="td-bank-heading">
                     ${defaultName || "Bank Baru"}
                 </strong>
+
                 <span>Informasi rekening virtual account</span>
             </div>
 
@@ -715,15 +795,17 @@ function addTdBank(defaultName = "", defaultVa = "") {
                 type="button"
                 class="td-remove-bank"
                 title="Hapus bank ini"
-                aria-label="Hapus bank"
-            >
+                aria-label="Hapus bank">
                 <i class="fa-solid fa-trash"></i>
             </button>
+
         </div>
 
         <div class="td-grid">
+
             <div class="td-field">
                 <label>Nama Bank <span class="required">*</span></label>
+
                 <input
                     type="text"
                     class="td-bank-name"
@@ -734,6 +816,7 @@ function addTdBank(defaultName = "", defaultVa = "") {
 
             <div class="td-field">
                 <label>Nomor VA <span class="required">*</span></label>
+
                 <input
                     type="text"
                     class="td-bank-va"
@@ -744,23 +827,28 @@ function addTdBank(defaultName = "", defaultVa = "") {
 
             <div class="td-field full">
                 <label>Upload Logo Bank <span class="required">*</span></label>
+
                 <input
                     type="file"
                     class="td-bank-logo-file td-file-input"
                     accept="image/*"
                     required
                 >
+
                 <img
                     class="td-upload-preview td-bank-file-preview"
                     alt="Preview logo bank"
                 >
+
                 <div class="td-upload-status td-bank-upload-status">
                     Pilih gambar logo bank.
                 </div>
+
                 <div class="td-upload-progress">
                     <div class="td-upload-progress-bar td-bank-progress"></div>
                 </div>
             </div>
+
         </div>
     `;
 
@@ -769,8 +857,10 @@ function addTdBank(defaultName = "", defaultVa = "") {
     const nameInput = bankBox.querySelector(".td-bank-name");
     const vaInput = bankBox.querySelector(".td-bank-va");
     const fileInput = bankBox.querySelector(".td-bank-logo-file");
+
     const preview = bankBox.querySelector(".td-bank-file-preview");
     const status = bankBox.querySelector(".td-bank-upload-status");
+
     const heading = bankBox.querySelector(".td-bank-heading");
 
     nameInput.value = defaultName;
@@ -783,19 +873,26 @@ function addTdBank(defaultName = "", defaultVa = "") {
     setupImagePreview(fileInput, preview, status);
 
     bankBox.querySelector(".td-remove-bank").addEventListener("click", function() {
+
+        if (isSaving) return;
+
         bankBox.remove();
+
         showTdToast("Form bank berhasil dihapus.");
     });
 
     return bankBox;
 }
 
-// Form bank bawaan
+// Bank bawaan
 addTdBank("BCA");
 addTdBank("BRI");
 
 // Tambahkan bank
 addBankButton.addEventListener("click", function() {
+
+    if (isSaving) return;
+
     const newBank = addTdBank();
 
     newBank.scrollIntoView({
@@ -804,8 +901,56 @@ addBankButton.addEventListener("click", function() {
     });
 
     newBank.querySelector(".td-bank-name").focus();
+
     showTdToast("Form bank baru berhasil ditambahkan.");
 });
+
+/* =====================================
+   QRIS OPSIONAL
+===================================== */
+
+function isQrisEnabled() {
+    return !qrisContainer.classList.contains("td-qris-disabled");
+}
+
+function disableQris() {
+
+    if (isSaving) return;
+
+    qrisContainer.classList.add("td-qris-disabled");
+
+    // Nonaktifkan input agar tidak terkena validasi required
+    document.getElementById("tdQrisLogo").disabled = true;
+    document.getElementById("tdQrisGambar").disabled = true;
+
+    // Hilangkan kewajiban upload QRIS
+    document.getElementById("tdQrisLogo").required = false;
+    document.getElementById("tdQrisGambar").required = false;
+
+    addQrisButton.style.display = "inline-flex";
+
+    showTdToast("QRIS berhasil dihapus dari metode pembayaran.");
+}
+
+function enableQris() {
+
+    if (isSaving) return;
+
+    qrisContainer.classList.remove("td-qris-disabled");
+
+    document.getElementById("tdQrisLogo").disabled = false;
+    document.getElementById("tdQrisGambar").disabled = false;
+
+    document.getElementById("tdQrisLogo").required = true;
+    document.getElementById("tdQrisGambar").required = true;
+
+    addQrisButton.style.display = "none";
+
+    showTdToast("Metode QRIS berhasil ditambahkan kembali.");
+}
+
+removeQrisButton.addEventListener("click", disableQris);
+addQrisButton.addEventListener("click", enableQris);
 
 /* =====================================
    HELPER INPUT
@@ -815,64 +960,70 @@ function getValue(id) {
     return document.getElementById(id).value.trim();
 }
 
-function getContact(number) {
-    return {
-        namaKerabat: getValue(`tdKontak${number}Nama`),
-        hubunganKerabat: getValue(`tdKontak${number}Hubungan`),
-        nomorPonselKerabat: getValue(`tdKontak${number}Nomor`)
-    };
-}
-
 function validatePhone(value, label) {
+
     const cleaned = String(value).replace(/[\s+()-]/g, "");
 
     if (!/^\d+$/.test(cleaned)) {
         throw new Error(label + " harus berisi angka yang valid.");
     }
 
+    if (cleaned.length < 8 || cleaned.length > 15) {
+        throw new Error(label + " harus terdiri dari 8 sampai 15 angka.");
+    }
+
     return cleaned;
 }
 
 /* =====================================
-   VALIDASI KONTAK OPSIONAL
+   VALIDASI KONTAK DARURAT
 ===================================== */
 
-function validateOptionalContact(number) {
-    const contact = getContact(number);
+function collectAndValidateContacts() {
 
-    const hasAnyValue = Boolean(
-        contact.namaKerabat ||
-        contact.hubunganKerabat ||
-        contact.nomorPonselKerabat
-    );
+    const contactBoxes = contactsContainer.querySelectorAll(".td-contact-box");
 
-    // Jika semuanya kosong, kontak boleh dilewati
-    if (!hasAnyValue) {
-        return {
-            namaKerabat: "",
-            hubunganKerabat: "",
-            nomorPonselKerabat: ""
-        };
+    if (contactBoxes.length < 2) {
+        throw new Error("Minimal harus ada 2 kontak darurat.");
     }
 
-    // Jika salah satu terisi, ketiganya wajib lengkap
-    if (
-        !contact.namaKerabat ||
-        !contact.hubunganKerabat ||
-        !contact.nomorPonselKerabat
-    ) {
-        throw new Error(
-            "Kontak darurat " + number +
-            " belum lengkap. Isi nama, hubungan, dan nomor HP atau kosongkan semuanya."
+    const contactsData = {};
+
+    contactBoxes.forEach((box, index) => {
+
+        const number = Number(box.dataset.contactNumber);
+
+        const nama = box.querySelector(".td-contact-name").value.trim();
+
+        const hubungan = box.querySelector(".td-contact-relation").value.trim();
+
+        const nomor = box.querySelector(".td-contact-phone").value.trim();
+
+        if (!nama || !hubungan || !nomor) {
+            throw new Error(
+                "Kontak darurat " + number +
+                " belum lengkap. Isi nama, hubungan, dan nomor HP."
+            );
+        }
+
+        const validPhone = validatePhone(
+            nomor,
+            "Nomor kontak darurat " + number
         );
+
+        contactsData["kontak" + number] = {
+            namaKerabat: nama,
+            hubunganKerabat: hubungan,
+            nomorPonselKerabat: validPhone
+        };
+    });
+
+    // Pastikan kontak 1 dan 2 selalu tersedia
+    if (!contactsData.kontak1 || !contactsData.kontak2) {
+        throw new Error("Kontak pertama dan kedua wajib diisi.");
     }
 
-    contact.nomorPonselKerabat = validatePhone(
-        contact.nomorPonselKerabat,
-        "Nomor kontak darurat " + number
-    );
-
-    return contact;
+    return contactsData;
 }
 
 /* =====================================
@@ -880,19 +1031,15 @@ function validateOptionalContact(number) {
 ===================================== */
 
 function validateFormData() {
-    const nomorHp = validatePhone(getValue("tdNomorHp"), "Nomor HP");
 
-    if (!Number.isSafeInteger(Number(nomorHp))) {
-        throw new Error("Nomor HP terlalu panjang untuk disimpan sebagai angka.");
-    }
+    const nomorHp = validatePhone(
+        getValue("tdNomorHp"),
+        "Nomor HP"
+    );
 
     const pinjaman = Number(getValue("tdPinjaman"));
     const tagihan = Number(getValue("tdTagihan"));
     const limit = Number(getValue("tdLimit"));
-
-if (!Number.isSafeInteger(limit) || limit < 0) {
-    throw new Error("Limit tidak valid.");
-}
 
     if (!Number.isSafeInteger(pinjaman) || pinjaman < 0) {
         throw new Error("Jumlah pinjaman tidak valid.");
@@ -900,6 +1047,10 @@ if (!Number.isSafeInteger(limit) || limit < 0) {
 
     if (!Number.isSafeInteger(tagihan) || tagihan < 0) {
         throw new Error("Jumlah tagihan tidak valid.");
+    }
+
+    if (!Number.isSafeInteger(limit) || limit < 0) {
+        throw new Error("Limit tidak valid.");
     }
 
     if (!getValue("tdJatuhTempo")) {
@@ -914,39 +1065,27 @@ if (!Number.isSafeInteger(limit) || limit < 0) {
         throw new Error("Produk aplikasi wajib diisi.");
     }
 
-    // Kontak pertama wajib lengkap
-    const kontak1 = getContact(1);
+    // Validasi semua kontak
+    const contactsData = collectAndValidateContacts();
 
-    if (
-        !kontak1.namaKerabat ||
-        !kontak1.hubunganKerabat ||
-        !kontak1.nomorPonselKerabat
-    ) {
-        throw new Error("Kontak darurat pertama wajib dilengkapi.");
-    }
-
-    kontak1.nomorPonselKerabat = validatePhone(
-        kontak1.nomorPonselKerabat,
-        "Nomor kontak darurat 1"
-    );
-
-    // Kontak kedua dan ketiga opsional
-    const kontak2 = validateOptionalContact(2);
-    const kontak3 = validateOptionalContact(3);
-
-    // Periksa file wajib
+    // Foto KTP tetap wajib
     if (!document.getElementById("tdFotoKtp").files[0]) {
         throw new Error("Foto KTP wajib dipilih.");
     }
 
-    if (!document.getElementById("tdQrisLogo").files[0]) {
-        throw new Error("Logo QRIS wajib dipilih.");
+    // QRIS hanya divalidasi jika masih diaktifkan
+    if (isQrisEnabled()) {
+
+        if (!document.getElementById("tdQrisLogo").files[0]) {
+            throw new Error("Logo QRIS wajib dipilih.");
+        }
+
+        if (!document.getElementById("tdQrisGambar").files[0]) {
+            throw new Error("Gambar QRIS wajib dipilih.");
+        }
     }
 
-    if (!document.getElementById("tdQrisGambar").files[0]) {
-        throw new Error("Gambar QRIS wajib dipilih.");
-    }
-
+    // Validasi bank
     const bankForms = bankContainer.querySelectorAll(".td-dynamic-bank");
 
     if (!bankForms.length) {
@@ -956,8 +1095,11 @@ if (!Number.isSafeInteger(limit) || limit < 0) {
     const namaBankTerdaftar = new Set();
 
     bankForms.forEach((bankBox) => {
+
         const namaBank = bankBox.querySelector(".td-bank-name").value.trim();
+
         const nomorVA = bankBox.querySelector(".td-bank-va").value.trim();
+
         const logoFile = bankBox.querySelector(".td-bank-logo-file").files[0];
 
         if (!namaBank) {
@@ -997,15 +1139,13 @@ if (!Number.isSafeInteger(limit) || limit < 0) {
         namaBankTerdaftar.add(bankKey);
     });
 
-return {
-    nomorHp,
-    pinjaman,
-    tagihan,
-    limit,
-    kontak1,
-    kontak2,
-    kontak3
-};
+    return {
+        nomorHp,
+        pinjaman,
+        tagihan,
+        limit,
+        contactsData
+    };
 }
 
 /* =====================================
@@ -1013,6 +1153,7 @@ return {
 ===================================== */
 
 async function uploadAllImages() {
+
     // Upload KTP
     const fotoKtp = await uploadToCloudinary(
         document.getElementById("tdFotoKtp").files[0],
@@ -1020,30 +1161,40 @@ async function uploadAllImages() {
         document.getElementById("tdFotoKtpProgress")
     );
 
-    // Upload logo QRIS
-    const qrisLogo = await uploadToCloudinary(
-        document.getElementById("tdQrisLogo").files[0],
-        document.getElementById("tdQrisLogoStatus"),
-        document.getElementById("tdQrisLogoProgress")
-    );
+    // QRIS opsional
+    let qrisLogo = null;
+    let qrisGambar = null;
 
-    // Upload gambar QRIS
-    const qrisGambar = await uploadToCloudinary(
-        document.getElementById("tdQrisGambar").files[0],
-        document.getElementById("tdQrisGambarStatus"),
-        document.getElementById("tdQrisGambarProgress")
-    );
+    if (isQrisEnabled()) {
+
+        qrisLogo = await uploadToCloudinary(
+            document.getElementById("tdQrisLogo").files[0],
+            document.getElementById("tdQrisLogoStatus"),
+            document.getElementById("tdQrisLogoProgress")
+        );
+
+        qrisGambar = await uploadToCloudinary(
+            document.getElementById("tdQrisGambar").files[0],
+            document.getElementById("tdQrisGambarStatus"),
+            document.getElementById("tdQrisGambarProgress")
+        );
+    }
 
     // Upload seluruh logo bank
     const bankForms = bankContainer.querySelectorAll(".td-dynamic-bank");
+
     const uploadedBanks = [];
 
     for (const bankBox of bankForms) {
+
         const namaBank = bankBox.querySelector(".td-bank-name").value.trim();
+
         const nomorVA = bankBox.querySelector(".td-bank-va").value.trim();
 
         const logoFile = bankBox.querySelector(".td-bank-logo-file").files[0];
+
         const status = bankBox.querySelector(".td-bank-upload-status");
+
         const progress = bankBox.querySelector(".td-bank-progress");
 
         const logoUrl = await uploadToCloudinary(
@@ -1072,9 +1223,12 @@ async function uploadAllImages() {
 ===================================== */
 
 function collectNasabahData(validatedData, uploadedImages) {
+
     const metodePembayaran = {};
 
+    // Masukkan seluruh bank
     uploadedImages.uploadedBanks.forEach((bank) => {
+
         const bankKey = bank.namaBank
             .toUpperCase()
             .replace(/[.#$[\]/]/g, "")
@@ -1088,32 +1242,40 @@ function collectNasabahData(validatedData, uploadedImages) {
         };
     });
 
-    metodePembayaran.QRIS = {
-        gambarQRIS: uploadedImages.qrisGambar,
-        logo: uploadedImages.qrisLogo,
-        namaBank: "QRIS"
-    };
+    // QRIS hanya disimpan apabila diaktifkan
+    if (uploadedImages.qrisLogo && uploadedImages.qrisGambar) {
+
+        metodePembayaran.QRIS = {
+            gambarQRIS: uploadedImages.qrisGambar,
+            logo: uploadedImages.qrisLogo,
+            namaBank: "QRIS"
+        };
+    }
 
     return {
+
         dibuatPada: new Date().toISOString(),
 
         fotoKtp: uploadedImages.fotoKtp,
 
-        informasiKontakDarurat: {
-            kontak1: validatedData.kontak1,
-            kontak2: validatedData.kontak2,
-            kontak3: validatedData.kontak3
-        },
+        informasiKontakDarurat: validatedData.contactsData,
 
         metodePembayaran,
 
         nama: getValue("tdNama"),
+
         nomorHp: Number(validatedData.nomorHp),
+
         pinjaman: validatedData.pinjaman,
+
         limit: validatedData.limit,
+
         produkAplikasi: getValue("tdProduk"),
+
         status: getValue("tdStatus"),
+
         tagihan: validatedData.tagihan,
+
         tglJatuhTempo: getValue("tdJatuhTempo")
     };
 }
@@ -1123,25 +1285,34 @@ function collectNasabahData(validatedData, uploadedImages) {
 ===================================== */
 
 form.addEventListener("submit", function(event) {
+
     event.preventDefault();
 
     if (isSaving) return;
+
     if (!form.reportValidity()) return;
 
     try {
+
         validateFormData();
+
         confirmModal.classList.add("show");
+
     } catch (error) {
+
         showTdToast(error.message, "error");
     }
 });
 
 document.getElementById("tdCancelConfirm").addEventListener("click", function() {
+
     if (isSaving) return;
+
     confirmModal.classList.remove("show");
 });
 
 confirmModal.addEventListener("click", function(event) {
+
     if (event.target === confirmModal && !isSaving) {
         confirmModal.classList.remove("show");
     }
@@ -1152,37 +1323,81 @@ confirmModal.addEventListener("click", function(event) {
 ===================================== */
 
 function resetTdForm() {
+
     form.reset();
 
     document.getElementById("tdProduk").value = "DOMPETRUPIAH";
     document.getElementById("tdStatus").value = "Aktif";
 
-    // Bersihkan preview dan status file utama
+    // Reset preview dan status file
     [
-        ["tdFotoKtpPreview", "tdFotoKtpStatus", "Pilih gambar KTP untuk diunggah ke Cloudinary."],
-        ["tdQrisLogoFilePreview", "tdQrisLogoStatus", "Pilih file logo QRIS."],
-        ["tdQrisGambarPreview", "tdQrisGambarStatus", "Pilih gambar QRIS yang akan ditampilkan kepada nasabah."]
+        [
+            "tdFotoKtpPreview",
+            "tdFotoKtpStatus",
+            "Pilih gambar KTP untuk diunggah ke Cloudinary."
+        ],
+        [
+            "tdQrisLogoFilePreview",
+            "tdQrisLogoStatus",
+            "Pilih file logo QRIS."
+        ],
+        [
+            "tdQrisGambarPreview",
+            "tdQrisGambarStatus",
+            "Pilih gambar QRIS yang akan ditampilkan kepada nasabah."
+        ]
     ].forEach(([previewId, statusId, message]) => {
+
         const preview = document.getElementById(previewId);
+
         preview.removeAttribute("src");
         preview.style.display = "none";
 
         const status = document.getElementById(statusId);
+
         status.textContent = message;
         status.className = "td-upload-status";
     });
 
-    // Reset progress utama
-    ["tdFotoKtpProgress", "tdQrisLogoProgress", "tdQrisGambarProgress"].forEach(id => {
+    // Reset progress
+    [
+        "tdFotoKtpProgress",
+        "tdQrisLogoProgress",
+        "tdQrisGambarProgress"
+    ].forEach(id => {
+
         const progress = document.getElementById(id);
+
         progress.style.width = "0%";
         progress.parentElement.style.display = "none";
     });
 
-    // Buat ulang form bank awal
+    // Reset QRIS ke kondisi awal
+    qrisContainer.classList.remove("td-qris-disabled");
+
+    document.getElementById("tdQrisLogo").disabled = false;
+    document.getElementById("tdQrisGambar").disabled = false;
+
+    document.getElementById("tdQrisLogo").required = true;
+    document.getElementById("tdQrisGambar").required = true;
+
+    addQrisButton.style.display = "none";
+
+    // Reset bank
     bankContainer.innerHTML = "";
+
+    tdBankCounter = 0;
+
     addTdBank("BCA");
     addTdBank("BRI");
+
+    // Reset kontak
+    contactsContainer.innerHTML = "";
+
+    tdContactCounter = 0;
+
+    addTdContact();
+    addTdContact();
 }
 
 /* =====================================
@@ -1190,23 +1405,31 @@ function resetTdForm() {
 ===================================== */
 
 confirmSave.addEventListener("click", async function() {
+
     if (isSaving) return;
 
     isSaving = true;
+
     confirmSave.disabled = true;
     submitButton.disabled = true;
+
+    addBankButton.disabled = true;
+    addContactButton.disabled = true;
+    addQrisButton.disabled = true;
+    removeQrisButton.disabled = true;
 
     confirmSave.innerHTML =
         '<i class="fa-solid fa-spinner fa-spin"></i> MENYIAPKAN...';
 
     try {
-        // Validasi ulang sebelum upload
+
+        // Validasi ulang
         const validatedData = validateFormData();
 
         confirmSave.innerHTML =
             '<i class="fa-solid fa-spinner fa-spin"></i> UPLOAD GAMBAR...';
 
-        // Upload seluruh gambar ke Cloudinary
+        // Upload KTP, QRIS (jika aktif), dan logo bank
         const uploadedImages = await uploadAllImages();
 
         confirmSave.innerHTML =
@@ -1226,7 +1449,7 @@ confirmSave.addEventListener("click", async function() {
 
         confirmModal.classList.remove("show");
 
-        showTdToast("Data nasabah berhasil disimpan ke MYSQL.");
+        showTdToast("Data nasabah berhasil disimpan.");
 
         console.log(
             "Nasabah berhasil dibuat:",
@@ -1237,14 +1460,21 @@ confirmSave.addEventListener("click", async function() {
         resetTdForm();
 
     } catch (error) {
+
         console.error("Gagal menyimpan data nasabah:", error);
 
-        if (error.code === "PERMISSION_DENIED") {
+        if (
+            error.code === "PERMISSION_DENIED" ||
+            error.code === "permission-denied"
+        ) {
+
             showTdToast(
-                "Akses MYSQL ditolak. Periksa MYSQL Rules.",
+                "Akses Firebase ditolak. Periksa Firebase Rules.",
                 "error"
             );
+
         } else {
+
             showTdToast(
                 error.message || "Gagal menyimpan data nasabah.",
                 "error"
@@ -1252,14 +1482,22 @@ confirmSave.addEventListener("click", async function() {
         }
 
     } finally {
+
         isSaving = false;
+
         confirmSave.disabled = false;
         submitButton.disabled = false;
+
+        addBankButton.disabled = false;
+        addContactButton.disabled = false;
+        addQrisButton.disabled = false;
+        removeQrisButton.disabled = false;
 
         confirmSave.innerHTML =
             '<i class="fa-solid fa-check"></i> YA, SIMPAN';
     }
 });
+
 </script>
 
 </body>
