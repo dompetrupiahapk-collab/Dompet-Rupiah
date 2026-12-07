@@ -1259,7 +1259,7 @@ body.sidebar-mobile-open .sidebar-overlay {
 
             <div class="stat-label">TOTAL ADMIN PENGELOLA</div>
             <div class="stat-number" id="totalAdmin">0</div>
-            <div class="stat-description">Administrator terdaftar di Firebase</div>
+            <div class="stat-description">Administrator terdaftar di MYSQL</div>
         </div>
 
         <div class="stat-card">
@@ -1369,7 +1369,7 @@ body.sidebar-mobile-open .sidebar-overlay {
         <div class="panel-heading">
             <div>
                 <h3>Administrator Pengelola</h3>
-                <p>Daftar admin beserta foto profil dan informasi akun dari Firebase</p>
+                <p>Daftar admin beserta foto profil dan informasi akun dari MYSQL</p>
             </div>
 
             <div class="panel-heading-icon">
@@ -1588,7 +1588,7 @@ body.sidebar-mobile-open .sidebar-overlay {
         return value === null || value === undefined ? "" : String(value);
     }
 
-    // Mengambil data dari Firebase REST API.
+    // Mengambil data dari MYSQL REST API.
     async function firebaseGet(path) {
         const url = DB_URL + "/" + path + ".json";
 
@@ -2092,7 +2092,7 @@ body.sidebar-mobile-open .sidebar-overlay {
 
         } catch (error) {
 
-            console.error("Dashboard Firebase:", error);
+            console.error("Dashboard MYSQL:", error);
 
             if (!dataLoaded) {
                 $("totalNasabah").textContent = "-";
@@ -2105,7 +2105,7 @@ body.sidebar-mobile-open .sidebar-overlay {
                 $("activityBars").innerHTML = `
                     <div class="error-state">
                         <i class="fa-solid fa-triangle-exclamation"></i><br>
-                        Gagal memuat data Firebase.<br>
+                        Gagal memuat data MYSQL.<br>
                         ${escapeHTML(error.message)}
                     </div>
                 `;
